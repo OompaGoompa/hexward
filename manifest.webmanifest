@@ -1,0 +1,15 @@
+{
+  "name": "Hexward",
+  "short_name": "Hexward",
+  "description": "Learn cyber security from A to Z by writing real code.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0c1826",
+  "theme_color": "#0c1826",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

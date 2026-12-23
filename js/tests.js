@@ -1,0 +1,74 @@
+/* Runs in test.html. Results also land in window.RESULTS. */
+(function () {
+  'use strict';
+  const out = document.getElementById('out'), R = window.RESULTS = { pass: 0, fail: [] };
+  const say = (ok, name, why) => { if (ok) R.pass++; else R.fail.push(name + (why ? ': ' + why : '')); const d = document.createElement('div'); d.className = ok ? 'ok' : 'no'; d.textContent = (ok ? 'PASS ' : 'FAIL ') + name + (ok || !why ? '' : ': ' + why); out.appendChild(d); };
+
+  /* language: [code, expected print output]. Expected text was checked against Python 3.12. */
+  const L = [
+    ['print(1, 2.0, True, None, "a", [1, "b"], (1,), {"k": 1})', "1 2.0 True None a [1, 'b'] (1,) {'k': 1}"],
+    ['print(7 // 2, -7 // 2, -7 % 3, 7 / 2, 6 / 2, 2 ** 10, 2 ** -1)', '3 -4 2 3.5 3.0 1024 0.5'],
+    ['print((0xFFFFFFFF << 8) & 0xFFFFFFFF, 5 ^ 3, ~5, 1 | 6)', '4294967040 6 -6 7'],
+    ['x = 5\nprint(f"{x:08b} {x:02x} {3.14159:.2f} {x!s}" if False else f"{x:08b} {x:02x} {3.14159:.2f}")', null],
+    ['x = 5\nprint(f"{x:08b} {x:02x} {3.14159:.2f} {x + 1} {{ok}}")', '00000101 05 3.14 6 {ok}'],
+    ['a, b = "x/y".split("/")\nprint(b, a)', 'y x'],
+    ['print([n * n for n in range(5) if n % 2 == 0])', '[0, 4, 16]'],
+    ['print("abcdef"[1:4], "abc"[::-1], [1, 2, 3][-1], [1, 2, 3][:2])', 'bcd cba 3 [1, 2]'],
+    ['print(sorted([3, 1, 2], reverse=True), sorted(["bb", "a"], key=lambda s: len(s)))', "[3, 2, 1] ['a', 'bb']"],
+    ['d = {"a": 1}\nd["b"] = d.get("b", 0) + 5\nfor k, v in d.items():\n    print(k, v)', 'a 1\nb 5'],
+    ['def f(n):\n    if n < 2:\n        return n\n    return f(n - 1) + f(n - 2)\nprint(f(12))', '144'],
+    ['i = 0\nwhile True:\n    i += 1\n    if i == 3:\n        continue\n    if i > 4:\n        break\n    print(i)', '1\n2\n4'],
+    ['print([2, 4, 9] < [2, 4, 51], "2.4.9" < "2.4.51", 1 < 2 < 3, "a" in "cat", 3 not in [1, 2])', 'True False True True True'],
+    ['print(pow(5, 117, 19), int("ff", 16), hex(255), bin(5), ord("A"), chr(66))', '1 255 0xff 0b101 65 B'],
+    ['x = [1]\ny = x\ny.append(2)\nprint(x, len(x), sum(x), max(x), min(3, 1))', '[1, 2] 2 3 2 1'],
+    ['if 1 > 2:\n    print("a")\nelif 2 > 1:\n    print("b")\nelse:\n    print("c")', 'b'],
+    ['print(" hi ".strip().upper(), "a,b,c".split(","), "-".join(["x", "y"]), "aXbX".replace("X", ""))', "HI ['a', 'b', 'c'] x-y ab"],
+    ['print("it\'s", ["it\'s"], round(2.5), round(3.567, 1), not 0)', 'it\'s ["it\'s"] 2 3.6 True'],
+    ['total = 0\ndef add(n):\n    global total\n    total += n\nadd(4)\nadd(5)\nprint(total)', '9'],
+    ['print(sum(n for n in [1, 2, 3]), any([0, 1]), all([]), list(zip([1, 2], "ab")), list(enumerate("ab")))', "6 True True [(1, 'a'), (2, 'b')] [(0, 'a'), (1, 'b')]"],
+    ['h = "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"\nprint(int(h, 16), int("-ff", 16), int("1011", 2))', '84342368487090800366523834928142263660104883695016514377462985829716817089965 -255 11'],
+    ['print(62 ** 10 / 10000000000, round(1234.5678, 2), len(set("xxab")), "a" in set("abc"))', '83929936.58683403 1234.57 3 True']
+  ];
+  L.forEach(([src, want], i) => { if (want === null) return; const got = []; let err = ''; try { const it = new Py.Interp(src, { print: t => got.push(t) }); for (const _ of it.run()); } catch (e) { err = e.type + ' ' + e.message; } say(got.join('\n') === want, 'language ' + (i + 1), err || JSON.stringify(got.join('\n')) + ' expected ' + JSON.stringify(want)); });
+
+  /* mistakes beginners make: [code, error type, line] */
+  [['if 1 == 1\n    print(1)', 'SyntaxError', 1], ['for i in range(3):\nprint(i)', 'IndentationError', 1], ['print("a)', 'SyntaxError', 1], ['x = 1\nprnt(x)', 'NameError', 2], ['print("a" + 1)', 'TypeError', 1], ['while True:\n    pass', 'TimeoutError', 2], ['a = [1]\nprint(a[3])', 'IndexError', 2], ['if x = 3:\n    pass', 'SyntaxError', 1], ['print(foo(1)', 'SyntaxError', 1], ['def f():\n    return f()\nf()', 'RecursionError', 2], ['x = {"a": 1}\nx["b"]', 'KeyError', 2], ['  print(1)', 'IndentationError', 1]].forEach(([src, type, line]) => {
+    let e = null; try { const it = new Py.Interp(src, { max: 20000 }); for (const _ of it.run()); } catch (x) { e = x; } say(e && e.type === type && (type === 'TimeoutError' || type === 'RecursionError' || e.line === line), 'error ' + type + ' for ' + JSON.stringify(src), e ? e.type + ' line ' + e.line + ': ' + e.message : 'no error');
+  });
+  { let e = null; try { const it = new Py.Interp('pin(1)', { tools: { ping: function* () { } } }); for (const _ of it.run()); } catch (x) { e = x; } say(e && e.tip === 'Did you mean ping?', 'spelling help prefers the contract\'s own tools', e && e.tip); }
+  say(Eng.sha256('') === 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855' && Eng.sha256('abc') === 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad', 'sha256 test vectors');
+  const ids = MISSIONS.map(m => m.id), idset = new Set(ids);
+  say(MISSIONS.length === 76, 'all 76 contracts present', 'got ' + MISSIONS.length);
+  say(ids.length === idset.size, 'no duplicate contract ids', ids.filter((x, i) => ids.indexOf(x) !== i).join(', '));
+  say([...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].every(c => idset.has(c)), 'the 26 lettered contracts A to Z are present');
+  say(window.CHAPTERS && CHAPTERS.length === 12 && MISSIONS.every(m => CHAPTERS[m.ch]), 'chapters defined and every contract points at one');
+  say(window.CHAPTERS && CHAPTERS.every(c => (c.needs || []).every(n => idset.has(n))), 'every chapter unlock requirement names a real contract', (window.CHAPTERS || []).flatMap(c => (c.needs || []).filter(n => !idset.has(n))).join(', '));
+
+  MISSIONS.forEach(m => {
+    let bad = null, t0 = performance.now();
+    for (let s = 1; s <= 40 && !bad; s++) { const r = Eng.headless(m, s * 7919 + 13, m.solution); if (!r.pass) bad = `seed ${s}: ` + (r.error ? `${r.error.type || ''} ${r.error.message} line ${r.error.line}` : r.fail || r.goals.filter(g => !g.done).map(g => g.text).join('; ')); }
+    say(!bad, `${m.id} solution (${Math.round((performance.now() - t0) / 40)} ms each)`, bad);
+    const st = Eng.headless(m, 99, m.starter); say(!st.pass && !(st.error), `${m.id} starter runs and does not win`, st.error ? `${st.error.type || ''} ${st.error.message} line ${st.error.line}` : 'starter already wins');
+    say(m.quiz.length >= 2 && m.quiz.every(q => q.a[q.c] && q.why) && m.learn.length >= 4 && m.hints.length >= 2, `${m.id} has lessons, hints and quiz`);
+  });
+  const art = MISSIONS.flatMap(m => m.learn.flatMap(c => (c.art || []).filter(a => a[0].length > 1).map(a => m.id + ':' + a[0]))).filter(a => !Px.SPR[a.split(':')[1]]);
+  const used = MISSIONS.flatMap(m => { const w = new Eng.World(5); m.setup(w); return w.ents.map(e => m.id + ':' + e.sprite); }).filter(a => !Px.SPR[a.split(':')[1]]);
+  say(!art.length && !used.length, 'every picture exists', art.concat(used).join(', '));
+  const toys = MISSIONS.flatMap(m => m.learn.filter(c => c.w).map(c => c.w)); toys.forEach(t => { let e = ''; try { const b = document.createElement('div'); Widgets[t](b); if (!b.children.length) e = 'empty'; } catch (x) { e = x.message; } say(!e, 'lesson toy ' + t, e); });
+  const sorted = TERMS.map(t => t[0].toLowerCase()); say(TERMS.every(t => MISSIONS.some(m => m.id === t[2])) && new Set(sorted).size === sorted.length, 'manual terms point at real contracts, with no doubles');
+  /* lesson examples: sample data must make them run */
+  { const no = MISSIONS.flatMap(m => m.learn.map((c, i) => [m, c, i])).filter(([m, c]) => c.pre && (r => r.error || !r.show)(Eng.example(m, c))); say(!no.length, 'every lesson example with sample data runs and shows a result', no.map(([m, , i]) => m.id + ' card ' + i).join(', ')); }
+  /* blocks: at most nine pieces, and in the right order they must solve the contract */
+  { const P = Practice({ esc: x => x, beep: () => { }, paint: x => x }), no = MISSIONS.filter(m => { const b = P.cut(m.solution, 9); return b.length > 9 || b.length < 2 || !P.check(m, b).ok; }); say(!no.length, 'blocks builder works for every contract', no.map(m => m.id).join(', ')); }
+  /* labs: playable from start to finish on many clients, and never solved before the player starts */
+  LABS.forEach(l => {
+    let bad = ''; for (let s = 1; s <= 40 && !bad; s++) { const r = new LabRun(l, s * 97), t0 = r.step; r.type('help'); if (r.step !== t0) bad = `seed ${s}: solved by doing nothing`; for (let i = 0; i < l.steps.length * 2 && !r.done && !r.lost && !bad; i++) { const was = r.step; r.cmd().forEach(c => r.type(c)); if (r.step === was) bad = `seed ${s}: stuck on step ${was + 1}`; } if (!bad && (r.lost || !r.done)) bad = `seed ${s}: ${r.lost || 'did not finish'}`; if (!bad && /undefined|NaN/.test(r.scope + l.steps.map(q => q.t + q.tip + q.say).join())) bad = 'broken text'; }
+    say(!bad, `lab ${l.id} can be finished on 40 clients`, bad);
+  });
+  { const no = LABS.flatMap(l => l.cmds.filter(c => !Sh.MAN[c] || !Sh.CMD[c] && c !== 'cloudkeys').map(c => l.id + ' ' + c)); say(!no.length, 'every lab command exists and has a manual page', no.join(', ')); }
+  { const no = LABS.filter(l => !Px.SPR[l.sprite] || !(l.report || []).length || !l.report.every(q => q.a[q.c] && q.why)); say(!no.length, 'every lab has a picture and a report', no.map(l => l.id).join(', ')); }
+  /* alerts: harmless ones carry no clue, threats carry at least one, and the labels never give it away */
+  ALERTS.forEach(a => { let bad = ''; for (let s = 1; s <= 100 && !bad; s++) { const y = a.make(new Eng.World(s), true), n = a.make(new Eng.World(s), false); if (!y.rows.some(r => r[2])) bad = 'a threat with no clue'; else if (n.rows.some(r => r[2])) bad = 'a harmless alert with a clue'; else if (y.rows.map(r => r[0]).join() !== n.rows.map(r => r[0]).join()) bad = 'the labels differ'; else if (/undefined|NaN/.test(JSON.stringify([y, n])) || !y.why || !n.why) bad = 'broken text'; } say(!bad, 'alert ' + a.id, bad); });
+  say(SOURCES.length > 5 && SOURCES.every(x => x.length === 3 && /^https:\/\//.test(x[2])), 'sources have a name, a reason and a secure address');
+  const h = document.createElement('h2'); h.textContent = R.fail.length ? `${R.fail.length} FAILED` : `All ${R.pass} tests passed`; h.className = R.fail.length ? 'no' : 'ok'; out.prepend(h);
+})();

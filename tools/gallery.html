@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<!-- Every scene and lesson picture on one page. Handy when you change the art. Open /tools/gallery.html -->
+<html lang="en"><head><meta charset="utf-8"><title>Hexward gallery</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body { margin: 0; background: #0c1826; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 4px; } canvas { width: 100%; image-rendering: pixelated; }</style></head>
+<body><script src="../js/py.js"></script><script src="../js/engine.js"></script><script src="../js/pixel.js"></script>
+<script src="../missions/chapters.js"></script>
+<script src="../missions/0-bootcamp.js"></script><script src="../missions/1-networks.js"></script><script src="../missions/2-defence.js"></script><script src="../missions/3-red-team.js"></script><script src="../missions/4-response.js"></script>
+<script src="../missions/5-wire.js"></script><script src="../missions/6-breachlab.js"></script><script src="../missions/7-hunting.js"></script><script src="../missions/8-architect.js"></script><script src="../missions/9-final.js"></script><script src="../missions/10-people.js"></script><script src="../missions/11-software.js"></script>
+<script>
+  const only = location.hash.slice(1);
+  if (only !== 'strips') MISSIONS.forEach(m => { const c = document.createElement('canvas'), s = new Px.Scene(c), w = new Eng.World(77); m.setup(w); s.set(w.fork(), m.ch); s.draw(16, true); Px.plate(s.x, m.id, 8, 2, '#ffd166'); document.body.append(c); });
+  if (only !== 'scenes') MISSIONS.forEach(m => m.learn.forEach(l => { if (!l.art) return; const c = document.createElement('canvas'); c.width = 200; c.height = 72; Px.strip(c, l.art, 1200); document.body.append(c); }));
+</script></body></html>
