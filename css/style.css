@@ -343,6 +343,54 @@ pre.code.given { border-left-color: var(--line); padding-top: 8px; padding-botto
   .air-steps { font-size: 11px; }
   .air-event small { font-size: 11px; }
 }
+/* Security Operations Centre */
+.soc-launch { background: #123e53; border-color: var(--sky); }
+.soc-launch b { color: #a9e8ff; }
+.soc-screen { background: #08162a; clip-path: var(--notch); }
+.soc-top, .soc-stats { display: flex; align-items: center; justify-content: space-between; gap: 4px; padding: 10px 12px; background: #16264a; }
+#soc-status { color: var(--mint); font-size: 13px; white-space: nowrap; }
+.soc-net { position: relative; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px 24%; padding: 12px;
+  background-image: linear-gradient(#14304b77 1px,transparent 1px),linear-gradient(90deg,#14304b77 1px,transparent 1px); background-size: 14px 14px; }
+.soc-net svg { position: absolute; width: 100%; height: 100%; top: 0; left: 0; fill: none; stroke: var(--line); stroke-width: 3; }
+.soc-packets { stroke: var(--mint); stroke-dasharray: 5 24; }
+@keyframes soc-transmit { to { stroke-dashoffset: -58; } }
+@media (prefers-reduced-motion: no-preference) { .running .soc-packets { animation: soc-transmit 2s linear infinite; } }
+.soc-node, .soc-hub { z-index: 1; display: flex; align-items: center; justify-content: center; min-height: 56px; background: #173450; gap: 7px; border: 2px solid var(--line); }
+.soc-node span { font: 15px/18px var(--pixel); text-transform: uppercase; }
+.soc-node small { display: block; font: 12px/17px var(--mono); text-transform: none; color: var(--mute); }
+.soc-node[data-state="alert"] { border-color: var(--coral); background: #472d46; }
+.soc-node[data-state="review"] { border-color: var(--yolk); }
+.soc-node[data-state="clear"] { border-color: var(--mint); }
+.soc-hub { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 48px; min-height: 44px; font-size: 13px; }
+.soc-net button[aria-pressed=true] { box-shadow: 0 0 0 3px var(--sky); }
+.soc-stats { font-size: 13px; background: #0f253b; }
+.soc-stats b { color: var(--mint); }
+.soc-control { display: grid; grid-template-columns: repeat(3,1fr); gap: 3px; padding: 3px; }
+.soc-control button { background: var(--line); min-height: 44px; font-size: 14px; }
+.soc-control button:disabled { color: var(--mute); background: #132840; }
+#soc-finish:empty { display: none; }
+.soc-log, #soc-list, #soc-results { display: grid; gap: 8px; }
+.soc-row { display: grid; grid-template-columns: 1fr auto; text-align: left; padding: 12px; gap: 4px; background: var(--ink); color: var(--mute); border-left: 4px solid var(--line); font-size: 13px; }
+.soc-row[data-open=true] { border-color: var(--yolk); }
+.soc-row strong, .soc-row small { grid-column: 1 / -1; font-size: 13px; }
+.soc-row strong { font-size: 15px; color: var(--paper); }
+.soc-alert { color: var(--coral); }
+.soc-editor label { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+.soc-editor select { margin-left: auto; width: 80px; flex-shrink: 0; }
+.soc-editor input { width: 22px; height: 22px; flex-shrink: 0; accent-color: var(--mint); }
+.soc-career progress { width: 100%; accent-color: var(--mint); }
+.soc-tabs ~ .box .coin { white-space: normal; }
+#soc-link:not(:empty) { padding: 12px; border-block: 1px solid var(--line); }
+.soc-trace { height: 48px; display: flex; align-items: end; gap: 4px; margin: 8px 0; background: repeating-linear-gradient(0deg,#13243c 0 11px,#253e55 11px 12px); }
+.soc-trace i { background: var(--sky); flex: 1; min-width: 0; }
+.soc-trace i:last-child { background: var(--mint); }
+@media (max-width: 365px) {
+  .soc-node { gap: 3px; }
+  .soc-node .spr { width: 22px; height: 22px; }
+  .soc-node span { font-size: 13px; }
+  .soc-node small, .soc-stats, .soc-row { font-size: 11px; }
+  .soc-control button { font-size: 12px; }
+}
 /* extra lesson toys */
 .tree { display: grid; gap: 4px; } .tree button { text-align: left; background: var(--ink); min-height: 44px; padding: 8px 10px; font-size: 14px; white-space: pre-wrap; } .tree .bad { color: var(--coral); } .tree .on { box-shadow: inset 0 0 0 2px var(--yolk); }
 

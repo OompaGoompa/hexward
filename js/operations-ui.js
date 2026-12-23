@@ -137,6 +137,12 @@ window.OperationsUI = function (A, helpers) {
   function snapshots() {
     const s = state(), call = s.ops.call;
     const files = {};
+    A.G.soc.runs.forEach((run, i) => {
+      if (!run.seen) return;
+      files[`soc-${i+1}.jsonl`] = SOC.exportLog(A.G.soc,i);
+      files[`soc-rule-${i+1}.py`] = SOC.python(run.rule || A.G.soc.deployed);
+      if (run.closed) files[`soc-handoff-${i+1}.txt`] = SOC.report(A.G.soc,i);
+    });
     if (A.G.air.files.some(file => file.stars)) files['dead-air.txt'] = Forensics.report(A.G.air);
     A.G.air.files.forEach((file, i) => {
       if (!file.collected && !file.stars) return;

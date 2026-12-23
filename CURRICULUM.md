@@ -73,6 +73,20 @@ Correct decisions earn $55 and others earn $12. An accurate rule plus a correct 
 
 The exported scripts read [JSON](https://docs.python.org/3/library/json.html) records. The browser evaluates a bounded Python condition in the game interpreter. The downloaded version wraps that condition in a standalone Python function.
 
+## Security Operations Centre
+
+Players compare a rule’s alerts with a separate review queue across 24 synthetic service summaries. The city expects nine team investigations, nine monitored exceptions and six routine records. The exercise uses fictional service limits and independent field reports. The five-minute windows, delay samples, rank names and payouts are game mechanics.
+
+| Watch | Practice | Debrief |
+| --- | --- | --- |
+| First watch | Compare sign-in denials and delivery gaps against the city policy. Check a disputed session and reconcile missing IDs. | Why can a quiet detector leave reviews open? |
+| Broken relay | Identify real impact during a planned change. Verify a recovery point and distinguish denied prompts from confirmed access. | What would an unconditional maintenance exclusion miss? |
+| Storm surge | Coordinate all three teams across four sites. Verify public output, reconcile duplicate records and obtain owner sign-off. | What independent evidence demonstrates that each service recovered? |
+
+The Identity team reviews three or more denied prompts, Network reviews five or more undelivered events, and Recovery reviews two or more failed restore tests. A matched planned exercise suppresses threshold alerts. Confirmed service impact always requires review. Use these local rules to explore false positives and missed incidents. Compare the 12 calibration examples with the signed results. The Python tool expects pre-aggregated summaries and needs local validation before any operational use.
+
+The dashboard separates network reachability from evidence of successful delivery. Its monitoring and log exercises draw on [CIS Control 13](https://www.cisecurity.org/controls/network-monitoring-and-defense) and [CIS Control 8](https://www.cisecurity.org/controls/audit-log-management). Team decisions and recovery checks draw on [NIST SP 800-61 Rev. 3](https://csrc.nist.gov/pubs/sp/800/61/r3/final) and [CIS Control 11](https://www.cisecurity.org/controls/data-recovery).
+
 ## Dead Air and digital forensics
 
 Four linked case files teach evidence selection, examination, analysis and reporting. The scenario, companies, payment data and competition are fictional. The teaching model draws on [NIST SP 800-86](https://csrc.nist.gov/pubs/sp/800/86/final) for forensic work during incident response and [NIST SP 800-61 Rev. 3](https://csrc.nist.gov/pubs/sp/800/61/r3/final) for response and recovery. The game uses simplified copies and assumes synchronized source clocks. It does not model a legal chain of custody.

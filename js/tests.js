@@ -281,6 +281,66 @@
     say(!corrupted.files[0].linked && corrupted.files[0].pins.length === 1 && !corrupted.files[1].stars && !corrupted.awarded,
       'impossible pin pairs and out-of-order chapters do not unlock later files');
   }
+  {
+    const S = SOC, game = { soc:S.normalize(), credits:0 };
+    const policy = { auth:3, logs:5, restore:2, suppress:true, impact:true };
+    const grade = S.metrics(S.practice,policy);
+    say(S.waves.every(w => w.latency.length === S.sites.length && w.latency.every(series =>
+      series.length === w.events.length && series.every(ms => ms > 0 && ms <= 250))), 'every collector has a latency sample at each feed tick');
+    say(grade.caught === 6 && !grade.extra && !grade.missed && S.metrics(S.practice,S.defaults()).missed > 0,
+      'SOC policy includes the exact boundaries and gives verified impact priority over planned work');
+    say(!S.advance(game.soc,1) && !S.respond(game.soc,0,1,'auth') && !S.close(game,0),
+      'locked watches, unseen events and premature sign-off are blocked');
+    S.advance(game.soc,0);
+    say(S.log(game.soc,0).length === 1 && !S.respond(game.soc,0,0,'record') && !S.ready(game.soc,0),
+      'a routine event cannot be routed or finish a partial watch');
+    S.advance(game.soc,0,true);
+    const logs = S.log(game.soc,0);
+    say(S.search(logs,'  CLINIC   auth ','clinic','open').length === 1
+      && !S.search(logs,'clinic','post','all').length && S.search(logs,'','', 'open').length === 4
+      && S.search(logs,'','', 'alerts').length === 0, 'manual review survives a detector that misses every incident');
+    say(!S.respond(game.soc,0,1,'record').ok && !S.respond(game.soc,0,2,'restore').ok
+      && !S.respond(game.soc,0,1,'logs').ok && !S.respond(game.soc,0,1,0), 'SOC misroutes and premature responses cannot close a review');
+    function finish(i) {
+      S.advance(game.soc,i,true);
+      const rows = S.log(game.soc,i);
+      say(Forensics.parse(S.exportLog(game.soc,i)).length === rows.length && !S.exportLog(game.soc,i).includes('"response"'),
+        'wave ' + (i+1) + ' export opens in Forensics without the answer key');
+      for (const {n,open} of rows) {
+        if (!open) continue;
+        const e = S.waves[i].events[n];
+        const route = S.respond(game.soc,i,n,e.response ? e.kind : 'record');
+        if (e.response) {
+          game.soc = S.normalize(JSON.parse(JSON.stringify(game.soc)));
+          say(route.ok && !route.done && !S.respond(game.soc,i,n,e.kind) && !S.respond(game.soc,i,n,9)
+            && S.respond(game.soc,i,n,0).done && !S.respond(game.soc,i,n,0), e.event + ' assignment persists and resolves once');
+        } else say(route.done && !S.respond(game.soc,i,n,'record'), e.event + ' can be documented once');
+      }
+      const result = S.close(game,i);
+      say(!S.close(game,i) && !S.advance(game.soc,i,true) && S.report(game.soc,i).includes('HANDOFF'),
+        'wave ' + (i+1) + ' signed handoff cannot pay twice');
+      return result;
+    }
+    const first = finish(0);
+    const original = S.report(game.soc,0);
+    game.soc.deployed = policy;
+    say(first.score === 1 && first.pay === 150 && S.report(game.soc,0) === original,
+      'closed shift keeps its detector after another deployment');
+    say(S.replay(game.soc,0) && S.unlocked(game.soc,1) && finish(0).pay === 60,
+      'replay preserves unlocks and only pays for improved stars');
+    for (const i of [1,2]) {
+      const result = finish(i);
+      say(result.score === 3 && S.metrics(S.waves[i].events, policy).caught === i+2,
+        'SOC emergency ' + (i+1) + ' escalates the workload and rewards complete triage');
+    }
+    const final = S.normalize(game.soc);
+    say(S.career(final).stars === 9 && S.career(final).level === 4 && game.credits === 1010
+      && final.runs.every(r=>r.closed), 'SOC career, payments and all signed reports survive restore');
+    const invalid = S.normalize({ deployed:{auth:0,logs:999,restore:2.5,impact:'true'},runs:[
+      {seen:2, closed:true, tickets:{1:{done:true},5:{done:true}}},{seen:5,stars:3}] });
+    say(!invalid.runs[0].closed && S.log(invalid,0)[1].open && !invalid.runs[1].seen
+      && JSON.stringify(invalid.deployed) === JSON.stringify(S.defaults()),'SOC rejects invalid rule values and impossible ticket states');
+  }
   say(SOURCES.length > 5 && SOURCES.every(x => x.length === 3 && /^https:\/\//.test(x[2])), 'sources have a name, a reason and a secure address');
   const h = document.createElement('h2'); h.textContent = R.fail.length ? `${R.fail.length} FAILED` : `All ${R.pass} tests passed`; h.className = R.fail.length ? 'no' : 'ok'; out.prepend(h);
 })();

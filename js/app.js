@@ -7,7 +7,7 @@
   const mark = s => esc(s).split(/(`[^`]+`)/).map(p => p[0] === '`' && p.length > 1 ? `<code>${p.slice(1, -1)}</code>` : p.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*([^*\s][^*]*?)\*/g, '<em>$1</em>')).join('').replace(/\n/g, '<br>');
 
   /* ---------- progress ---------- */
-  const fresh = () => ({ v: 1, name: '', company: '', credits: 0, done: {}, code: {}, tries: {}, hints: {}, shop: {}, labs: {}, blocks: {}, shift: { n: 0, lvl: 1, best: 0, seen: 0, right: 0, miss: 0, false: 0 }, incidents: Incident.fresh(), harbour: Harbour.fresh(), air: Forensics.fresh(), sound: true, all: false });
+  const fresh = () => ({ v: 1, name: '', company: '', credits: 0, done: {}, code: {}, tries: {}, hints: {}, shop: {}, labs: {}, blocks: {}, shift: { n: 0, lvl: 1, best: 0, seen: 0, right: 0, miss: 0, false: 0 }, incidents: Incident.fresh(), harbour: Harbour.fresh(), air: Forensics.fresh(), soc: SOC.fresh(), sound: true, all: false });
   let G = fresh();
   function valid(d) {
     const g = fresh(); if (!d || typeof d !== 'object' || d.v !== 1) return null; const str = (x, n) => typeof x === 'string' ? x.slice(0, n) : '', num = x => Number.isFinite(x) && x >= 0 ? Math.floor(x) : 0;
@@ -17,6 +17,7 @@
     g.incidents = Incident.normalize(d.incidents);
     g.harbour = Harbour.normalize(d.harbour);
     g.air = Forensics.normalize(d.air);
+    g.soc = SOC.normalize(d.soc);
     SHOP.forEach(s => { const n = num((d.shop || {})[s.id]); if (n) g.shop[s.id] = Math.min(n, s.price.length); }); return g;
   }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(G)); } catch (e) { /* private mode: progress lasts until the page closes */ } };
@@ -65,9 +66,9 @@
   /* ---------- screens ---------- */
   let screen = 'hq', leave = null;
   const TABS = [['hq', 'HQ', 'pc'], ['jobs', 'Jobs', 'file'], ['range', 'Range', 'router'], ['manual', 'Manual', 'log'], ['shop', 'Shop', 'till'], ['record', 'Record', 'key']];
-  function show(name, body, title) {
+  function show(name, body, title, subtitle) {
     if (leave) { leave(); leave = null; } screen = name; app.className = '';
-    app.innerHTML = `<header class="bar"><div class="grow"><h1 class="px" style="font-size:16px;line-height:20px">${esc(title || G.company)}</h1><div class="sub">${esc(rank())}</div></div><div class="coin" aria-label="${G.credits} credits">$${G.credits.toLocaleString('en-US')}</div></header><main class="scroll">${body}</main><nav class="tabs" aria-label="Main">${TABS.map(([id, n, s]) => `<button type="button" data-go="${id}"${id === name ? ' aria-current="page"' : ''}>${spr(s)}${n}</button>`).join('')}</nav>`; sprites(app);
+    app.innerHTML = `<header class="bar"><div class="grow"><h1 class="px" style="font-size:16px;line-height:20px">${esc(title || G.company)}</h1><div class="sub">${esc(subtitle || rank())}</div></div><div class="coin" aria-label="${G.credits} credits">$${G.credits.toLocaleString('en-US')}</div></header><main class="scroll">${body}</main><nav class="tabs" aria-label="Main">${TABS.map(([id, n, s]) => `<button type="button" data-go="${id}"${id === name ? ' aria-current="page"' : ''}>${spr(s)}${n}</button>`).join('')}</nav>`; sprites(app);
   }
   function closeSheet() { const s = $('.sheet'); if (s) s.remove(); }
   function sheet(cls, html) { closeSheet(); const s = el('section', { class: 'sheet ' + cls, role: 'dialog', 'aria-label': 'Message' }); s.innerHTML = html; app.append(s); s.addEventListener('click', e => { if (e.target.closest('[data-x]')) closeSheet(); }); const f = s.querySelector('.btn'); if (f) f.focus({ preventScroll: true }); return s; }

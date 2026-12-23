@@ -1,6 +1,8 @@
 # Hexward
 
-**2.7 · Dead Air** starts with a false ferry announcement. Trace it through four linked investigations, compete with two rival firms and build a timeline from 24 fictional records. Open **HQ → Open HexOS → Dead Air** to play. Earlier saves keep their progress.
+**2.8 · Security Operations Centre** brings three simulated emergencies to Port Meridian. Open **HQ → Open HexOS → Security Operations Centre**. Watch the four sites, search the live log, tune your detector and dispatch teams. Existing saves keep their progress.
+
+**Dead Air** starts with a false ferry announcement. Trace it through four linked investigations, compete with two rival firms and build a timeline from 24 fictional records. Open **HQ → Open HexOS → Dead Air** to play.
 
 For the original Port Meridian campaign, open **HexOS → HexMail** and take Fernhill Dental’s first request. The city has 12 clients, 27 story dispatches and repeatable on-call shifts.
 
@@ -44,6 +46,29 @@ The lessons are written in our own words and checked against public sources, inc
 **Contracts unlock as you solve them.** A chapter stays locked until you have cleared the ones it builds on, so the difficulty ramps up instead of dropping you in at the deep end. The money you earn buys **upgrades** that change how you play — faster run speeds, analysts who raise every fee, a free first hint — and **office decor** you can customise. A six-part training record (Coding, Networks, Defence, Attack, Response, Engineering) fills in as you solve the contracts in each area.
 
 **The client networks are simulated.** HexCode also lets you check files you choose on your own device. These files stay local and their contents are left out of saved games. Use the skills only on systems you own or have written permission to test.
+
+## Security Operations Centre
+
+**First watch**, **Broken relay** and **Storm surge** cover 24 five-minute summaries. The dashboard advances every 2.5 seconds while visible. Pause, step through events or show the full feed. Returning to an unfinished watch starts paused. The SOC runs separately from the on-call calendar.
+
+1. Tap a site to inspect its simulated round-trip times and filter the log. Search for terms together, such as `ferry auth`, or filter to open reviews or detector alerts. The map shows outstanding reviews, including records your detector missed.
+2. Use **Rules** to compare a draft against 12 labelled examples and reviewed records. Deploying rechecks all open watches. A signed handoff keeps the rule used at closure.
+3. Review every nonzero count and reported impact. Choose Identity, Network or Recovery for incidents and check the field update before acting. Document routine exceptions. A planned exercise can overlap a real outage.
+4. Sign the handoff to unlock the next watch. Earn one star for completing it, one for correct first decisions and one for matching every expected alert at sign-off. Promotions pay $50 each. Replays keep your best stars and pay only for improvements.
+
+Download `soc_rule.py` and `soc.jsonl` from **Rules** and run the following in their folder with Python 3.8 or newer.
+
+```sh
+python soc_rule.py soc.jsonl
+```
+
+The standalone detector reads local summaries and prints one JSON decision per line. To test your own authorized data, use a text `id`, a `kind` of `auth`, `logs` or `restore`, a nonnegative integer `failures`, and booleans `planned` and `impact`. Each row already represents a five-minute count. The program does not collect traffic or aggregate raw logs.
+
+```json
+{"id":"desk-01","kind":"logs","failures":1,"planned":true,"impact":true}
+```
+
+HexOS **Files** also holds the simulated logs and detectors by watch number. Try `grep logs soc-1.jsonl` in **Terminal**, load a downloaded watch in the digital forensics lab or open a signed handoff. See the [SOC curriculum](CURRICULUM.md#security-operations-centre) for the role of each exercise and references.
 
 ## Dead Air and the forensics lab
 
@@ -118,6 +143,7 @@ It then opens full screen and works without a connection.
 | Incident case files and detection exercise data | `labs/incidents.js` |
 | Incident simulation, scoring and screens | `js/incidents.js`, `js/incident-ui.js` |
 | Dead Air, rival firms, forensics lab and Python timeline export | `labs/dead-air.js`, `js/forensics.js`, `js/forensics-ui.js` |
+| SOC emergencies, detection rules, live monitor and team response | `labs/soc.js`, `js/soc.js`, `js/soc-ui.js` |
 | Port Meridian clients, dispatches and exercises | `labs/harbour.js`, `labs/districts.js` |
 | On-call incidents, calendar, company, files and terminal | `js/operations.js`, `js/operations-ui.js` |
 | HexOS screens, city graphics, rule execution and Python downloads | `js/hexos.js`, `js/skyline.js`, `js/harbour.js` |
