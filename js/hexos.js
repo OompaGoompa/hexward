@@ -1,7 +1,8 @@
 window.HexOS = function (A) {
   'use strict';
   const { app, $, show, esc, spr, save, beep } = A;
-  const H = Harbour;
+  const H = Harbour, O = Operations;
+  let area = 0;
   const state = () => A.G.harbour;
   const available = (client, i) => H.available(state(), client, i, A.G.all);
   const stars = (client, i) => H.stars(state(), client, i);
@@ -13,28 +14,34 @@ window.HexOS = function (A) {
   const byId = id => jobs.find(job => job.id === id);
   const pending = () => jobs.filter(job => available(job.client, job.i) && !stars(job.client, job.i));
   const signed = client => H.trust(state(), client) > 0;
-  const festivalReady = () => HARBOUR.every(c => stars(c, 0) && stars(c, 1));
+  const festivalReady = () => O.clients(0).every(c => stars(c, 0) && stars(c, 1));
   const district = client => ({
     open: available(client, H.current(state(), client)),
     lit: signed(client) || !!active(client),
-    done: !!stars(client, 2)
+    done: client.shifts.every((_, i) => stars(client, i))
   });
   const rank = () => {
     const trust = HARBOUR.reduce((sum, client) => sum + H.trust(state(), client), 0);
-    return trust >= 25 ? 'Harbour guardian' : trust >= 14 ? 'City partner' : trust >= 5 ? 'Trusted responder' : 'Local operator';
+    return trust === 81 ? 'Meridian legend' : trust >= 54 ? 'City guardian' : trust >= 25 ? 'Harbour guardian' : trust >= 14 ? 'City partner' : trust >= 5 ? 'Trusted responder' : 'Local operator';
   };
   const toolbar = title => `<div class="hx-toolbar">
     <button class="hx-home" data-hx="home">← HexOS</button><h2>${esc(title)}</h2></div>`;
   const action = (route, label, job, alt = false) =>
     `<button class="btn${alt ? ' alt' : ''}" data-hx="${route}" data-ticket="${job.id}">${esc(label)}</button>`;
-  const map = () => `<div class="hx-map"><canvas class="pix" width="240" height="128" id="harbour-map" role="img" aria-label="Port Meridian waterfront at dusk"></canvas>
-    <div class="hx-sites">${HARBOUR.map(client => `<button data-hx="client" data-ticket="${H.key(client, H.current(state(), client))}">
-      <span>${client.short}</span><small>${district(client).done ? 'Cleared' : district(client).open ? 'On call' : signed(client) ? 'On watch' : 'Referral'}</small></button>`).join('')}</div></div>`;
+  OperationsUI(A, { toolbar, table, download });
+  const map = () => `<div class="seg hx-areas">${O.districts.map((name, i) =>
+    `<button data-area="${i}" aria-pressed="${area === i}">${name}</button>`).join('')}</div>
+    <div class="hx-map"><canvas class="pix" width="240" height="128" id="harbour-map" role="img" aria-label="Port Meridian · ${O.districts[area]}"></canvas>
+    <div class="hx-sites">${O.clients(area).map(client => `<button data-hx="client" data-ticket="${H.key(client, H.current(state(), client))}">
+      <span>${client.short}</span><small>${district(client).done ? 'Cleared' : district(client).open ? 'Request' : signed(client) ? 'On watch' : 'Referral'}</small></button>`).join('')}</div></div>`;
 
-  function animate() {
+  function animate(refresh) {
     const cv = $('#harbour-map');
-    const districts = HARBOUR.map(district);
-    A.loop({ cv, fn: HarbourSkyline(cv, districts, festivalReady()) });
+    const districts = O.clients(area).map(district);
+    const ops = state().ops;
+    const sky = ops.theme === 'auto' ? ops.turn % 2 ? 'night' : 'day' : ops.theme;
+    A.loop({ cv, fn: HarbourSkyline(cv, districts, area === 0 && festivalReady(), area, sky) });
+    app.querySelectorAll('[data-area]').forEach(b => b.onclick = () => { area = Number(b.dataset.area); refresh(); });
   }
 
   function card() {
@@ -46,30 +53,35 @@ window.HexOS = function (A) {
 
   function desktop() {
     const queue = pending(), next = queue[0];
-    const festival = festivalReady();
+    const ops = state().ops;
+    if (!ops.call && total()) { O.dispatch(state()); save(); }
     const apps = [
       ['city', 'City', 'globe'], ['mail', 'HexMail', 'mail'], ['chat', 'HexChat', 'phone'],
       ['code', 'HexCode', 'pc'], ['monitor', 'Monitor', 'router'], ['locker', 'Evidence', 'vault'],
-      ['range', 'Terminal', 'laptop'], ['incidents', 'Cases', 'log'], ['news', 'News', 'tv']
+      ['terminal', 'Terminal', 'laptop'], ['incidents', 'Cases', 'log'], ['news', 'News', 'tv'],
+      ['shift', 'On call', 'user'], ['company', 'Company', 'till'], ['files', 'Files', 'file']
     ];
     const launch = next || byId(state().news[0]) || jobs[0];
     show('hq', `<section class="hx-desktop">
       <div class="hx-bar"><h2>Port Meridian</h2><span>${rank()}</span></div>
       ${map()}
+      <button data-desk="shift" class="hx-page"><span>${O.clock(ops.turn)}</span><b>${ops.call ? 'Call · ' + O.clientById(ops.call.id).short : 'On call'} →</b></button>
       <div class="hx-grid">${apps.map(([route, name, icon]) => {
-        const attr = ['range', 'incidents'].includes(route) ? `data-go="${route}"` : `data-hx="${route}" data-ticket="${launch.id}"`;
+        const attr = route === 'incidents' ? `data-go="${route}"` : ['terminal','shift','company','files'].includes(route)
+          ? `data-desk="${route}"` : `data-hx="${route}" data-ticket="${launch.id}"`;
         return `<button ${attr}>${spr(icon)}<span>${name}</span>${route === 'mail' && queue.length ? `<small>${queue.length}</small>` : ''}</button>`;
       }).join('')}</div></section>
-      ${next ? `<section class="box hx-message"><div class="sub">${festival ? 'Festival shift' : 'New request'} · ${next.client.name}</div>
+      ${next ? `<section class="box hx-message"><div class="sub">${next.i === 2 ? 'Festival shift' : O.districts[O.districtOf(next.client)]} · ${next.client.name}</div>
         <h2>${next.shift.subject}</h2><p>${next.shift.brief}</p>${action('ticket', 'Read dispatch', next)}</section>`
-        : `<section class="box"><h2>The lights stayed on</h2><p>All three clients made it through the festival. Your best results and the rules that protected the waterfront are in Evidence and Monitor.</p>
-        <button class="btn" data-hx="locker">Review the shift</button></section>`}`, 'HexOS');
-    animate();
+        : `<section class="box"><h2>The lights stayed on</h2><p>All ${jobs.length} dispatches are closed. Take calls from across the city or replay jobs to improve your stars.</p>
+        <button class="btn" data-desk="shift">Take the next call</button></section>`}`, 'HexOS');
+    animate(desktop);
   }
 
   function reason(client, i) {
     if (i === 2) return 'Close the first two requests at each site to start the waterfront festival.';
     if (i === 1) return 'Close the first request from this client.';
+    if (HARBOUR.indexOf(client) % 3 === 0) return `Close the first request from ${HARBOUR[O.districtOf(client) - 1].name}.`;
     return `Earn a referral by closing both requests from ${HARBOUR[HARBOUR.indexOf(client) - 1].name}.`;
   }
 
@@ -84,17 +96,20 @@ window.HexOS = function (A) {
 
   function city() {
     show('hq', `${toolbar('City map')}${map()}
-      <p>${total()} of ${jobs.length} requests closed. Complete two jobs for each client to earn a referral. All three clients need you on festival night.</p>
-      ${HARBOUR.map(c => `<section class="box"><h2>${c.name}</h2>
-        <p class="cap">Trust ${H.trust(state(), c)}/9 · ${active(c) ? c.title + ' running' : 'No rule deployed'}</p>
+      <p>${total()} of ${jobs.length} requests closed. The first job at each waterfront site opens a district. Two jobs earn a local referral.</p>
+      <div class="seg" aria-label="Skyline lighting">${['auto','dusk','night'].map(t =>
+        `<button data-theme="${t}" aria-pressed="${state().ops.theme === t}">${t}</button>`).join('')}</div>
+      ${O.clients(area).map(c => `<section class="box"><h2>${c.name}</h2>
+        <p class="cap">Trust ${H.trust(state(), c)}/${c.shifts.length * 3} · ${active(c) ? c.title + ' running' : 'No rule deployed'}</p>
         ${jobs.filter(job => job.client === c).map(job => jobRow(job)).join('')}</section>`).join('')}`, 'Port Meridian');
-    animate();
+    animate(city);
+    app.querySelectorAll('[data-theme]').forEach(b => b.onclick = () => { state().ops.theme = b.dataset.theme; save(); city(); });
   }
 
   function clientView({ client }) {
     const i = H.current(state(), client);
     show('hq', `${toolbar(client.short)}<section class="box"><h2>${client.name}</h2>
-      <p>${client.contact} · ${client.role}</p><p class="cap">Trust ${H.trust(state(), client)}/9</p>
+      <p>${client.contact} · ${client.role}</p><p class="cap">Trust ${H.trust(state(), client)}/${client.shifts.length * 3}</p>
       <p>${client.policy}</p>
       ${available(client, i) ? action('code', 'Open ' + client.title, byId(H.key(client, i)), true) : ''}
       ${jobs.filter(job => job.client === client).map(job => jobRow(job)).join('')}</section>
@@ -107,11 +122,11 @@ window.HexOS = function (A) {
   }
 
   function selector(job, route) {
-    return `<div class="seg hx-switch">${HARBOUR.map(c => {
+    return `<select class="hx-switch" aria-label="Switch client" data-route="${route}">${HARBOUR.map(c => {
       const index = c === job.client ? job.i : H.current(state(), c);
       const fallback = available(c, index) ? index : 1;
-      return `<button data-hx="${route}" data-ticket="${H.key(c, fallback)}" aria-pressed="${job.client === c}" ${available(c, fallback) ? '' : 'disabled'}>${c.short}</button>`;
-    }).join('')}</div>`;
+      return `<option value="${H.key(c, fallback)}" ${job.client === c ? 'selected' : ''} ${available(c, fallback) ? '' : 'disabled'}>${c.name}</option>`;
+    }).join('')}</select>`;
   }
 
   function details(record, client) {
@@ -125,9 +140,9 @@ window.HexOS = function (A) {
   function table(client, report, showLabels) {
     if (report.error) return `<p class="hint no">${esc(report.error)}</p>`;
     const count = report.rows.filter(row => row.flagged).length;
-    return `<div class="hx-log"><p>${count} flagged · ${report.rows.length} records</p>
+    return `<div class="hx-log"><p>${report.unscored ? 'Raw data' : count + ' flagged'} · ${report.rows.length} records</p>
       ${report.rows.map(row => `<div><b>${esc(row.record.id)}</b>
-        <strong class="${row.flagged ? 'incident-warn' : 'incident-ok'}">${row.flagged ? 'Review' : 'Pass'}</strong>
+        ${report.unscored ? '' : `<strong class="${row.flagged ? 'incident-warn' : 'incident-ok'}">${row.flagged ? 'Review' : 'Pass'}</strong>`}
         ${showLabels && row.expected !== row.flagged ? `<span class="hx-error">${row.expected ? 'Missed by this rule' : 'Extra alert'}</span>` : ''}
         <code>${details(row.record, client)}</code></div>`).join('')}</div>`;
   }
@@ -176,21 +191,24 @@ window.HexOS = function (A) {
     const { shift, client, i, id } = job;
     const report = H.check(client, active(client), shift.records);
     const next = pending()[0];
-    const referral = i < 2 && stars(client, 0) && stars(client, 1) && HARBOUR[HARBOUR.indexOf(client) + 1];
+    const index = HARBOUR.indexOf(client);
+    const referral = i === 1 && index % 3 !== 2 && HARBOUR[index + 1];
     show('hq', `${toolbar('Shift report')}<section class="box"><h2>${shift.subject}</h2>
       <p class="coin">${'★'.repeat(result.rating)}${'☆'.repeat(3 - result.rating)} ${result.pay ? '  +$' + result.pay : ''}</p>
       <p>${shift.outcome}</p><p>${shift.cause}</p>
       ${!result.verified ? '<p class="hint">For the verification star, check both sources and get the first recommendation right on a fresh attempt.</p>' : ''}
-      <p class="cap">${client.name} · Trust ${H.trust(state(), client)}/9</p>
+      <p class="cap">${client.name} · Trust ${H.trust(state(), client)}/${client.shifts.length * 3}</p>
+      ${i === 0 && index < 3 ? `<p class="hint yes">District unlocked · ${O.districts[index + 1]}. You can now take repeat calls from ${client.name}.</p>` : ''}
       ${referral ? `<p class="hint yes">Referral earned · ${referral.name}</p>` : ''}
       ${!report.pass ? `<p class="hint no">Your deployed rule missed ${report.missed} reviews and added ${report.extra} extra alerts. Test these rows in HexCode before replaying the shift.</p>${action('code', 'Tune this rule', job, true)}` : ''}
-      ${next ? action('ticket', 'Next · ' + next.shift.subject, next) : '<button class="btn" data-hx="home">See the festival</button>'}
+      ${next ? action('ticket', 'Next · ' + next.shift.subject, next) : '<button class="btn" data-hx="home">Return to HexOS</button>'}
+      <button class="btn alt" data-desk="shift">Take a call</button>
       <button class="btn alt" data-retry="${id}">Replay this shift</button></section>`, 'HexOS');
   }
 
   function monitor() {
     show('hq', `${toolbar('Deployed rules')}
-      ${HARBOUR.map(client => {
+      ${HARBOUR.filter(c => active(c) || available(c, 0)).map(client => {
         const i = H.current(state(), client);
         const job = byId(H.key(client, available(client, i) ? i : 1));
         const scan = active(client) && H.check(client, active(client), job.shift.records);
@@ -383,6 +401,11 @@ python ${name}.py ${name}.jsonl</pre>
 
   const pages = { home: desktop, city, client: clientView, mail, ticket, chat, code: editor, monitor,
     locker: () => history(false), news: () => history(true) };
+  app.addEventListener('change', event => {
+    if (!event.target.matches('.hx-switch')) return;
+    const job = byId(event.target.value);
+    if (job && available(job.client, job.i)) pages[event.target.dataset.route](job);
+  });
   app.addEventListener('click', event => {
     const button = event.target.closest('[data-hx],[data-ask],[data-choice],[data-retry]');
     if (!button || button.disabled) return;
@@ -421,7 +444,8 @@ python ${name}.py ${name}.jsonl</pre>
 
   function training() {
     return HARBOUR.filter(c => active(c) || signed(c)).map(c =>
-      `${c.name} · ${H.trust(state(), c)}/9 stars · ${active(c) ? c.title + ' deployed' : 'No active rule'}`);
+      `${c.name} · ${H.trust(state(), c)}/${c.shifts.length * 3} stars · ${active(c) ? c.title + ' deployed' : 'No active rule'}`)
+      .concat(state().ops.turn ? [`${state().ops.turn} on-call handoffs · ${O.offices[state().ops.office].name}`] : []);
   }
   function fromLesson(lesson) {
     const client = HARBOUR.find(c => c.lesson === lesson);

@@ -268,8 +268,26 @@ pre.code.given { border-left-color: var(--line); padding-top: 8px; padding-botto
 .hx-choice { text-align: left; }
 .hx-bubble { max-width: 94%; align-self: flex-start; background: var(--ink); padding: 12px; border-left: 3px solid var(--sky); }
 .hx-sent { align-self: flex-end; background: #14444b; border-color: var(--mint); }
-.hx-switch button { min-height: 44px; }
-.hx-switch button:disabled { opacity: .5; cursor: default; }
+.hx-switch, #hx-prompt input { min-width: 0; width: 100%; padding: 10px; font: 16px/22px var(--mono); color: var(--paper); background: var(--ink); border: 1px solid var(--line); }
+.hx-areas button { font: bold 13px/18px var(--mono); text-transform: none; flex: 1 0 auto; }
+.hx-areas button[aria-pressed=true] { color: var(--mint); box-shadow: inset 0 -3px var(--mint); background: #14444b; }
+.hx-page { width: 100%; display: flex; justify-content: space-between; gap: 6px; align-items: center; background: #14444b; padding: 8px 12px; min-height: 44px; font-size: 13px; color: var(--mint); }
+.hx-page b { color: var(--yolk); }
+.hx-week { text-align: center; background: var(--ink); padding: 12px 6px; }
+.hx-week > div { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); margin-top: 8px; gap: 3px; color: var(--mute); font-size: 12px; }
+.hx-week span { display: block; background: var(--sea); margin-top: 3px; line-height: 26px; }
+.hx-week .now { background: var(--yolk); color: var(--ink); font-weight: bold; }
+.hx-week .won { background: #14444b; color: var(--mint); }
+.hx-week .lost { color: var(--coral); }
+.hx-picks { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 5px; }
+.hx-picks .btn { padding-inline: 0; font: bold 14px/20px var(--mono); }
+#hx-console { height: 34vh; overflow: auto; color: var(--mint); background: #08131e; }
+.hx-entry:disabled { opacity: .65; }
+.hx-tools summary { overflow-wrap: anywhere; }
+@media (max-width: 380px) {
+  .hx-areas button, .hx-page, .hx-week > div { font-size: 11px; }
+  .hx-picks .btn { font-size: 12px; }
+}
 .hx-python { background: var(--ink); padding: 10px; color: var(--sky); }
 .hx-python label { font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .hx-python textarea { background: #123148; border: 1px solid var(--line); width: 100%; display: block; resize: vertical; min-height: 76px; padding: 8px; color: var(--yolk); font: 16px/22px var(--mono); }

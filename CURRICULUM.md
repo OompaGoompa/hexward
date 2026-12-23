@@ -50,13 +50,26 @@ The US [NICE Framework](https://niccs.cisa.gov/workforce-development/nice-framew
 
 ## Port Meridian and HexCode
 
-Players practise an expression on labelled examples, deploy it to a fictional client and investigate its results on two later shifts. Each dispatch awards one star for the recommendation, one for matching the review policy and one for checking both sources before the first correct call. The numerical thresholds are fictional client policies.
+Players practise an expression on labelled examples, deploy it to a fictional client and investigate its results on fresh records. The waterfront has nine dispatches. The Heights, Foundry and Exchange each have six. Each dispatch awards one star for the recommendation, one for matching the review policy and one for checking both sources and getting the first recommendation right. The numerical thresholds are fictional client policies.
 
 | Client | Practice | References |
 | --- | --- | --- |
 | Fernhill Dental | Combine independent evidence and verify disputed sign-ins, extending U | [Microsoft Entra risk investigation](https://learn.microsoft.com/en-us/entra/id-protection/howto-identity-protection-investigate-risk) |
 | Bramble Hotel | Compare SHA-256 file digests and distinguish an approved update from an unexplained change, extending I | [Python hashlib](https://docs.python.org/3/library/hashlib.html), [Web Crypto digest](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/digest) |
 | Gull Point Ferries | Check backup age and restore results, then select a recovery point, extending V | [CIS Control 11](https://www.cisecurity.org/controls/data-recovery) |
+| Larkspur University | Reconcile active access with departures and expired grants | [CIS Control 5](https://www.cisecurity.org/controls/account-management) |
+| Oxbow Museum | Compare public sharing with sensitivity and approval | [CIS Control 3](https://www.cisecurity.org/controls/data-protection) |
+| Redgate Hospital | Identify online devices with missing ownership or inventory records | [CIS Control 1](https://www.cisecurity.org/controls/inventory-and-control-of-enterprise-assets) |
+| Juniper Vets | Apply a local patch deadline based on criticality and check the installed version | [CIS Control 7](https://www.cisecurity.org/controls/continuous-vulnerability-management) |
+| Moonbeam Apps | Reconcile installed software with vendor support and approval | [CIS Control 2](https://www.cisecurity.org/controls/inventory-and-control-of-software-assets) |
+| Silverline Post | Spot missing events and distinguish a quiet source from failed collection | [CIS Control 8](https://www.cisecurity.org/controls/audit-log-management) |
+| Kestrel Couriers | Investigate payment changes using independent contact details and a second approver | [FBI business email compromise guidance](https://www.fbi.gov/how-we-can-help-you/common-frauds-and-scams/business-email-compromise) |
+| Thistle Bank | Check third-party access against termination dates and review history | [CIS Control 15](https://www.cisecurity.org/controls/service-provider-management) |
+| Harbour Radio | Review administrator grants for current authorization and sign-in protection | [CIS Control 6](https://www.cisecurity.org/controls/access-control-management) |
+
+**On-call exercise.** Start with the three records in `shift.jsonl`. Explain which field or combination meets the client policy. Compare the result with the deployed rule, then read the independent follow-up. Decide whether to escalate, document an explained alert or seek missing evidence. Download the handoff and ask which new fact would change that decision. Rules can pass the practice set and still miss a live exercise. Try a boundary value and retest.
+
+Correct decisions earn $55 and others earn $12. An accurate rule plus a correct first pick adds $15. The shift payout, office costs, retainer rates and standing are game mechanics. Handoffs, logs and clients are simulated. Files includes generated training records and excludes personal files loaded in HexCode.
 
 The exported scripts read [JSON](https://docs.python.org/3/library/json.html) records. The browser evaluates a bounded Python condition in the game interpreter. The downloaded version wraps that condition in a standalone Python function.
 

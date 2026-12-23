@@ -1,5 +1,7 @@
 # Hexward
 
+**2.6 · The Living World** brings 12 clients, 27 story dispatches and repeatable on-call shifts to Port Meridian. To get started, open **HQ → HexOS → HexMail** and take Fernhill Dental’s first request. Existing saves keep their waterfront progress.
+
 A pixel-art game that teaches cyber security from the ground up. You run a growing security company. You work through **76 contracts** by writing real Python-style code, **12 terminal labs** by typing real commands, and **night shifts** where alerts land on your desk and you decide which ones are attacks. It starts with a coding boot camp for people who have never written a line, runs through the A-to-Z foundations, then climbs into advanced, expert and master tiers that get harder as you go. It is made for iPhone and also runs on any modern browser.
 
 | Tier | Chapter | Contracts | You learn |
@@ -21,7 +23,10 @@ Each contract has lesson cards, a live network scene, a coding task, a debrief w
 
 ## Ways to play
 
-- **HexOS.** Open the desktop from HQ to visit Port Meridian. Respond to nine requests from a dental clinic, hotel and ferry operator. Review the records in Monitor, check independent evidence in HexChat and recommend a response in HexMail. Close two jobs per client to earn referrals and unlock the waterfront festival.
+- **HexOS.** Check records in Monitor, gather independent evidence in HexChat and recommend a response in HexMail. Each waterfront client’s first completed job opens a district. Finish two requests at each waterfront site to open the festival. Explore the Heights, Foundry and Exchange for 18 more dispatches.
+- **On call.** Pick the one record that matches the client’s policy, then weigh new evidence. An alert can require escalation, a documented closure or further investigation. The week advances one half-day per handoff, with a $10 night bonus. Leaving the game freezes the clock and the pending call.
+- **Company.** Sign retainers with clients you’ve helped. Story stars and on-call standing affect payments. At zero standing the client pauses payment until your next correct response. Upgrade from two slots at home to six at the loft or twelve at the tower. Rent and optional analyst fees settle at handoff. If you cannot cover costs, you move home and keep up to two retainers.
+- **Terminal and Files.** Query a simulated copy of your records with `wc -l shift.jsonl` or `grep PM- shift.jsonl`. Each visit starts with a fresh snapshot. Files includes the deployed scripts, sample logs and up to 14 handoff reports with the evidence, your decision and the recommended response.
 - **HexCode.** Write one Python condition per client. Run it against practice records and deploy it to the simulated client. Each later dispatch runs the deployed version on new records. You can keep editing a draft between calls.
 - **Run it, change it.** Most code examples in the lessons have a Run button. Guess what will happen, run it, then change it and see.
 - **Build it from blocks.** Stuck on a blank editor? Put the program together from pieces first, then type your own.
@@ -48,6 +53,8 @@ python hexward_signin.py hexward_signin.jsonl
 ```
 
 Each output line identifies one record and whether your rule sends it for review. For your own data, match the sample fields and types with one JSON object per line. In the browser the log limit is 100 records and 256 KB.
+
+To replay a pending call, open **HexOS → Files** and download `shift.jsonl` and the script named at the top of the screen. Save both to the same folder. For example, during a university call run `python hexward_access.py shift.jsonl`. Compare the flagged IDs with the policy and the client’s follow-up. The 12 checks use fictional client policies and simplified inputs. See the [curriculum and sources](CURRICULUM.md#port-meridian-and-hexcode) for the concepts behind each one.
 
 The hotel check also compares the SHA-256 digests of two local files. Select a trusted original and a current copy in HexCode (up to 1 MiB each), or supply paths to the downloaded script.
 
@@ -77,7 +84,7 @@ It then opens full screen and works without a connection.
 
 ## For trainers
 
-- **Record > Trainer mode** opens all 76 contracts, 12 labs, three Incident Files, the Detection Workshop and nine HexOS dispatches in any order.
+- **Record > Trainer mode** opens all 76 contracts, 12 labs, three Incident Files, the Detection Workshop and 27 HexOS dispatches in any order.
 - **Record > Copy record for my trainer** gives a text summary: stars, runs, hints used, first quiz scores, labs finished, and how well they judged alerts.
 - Records are stored on the player's own device and the player can change them. Treat them as a guide to progress, not as exam evidence.
 - Star 1 is for solving the contract. Star 2 is for code that also works on six other randomly made clients, so typing in the answers does not earn it. Star 3 is for a perfect quiz.
@@ -91,7 +98,8 @@ It then opens full screen and works without a connection.
 | Night shift alerts | `labs/alerts.js` |
 | Incident case files and detection exercise data | `labs/incidents.js` |
 | Incident simulation, scoring and screens | `js/incidents.js`, `js/incident-ui.js` |
-| Port Meridian clients, dispatches and exercises | `labs/harbour.js` |
+| Port Meridian clients, dispatches and exercises | `labs/harbour.js`, `labs/districts.js` |
+| On-call incidents, calendar, company, files and terminal | `js/operations.js`, `js/operations-ui.js` |
 | HexOS screens, city graphics, rule execution and Python downloads | `js/hexos.js`, `js/skyline.js`, `js/harbour.js` |
 | Glossary, Python help and sources | `js/manual.js` |
 | Hands-on lesson toys | `js/widgets.js` |

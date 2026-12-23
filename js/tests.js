@@ -158,7 +158,7 @@
     }
     city.drafts.signin = 'unfinished';
     const loaded = Harbour.normalize(JSON.parse(JSON.stringify(city)));
-    say(loaded.news.length === 9 && HARBOUR.every(client => Harbour.trust(loaded, client) === 9)
+    say(loaded.news.length === 27 && HARBOUR.length === 12 && HARBOUR.every(client => Harbour.trust(loaded, client) === client.shifts.length * 3)
       && loaded.deployed.signin === clinic.solution && loaded.drafts.signin === 'unfinished', 'HexOS preserves deployed checks independently from drafts');
     say(['no_such_field', 'True or reported()', 'denials = 3', '007', 'denials', 'reported; pass'].every(code => Harbour.check(clinic, code).error),
       'HexCode rejects unsupported syntax and non-boolean results');
@@ -166,6 +166,64 @@
     try { Harbour.parseLog(clinic, '{"id":"A","denials":"0","new_device":false,"reported":true}'); }
     catch (error) { rejected = error.message.includes('Line 1'); }
     say(rejected, 'HexCode identifies malformed data without silently converting the field type');
+    const O = Operations;
+    const legacy = Harbour.normalize({ cases: trial.cases, deployed: trial.deployed });
+    say(legacy.ops.turn === 0 && Harbour.available(legacy, HARBOUR[3], 0)
+      && !Harbour.available(legacy, HARBOUR[6], 0) && !Harbour.available(legacy, HARBOUR[4], 0),
+      'legacy waterfront saves open the right district without skipping its referrals');
+    O.dispatch(legacy);
+    const savedCall = Harbour.normalize(legacy).ops.call;
+    say(savedCall.id === clinic.id && savedCall.seed === legacy.ops.call.seed
+      && JSON.stringify(O.draw(savedCall)) === JSON.stringify(O.draw(legacy.ops.call)), 'saved calls preserve evidence and ordering');
+    for (const client of HARBOUR) {
+      const decisions = new Set();
+      const valid = Array.from({ length: 32 }, (_, i) => i + 1).every(seed => {
+        const { records, decision, clue, order } = O.draw({ id: client.id, seed });
+        decisions.add(decision);
+        const report = Harbour.check(client, client.solution, Harbour.parseLog(client, Harbour.jsonl(records)));
+        return records.length === 3 && records.filter(client.expected).length === 1 && report.pass
+          && new Set(records.map(r => r.id)).size === 3 && clue && O.finding(client, records.find(client.expected))
+          && order.slice().sort().join('') === '012';
+      });
+      say(valid && decisions.size === 3, client.name + ' generates valid records and all three on-call outcomes');
+    }
+    const game = { harbour: loaded, credits: 319 }, ops = loaded.ops;
+    say(O.toggle(loaded, clinic) && O.toggle(loaded, hotel) && !O.toggle(loaded, HARBOUR[2])
+      && !O.upgrade(game) && game.credits === 319, 'home office enforces capacity and the upgrade price');
+    game.credits++;
+    say(O.upgrade(game) && game.credits === 0 && O.toggle(loaded, HARBOUR[2])
+      && O.forecast(loaded).rent === 18 && O.forecast(loaded).income === 60,
+      'office upgrade and client retainers affect the forecast');
+    const firstCall = ops.call, draw = O.draw(firstCall), pick = draw.records.findIndex(draw.client.expected);
+    firstCall.analyst = true;
+    say(!O.settle(game, firstCall.seed, draw.decision) && !O.investigate(loaded, -1, pick)
+      && O.investigate(loaded, firstCall.seed, (pick + 1) % 3) && firstCall.mistake && !firstCall.investigated
+      && ops.turn === 0 && game.credits === 0, 'an unverified or stale call cannot charge or advance the clock');
+    O.investigate(loaded, firstCall.seed, pick);
+    const result = O.settle(game, firstCall.seed, draw.decision);
+    say(result.row.fee === 55 && result.row.expenses === 28 && game.credits === 87 && ops.turn === 1
+      && ops.call.id !== firstCall.id && !O.settle(game, firstCall.seed, draw.decision)
+      && O.draw(result.row).clue === draw.clue, 'one settlement, analyst fee, first-pick penalty and replayable handoff');
+    const oldStanding = ops.standing[clinic.id];
+    const play = correct => {
+      const call = ops.call, d = O.draw(call);
+      O.investigate(loaded, call.seed, d.records.findIndex(d.client.expected));
+      return O.settle(game, call.seed, (d.decision + (correct ? 0 : 1)) % 3);
+    };
+    ops.standing[ops.call.id] = 1;
+    const night = play(false);
+    say(oldStanding === 3 && night.row.fee === 37 && night.after === 0 && O.fee(loaded, O.clientById(night.row.id)) === 0,
+      'night differential applies and poor standing suspends payments');
+    ops.office = 2;
+    ops.contracts = [];
+    game.credits = 1;
+    const eviction = play(false);
+    say(eviction.moved && ops.office === 0 && game.credits === 0 && eviction.row.expenses === 28,
+      'an uncovered lease returns the player home and records only actual costs');
+    while (ops.turn < 15) play(true);
+    const restored = Harbour.normalize(JSON.parse(JSON.stringify(loaded)));
+    say(ops.ledger.length === 14 && restored.ops.ledger[13].turn === 1 && O.clock(ops.turn) === 'Week 2 · Mon · Night'
+      && restored.ops.ledger[0].seed === ops.ledger[0].seed, 'week rollover keeps the latest 14 handoffs through backup');
   }
   say(SOURCES.length > 5 && SOURCES.every(x => x.length === 3 && /^https:\/\//.test(x[2])), 'sources have a name, a reason and a secure address');
   const h = document.createElement('h2'); h.textContent = R.fail.length ? `${R.fail.length} FAILED` : `All ${R.pass} tests passed`; h.className = R.fail.length ? 'no' : 'ok'; out.prepend(h);

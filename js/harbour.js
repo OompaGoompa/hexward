@@ -170,7 +170,7 @@ if __name__ == "__main__":
   }
 
   const key = (client, index) => client.id + '-' + index;
-  const fresh = () => ({ drafts: {}, deployed: {}, cases: {}, news: [] });
+  const fresh = () => ({ drafts: {}, deployed: {}, cases: {}, news: [], ops: Operations.fresh() });
   function normalize(saved) {
     const state = fresh();
     for (const client of HARBOUR) {
@@ -190,6 +190,7 @@ if __name__ == "__main__":
     const closed = Object.keys(state.cases).filter(id => state.cases[id].stars);
     const order = Array.isArray(saved?.news) ? saved.news.filter(id => closed.includes(id)) : [];
     state.news = [...new Set([...order, ...closed])];
+    state.ops = Operations.normalize(saved?.ops, state);
     return state;
   }
 
@@ -197,10 +198,12 @@ if __name__ == "__main__":
     return state.cases[key(client, i)]?.stars || 0;
   }
   function available(state, client, i, trainer) {
+    if (!client.shifts[i]) return false;
     if (trainer || stars(state, client, i)) return true;
     const index = HARBOUR.indexOf(client);
-    if (i === 2) return HARBOUR.every(c => stars(state, c, 0) && stars(state, c, 1));
+    if (i === 2) return Operations.clients(0).every(c => stars(state, c, 0) && stars(state, c, 1));
     if (i === 1) return !!stars(state, client, 0);
+    if (index > 0 && index % 3 === 0) return !!stars(state, HARBOUR[index / 3 - 1], 0);
     return index === 0 || [0, 1].every(n => stars(state, HARBOUR[index - 1], n));
   }
   function trust(state, client) {
@@ -224,6 +227,7 @@ if __name__ == "__main__":
     const rating = 1 + Number(scan.pass) + Number(verified);
     entry.stars = Math.max(old, rating);
     if (!old) state.news.unshift(id);
+    Operations.dispatch(state);
     const pay = (old ? 0 : 80 + index * 60) + (entry.stars - old) * 20;
     return { pay, rating, verified };
   }
