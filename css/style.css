@@ -310,6 +310,39 @@ pre.code.given { border-left-color: var(--line); padding-top: 8px; padding-botto
 @media (max-width: 355px) {
   .hx-grid button, .hx-sites span { font-size: 13px; }
 }
+/* Dead Air · case board and timeline */
+.air-launch { background: #443364; border-color: var(--violet); }
+.air-launch b, .air-launch .hx-arrow { color: #e2cdff; }
+.air-hero { background: linear-gradient(135deg,#322d5c,#572e56); border-left: 4px solid var(--violet); }
+.air-hero h2 { color: var(--yolk); font-size: 32px; line-height: 36px; }
+.air-wave { display: flex; gap: 2px; height: 58px; align-items: center; background: repeating-linear-gradient(90deg,#10172c 0 19px,#292b4b 19px 20px); padding: 4px 6px; }
+.air-wave i { flex: 1; background: var(--mint); }
+.air-wave i:nth-child(n+40) { background: var(--yolk); }
+.air-table > div { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 4px; overflow-wrap: anywhere; }
+.air-table progress { grid-column: 1 / -1; width: 100%; height: 10px; accent-color: var(--violet); }
+.air-table > div:first-of-type progress { accent-color: var(--mint); }
+.air-steps { display: grid; grid-template-columns: repeat(4,1fr); gap: 3px; font: bold 13px/34px var(--mono); color: var(--mute); text-align: center; }
+.air-steps span { background: var(--ink); }
+.air-steps .now { background: var(--yolk); color: var(--ink); }
+.air-steps .done { color: var(--mint); }
+.air-guide { padding: 10px; background: var(--ink); }
+.air-guide > * + *, .air-table details p { margin-top: 10px; }
+.air-guide a { display: block; color: var(--sky); }
+.air-guide summary, .air-table summary { cursor: pointer; color: var(--yolk); }
+.air-lab select { display: block; margin-top: 4px; }
+#air-events { display: grid; gap: 6px; }
+.air-event { width: 100%; min-width: 0; text-align: left; display: grid; gap: 3px; background: var(--ink); color: var(--paper); padding: 10px; border-left: 4px solid var(--line); overflow-wrap: anywhere; font-size: 14px; }
+.air-event span, .air-event b { color: var(--sky); }
+.air-event small { font-size: 12px; color: var(--mute); }
+.air-event[aria-pressed=true] { background: #10464a; border-color: var(--mint); }
+.air-event[aria-pressed=true] span::before { content: '✓ '; color: var(--mint); }
+.air-event:disabled { opacity: .7; cursor: default; }
+#air-pins { overflow-wrap: anywhere; }
+#air-pins .chip { margin-top: 8px; }
+@media (max-width: 355px) {
+  .air-steps { font-size: 11px; }
+  .air-event small { font-size: 11px; }
+}
 /* extra lesson toys */
 .tree { display: grid; gap: 4px; } .tree button { text-align: left; background: var(--ink); min-height: 44px; padding: 8px 10px; font-size: 14px; white-space: pre-wrap; } .tree .bad { color: var(--coral); } .tree .on { box-shadow: inset 0 0 0 2px var(--yolk); }
 

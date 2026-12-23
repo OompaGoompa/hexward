@@ -225,6 +225,62 @@
     say(ops.ledger.length === 14 && restored.ops.ledger[13].turn === 1 && O.clock(ops.turn) === 'Week 2 · Mon · Night'
       && restored.ops.ledger[0].seed === ops.ledger[0].seed, 'week rollover keeps the latest 14 handoffs through backup');
   }
+  {
+    const F = Forensics, game = { credits: 0, air: F.normalize() };
+    const act = (i, action, value) => F.act(game, i, action, value);
+    const baseline = F.parse(F.evidence(0));
+    const sample = JSON.parse(F.evidence(0).split('\n')[0]);
+    const rejects = text => { try { F.parse(text); return false; } catch { return true; } };
+    say(baseline.map(r => r.id).join() === 'F2,F4,F3,F6,F1,F5' && baseline[2].utc === '2026-06-18T23:59:30Z',
+      'UTC ordering crosses midnight and handles both offset directions');
+    say(['2026-02-29T00:00:00Z','2026-01-01T24:00:00Z','2026-06-18T12:00:00','2026-05-01T13:00:00-00:00',
+      '2026-01-01T23:10:11+01:60'].every(time => rejects(JSON.stringify({ ...sample, time }))),
+      'invalid calendar days, clocks, offsets and ambiguous timestamps rejected');
+    say(rejects('') && rejects('null') && rejects('bad') && rejects('{}') && rejects(F.evidence(0) + F.evidence(0))
+      && rejects(Harbour.jsonl(Array.from({length:101}, (_,id)=>({ ...sample, id:String(id) })))),
+      'log imports reject duplicate IDs, missing fields, empty, malformed and oversized inputs');
+    const ties = F.parse('\uFEFF' + Harbour.jsonl([sample, { ...sample, id:'A', time:'2026-06-18T17:01:10-07:00' }]));
+    say(ties[0].id === 'F1' && F.selected(ties, ['A','F1']).seconds === 0, 'equal instants retain input order');
+    say(!act(1,'intake',0) && !act(0,'choices',0) && !act(0,'link') && !act(0,'pin','F1'), 'no skipping a chapter or evidence phase');
+    const complete = (i, mistakes) => {
+      const c = DEAD_AIR[i], rows = F.parse(F.evidence(i));
+      const time = F.selected(rows, c.pair);
+      say(time.seconds === [100,72,155,117][i] && time.pair[0].ref === time.pair[1].ref && time.pair[0].id === c.pair[0],
+        c.title + ' independent sources align in UTC');
+      if (mistakes) act(i, 'intake', 1);
+      act(i, 'intake', 0);
+      if (mistakes) {
+        say(act(i,'consult',0)?.ok && !act(i,'consult',1), c.title + ' one advisory per file');
+        act(i, 'pin', rows.find(r => !c.pair.includes(r.id)).id);
+        act(i, 'pin', c.pair[0]);
+        say(act(i, 'link').ok === false && !act(i, 'choices', 0), c.title + ' unrelated evidence blocks closure');
+        act(i, 'pin', game.air.files[i].pins[0]);
+      } else act(i,'pin',c.pair[0]);
+      game.air = F.normalize(JSON.parse(JSON.stringify(game.air)));
+      act(i, 'pin', c.pair[1]);
+      say(act(i,'link')?.ok && !act(i,'consult',1), c.title + ' resumes from a saved pin and locks evidence');
+      if (mistakes) act(i,'choices',2);
+      return act(i,'choices',0);
+    };
+    DEAD_AIR.forEach((c,i) => {
+      const result = complete(i,true);
+      say(result.rating === 1 && result.pay === 120 && !act(i,'choices',0), c.title + ' paid only once with fee deducted');
+    });
+    say(!game.air.awarded && F.standings(game.air).other[0] === 11 && game.credits === 480, 'rival leads after four assisted cases');
+    DEAD_AIR.forEach((c,i) => {
+      act(i,'replay');
+      const res = complete(i,false);
+      say(res.pay === 60 && res.bonus === (i === 3 ? 250 : 0), c.title + ' replay only pays for gains');
+    });
+    game.air = F.normalize(game.air);
+    act(0, 'replay');
+    const final = complete(0,false);
+    say(!final.pay && !final.bonus && game.credits === 970 && game.air.awarded && F.report(game.air).includes('B19'),
+      'winner bonus persists, best scores and archived evidence survive replay');
+    const corrupted = F.normalize({files:[{ collected:true, pins:['F1','F1','fake'], linked:true, advisor:5 },{stars:3}], awarded:true});
+    say(!corrupted.files[0].linked && corrupted.files[0].pins.length === 1 && !corrupted.files[1].stars && !corrupted.awarded,
+      'impossible pin pairs and out-of-order chapters do not unlock later files');
+  }
   say(SOURCES.length > 5 && SOURCES.every(x => x.length === 3 && /^https:\/\//.test(x[2])), 'sources have a name, a reason and a secure address');
   const h = document.createElement('h2'); h.textContent = R.fail.length ? `${R.fail.length} FAILED` : `All ${R.pass} tests passed`; h.className = R.fail.length ? 'no' : 'ok'; out.prepend(h);
 })();

@@ -1,6 +1,8 @@
 # Hexward
 
-**2.6 · The Living World** brings 12 clients, 27 story dispatches and repeatable on-call shifts to Port Meridian. To get started, open **HQ → HexOS → HexMail** and take Fernhill Dental’s first request. Existing saves keep their waterfront progress.
+**2.7 · Dead Air** starts with a false ferry announcement. Trace it through four linked investigations, compete with two rival firms and build a timeline from 24 fictional records. Open **HQ → Open HexOS → Dead Air** to play. Earlier saves keep their progress.
+
+For the original Port Meridian campaign, open **HexOS → HexMail** and take Fernhill Dental’s first request. The city has 12 clients, 27 story dispatches and repeatable on-call shifts.
 
 A pixel-art game that teaches cyber security from the ground up. You run a growing security company. You work through **76 contracts** by writing real Python-style code, **12 terminal labs** by typing real commands, and **night shifts** where alerts land on your desk and you decide which ones are attacks. It starts with a coding boot camp for people who have never written a line, runs through the A-to-Z foundations, then climbs into advanced, expert and master tiers that get harder as you go. It is made for iPhone and also runs on any modern browser.
 
@@ -42,6 +44,23 @@ The lessons are written in our own words and checked against public sources, inc
 **Contracts unlock as you solve them.** A chapter stays locked until you have cleared the ones it builds on, so the difficulty ramps up instead of dropping you in at the deep end. The money you earn buys **upgrades** that change how you play — faster run speeds, analysts who raise every fee, a free first hint — and **office decor** you can customise. A six-part training record (Coding, Networks, Defence, Attack, Response, Engineering) fills in as you solve the contracts in each area.
 
 **The client networks are simulated.** HexCode also lets you check files you choose on your own device. These files stay local and their contents are left out of saved games. Use the skills only on systems you own or have written permission to test.
+
+## Dead Air and the forensics lab
+
+Choose which records to preserve, pin two events that support a finding, then recommend a response. Each file saves your work. The case board keeps earlier clues visible. Closed files contribute to a downloadable investigation report.
+
+Kite Security and Anchor IR also submit reports. Before linking evidence, you can commission one tip per file for $30 from your fee. The rival gains a point. That choice stays on replay. Beat both firms after all four files to win a $250 city contract. Replaying can improve your best stars. Each new star pays once, and so does the city bonus.
+
+**HexOS → Digital forensics lab** provides unscored practice. Compare UTC timestamps, filter exact references and measure elapsed time between two records. Download `timeline.py` and `events.jsonl` together. With Python 3.8 or newer, run these commands in that folder.
+
+```sh
+python timeline.py events.jsonl
+python timeline.py events.jsonl --ref B17
+```
+
+You can also load an authorized local log. Each line should be a JSON object with five nonempty text fields named `id`, `time`, `source`, `ref` and `event`. Give every event a unique ID. Use whole seconds, a year from 2000 through 2099 and a known offset such as `2026-06-18T19:59:30-04:00` or `2026-06-18T23:59:30Z`. The tool retains those fields and adds `utc`, ignoring extra fields. The browser accepts up to 100 records and 256 KB. Local imports stay in the lab view and are excluded from saves and exports.
+
+In **Files** and **Terminal**, collected case logs appear as `evidence-1.jsonl` through `evidence-4.jsonl`. Try `grep B17 evidence-1.jsonl` after collecting the first file. The in-game shell uses temporary copies. The [curriculum](CURRICULUM.md#dead-air-and-digital-forensics) includes teaching notes and sources.
 
 ## Take a check into Python
 
@@ -98,6 +117,7 @@ It then opens full screen and works without a connection.
 | Night shift alerts | `labs/alerts.js` |
 | Incident case files and detection exercise data | `labs/incidents.js` |
 | Incident simulation, scoring and screens | `js/incidents.js`, `js/incident-ui.js` |
+| Dead Air, rival firms, forensics lab and Python timeline export | `labs/dead-air.js`, `js/forensics.js`, `js/forensics-ui.js` |
 | Port Meridian clients, dispatches and exercises | `labs/harbour.js`, `labs/districts.js` |
 | On-call incidents, calendar, company, files and terminal | `js/operations.js`, `js/operations-ui.js` |
 | HexOS screens, city graphics, rule execution and Python downloads | `js/hexos.js`, `js/skyline.js`, `js/harbour.js` |

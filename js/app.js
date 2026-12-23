@@ -7,7 +7,7 @@
   const mark = s => esc(s).split(/(`[^`]+`)/).map(p => p[0] === '`' && p.length > 1 ? `<code>${p.slice(1, -1)}</code>` : p.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*([^*\s][^*]*?)\*/g, '<em>$1</em>')).join('').replace(/\n/g, '<br>');
 
   /* ---------- progress ---------- */
-  const fresh = () => ({ v: 1, name: '', company: '', credits: 0, done: {}, code: {}, tries: {}, hints: {}, shop: {}, labs: {}, blocks: {}, shift: { n: 0, lvl: 1, best: 0, seen: 0, right: 0, miss: 0, false: 0 }, incidents: Incident.fresh(), harbour: Harbour.fresh(), sound: true, all: false });
+  const fresh = () => ({ v: 1, name: '', company: '', credits: 0, done: {}, code: {}, tries: {}, hints: {}, shop: {}, labs: {}, blocks: {}, shift: { n: 0, lvl: 1, best: 0, seen: 0, right: 0, miss: 0, false: 0 }, incidents: Incident.fresh(), harbour: Harbour.fresh(), air: Forensics.fresh(), sound: true, all: false });
   let G = fresh();
   function valid(d) {
     const g = fresh(); if (!d || typeof d !== 'object' || d.v !== 1) return null; const str = (x, n) => typeof x === 'string' ? x.slice(0, n) : '', num = x => Number.isFinite(x) && x >= 0 ? Math.floor(x) : 0;
@@ -16,6 +16,7 @@
     MISSIONS.forEach(m => { if ((d.blocks || {})[m.id]) g.blocks[m.id] = 1; }); LABS.forEach(l => { const x = (d.labs || {})[l.id]; if (x) g.labs[l.id] = { a: !!x.a, b: !!x.b, c: !!x.c, first: Number.isFinite(x.first) ? num(x.first) : null, when: str(x.when, 10) }; }); Object.keys(g.shift).forEach(k => { g.shift[k] = num((d.shift || {})[k]); }); g.shift.lvl = Math.min(4, Math.max(1, g.shift.lvl));
     g.incidents = Incident.normalize(d.incidents);
     g.harbour = Harbour.normalize(d.harbour);
+    g.air = Forensics.normalize(d.air);
     SHOP.forEach(s => { const n = num((d.shop || {})[s.id]); if (n) g.shop[s.id] = Math.min(n, s.price.length); }); return g;
   }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(G)); } catch (e) { /* private mode: progress lasts until the page closes */ } };

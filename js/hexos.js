@@ -29,6 +29,7 @@ window.HexOS = function (A) {
   const action = (route, label, job, alt = false) =>
     `<button class="btn${alt ? ' alt' : ''}" data-hx="${route}" data-ticket="${job.id}">${esc(label)}</button>`;
   OperationsUI(A, { toolbar, table, download });
+  const air = ForensicsUI(A, { toolbar, download });
   const map = () => `<div class="seg hx-areas">${O.districts.map((name, i) =>
     `<button data-area="${i}" aria-pressed="${area === i}">${name}</button>`).join('')}</div>
     <div class="hx-map"><canvas class="pix" width="240" height="128" id="harbour-map" role="img" aria-label="Port Meridian · ${O.districts[area]}"></canvas>
@@ -71,6 +72,8 @@ window.HexOS = function (A) {
           ? `data-desk="${route}"` : `data-hx="${route}" data-ticket="${launch.id}"`;
         return `<button ${attr}>${spr(icon)}<span>${name}</span>${route === 'mail' && queue.length ? `<small>${queue.length}</small>` : ''}</button>`;
       }).join('')}</div></section>
+      ${air.banner()}
+      <button class="hx-entry" data-air="lab">${spr('log')}<span>Digital forensics lab<small>Compare timestamps · Export Python</small></span><b>→</b></button>
       ${next ? `<section class="box hx-message"><div class="sub">${next.i === 2 ? 'Festival shift' : O.districts[O.districtOf(next.client)]} · ${next.client.name}</div>
         <h2>${next.shift.subject}</h2><p>${next.shift.brief}</p>${action('ticket', 'Read dispatch', next)}</section>`
         : `<section class="box"><h2>The lights stayed on</h2><p>All ${jobs.length} dispatches are closed. Take calls from across the city or replay jobs to improve your stars.</p>
@@ -222,6 +225,7 @@ window.HexOS = function (A) {
     const records = jobs.filter(job => state().cases[job.id]?.asked.some(Boolean));
     const items = news ? state().news.map(byId) : records;
     show('hq', `${toolbar(news ? 'City news' : 'Evidence locker')}
+      ${air.banner()}
       ${items.length ? items.map(job => {
         const { shift, id } = job;
         const body = news ? `<p>${shift.outcome}</p>` : shift.questions.map(([label, reply], i) =>
@@ -445,7 +449,7 @@ python ${name}.py ${name}.jsonl</pre>
   function training() {
     return HARBOUR.filter(c => active(c) || signed(c)).map(c =>
       `${c.name} · ${H.trust(state(), c)}/${c.shifts.length * 3} stars · ${active(c) ? c.title + ' deployed' : 'No active rule'}`)
-      .concat(state().ops.turn ? [`${state().ops.turn} on-call handoffs · ${O.offices[state().ops.office].name}`] : []);
+      .concat(state().ops.turn ? [`${state().ops.turn} on-call handoffs · ${O.offices[state().ops.office].name}`] : [], air.training());
   }
   function fromLesson(lesson) {
     const client = HARBOUR.find(c => c.lesson === lesson);

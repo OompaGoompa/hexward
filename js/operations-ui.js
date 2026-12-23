@@ -110,7 +110,8 @@ window.OperationsUI = function (A, helpers) {
       ${next ? `<p>${next.name} fits ${next.slots} clients at $${next.cost} per shift. If cash runs out you return home with your first two retainers.</p>
         <button class="btn" id="hx-upgrade" ${A.G.credits < next.price ? 'disabled' : ''}>Move to ${next.name} · $${next.price}</button>` : ''}
       <p>${A.own('staff') ? 'Assign an analyst in On call to identify the policy match for $10 per call.' : 'Hire an analyst in the Shop to help identify policy matches.'}</p>
-      <button class="chip" data-go="shop">Open Shop</button>${link('shift','On call')}</section>
+      <button class="chip" data-go="shop">Open Shop</button>${link('shift','On call')}
+      <button class="btn alt" data-air="board">City contract · Rival firms</button></section>
       <section class="box"><h2>Service agreements</h2>
       <p>Close one request to earn a client. Stars and correct calls raise fees. At zero standing payments pause until your next correct call. All clients can still call.</p>
       ${clients.map(c => {
@@ -136,6 +137,12 @@ window.OperationsUI = function (A, helpers) {
   function snapshots() {
     const s = state(), call = s.ops.call;
     const files = {};
+    if (A.G.air.files.some(file => file.stars)) files['dead-air.txt'] = Forensics.report(A.G.air);
+    A.G.air.files.forEach((file, i) => {
+      if (!file.collected && !file.stars) return;
+      files['timeline.py'] = Forensics.python();
+      files[`evidence-${i + 1}.jsonl`] = Forensics.evidence(i);
+    });
     if (call) {
       const { client, records } = O.draw(call);
       files['shift.jsonl'] = H.jsonl(records);
@@ -176,6 +183,7 @@ window.OperationsUI = function (A, helpers) {
       files: Object.fromEntries(Object.entries(items).map(([name, text]) => ['/home/hex/' + name, text])) });
     const shell = new Sh.Shell(net, host, 'hex');
     const examples = items['shift.jsonl'] ? ['cat policy.txt', 'wc -l shift.jsonl', 'grep PM- shift.jsonl'] : ['ls', 'cat ' + Object.keys(items)[0]];
+    if (items['evidence-1.jsonl']) examples.push('grep B17 evidence-1.jsonl');
     show('hq', `${toolbar('Terminal')}<section class="box hx-tools">
       <p>Practice shell · Local copies reset when you leave. Use Files to download scripts for Python 3.</p>
       <pre class="cmd" id="hx-console" aria-live="polite"></pre>

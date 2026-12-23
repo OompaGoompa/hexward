@@ -73,6 +73,21 @@ Correct decisions earn $55 and others earn $12. An accurate rule plus a correct 
 
 The exported scripts read [JSON](https://docs.python.org/3/library/json.html) records. The browser evaluates a bounded Python condition in the game interpreter. The downloaded version wraps that condition in a standalone Python function.
 
+## Dead Air and digital forensics
+
+Four linked case files teach evidence selection, examination, analysis and reporting. The scenario, companies, payment data and competition are fictional. The teaching model draws on [NIST SP 800-86](https://csrc.nist.gov/pubs/sp/800/86/final) for forensic work during incident response and [NIST SP 800-61 Rev. 3](https://csrc.nist.gov/pubs/sp/800/61/r3/final) for response and recovery. The game uses simplified copies and assumes synchronized source clocks. It does not model a legal chain of custody.
+
+| File | Skill | Debrief prompt |
+| --- | --- | --- |
+| The midnight boat | Preserve volatile records and reconcile time zones | Which source shows what a listener actually heard? |
+| The borrowed badge | Compare a grant change with later application activity | How can a sign-in denial coexist with a successful request? |
+| The second ledger | Match exact references and distinguish receipt from settlement | Which claim is specific to one payment? |
+| Back on air | Verify the restored output and state remaining uncertainties | Which conclusions about identity and harm are still unsupported? |
+
+In the practice lab, sort a mixed-offset log using the browser and the downloaded script. Compare the first production edit and broadcast. Students should find 100 seconds between them across midnight UTC. Ask what would change if the recorder clock were two minutes fast. Converting offsets cannot repair clock drift or establish causation.
+
+The lab uses a limited [RFC 3339](https://www.rfc-editor.org/rfc/rfc3339#section-4.2) timestamp format with whole seconds and known offsets. The Python export converts aware timestamps with [datetime.astimezone](https://docs.python.org/3/library/datetime.html#datetime.datetime.astimezone). It keeps the original timestamp and preserves input order when times tie.
+
 ## Incident Files and Detection Workshop
 
 Incident Files use fictional records to teach investigation, containment, recovery and handoffs. The three cases share a client, so an evidence-backed handoff carries forward to the next case.
