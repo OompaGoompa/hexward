@@ -13,6 +13,7 @@ window.RangeUI = function (A) {
     const S = A.G.shift, nx = next();
     A.show('range', `<p>A pretend network with real commands. Every machine here is made up, so you cannot hurt anyone. You can still break the rules, so read the scope first.</p>
       ${shiftBox(S)}
+      <section class="box"><h2>Incident Files</h2><p class="cap">Follow connected alerts and verify recovery for Fernhill Dental.</p><button type="button" class="btn alt" data-go="incidents">Open Incident Files</button></section>
       <h2 class="tier">Hands-on labs</h2>
       <div style="display:grid;gap:8px">${LABS.map(l => { const o = open(l); return `<button type="button" class="lab${l === nx ? ' next' : ''}" ${o ? `data-lab="${l.id}"` : 'disabled'} aria-label="${esc(l.name)}, ${l.side}, ${o ? stars(l.id).filter(Boolean).length + ' of 3 stars' : 'locked'}">${spr(o ? l.sprite : 'lock')}<span class="grow"><b class="px">${esc(l.name)}</b><span class="sub">${l.side}. ${esc(l.client)}</span></span><span class="end"><span class="s stars">${starHTML(l.id)}</span><span class="coin">$${pay(l)}</span></span></button>`; }).join('')}</div>
       <p class="cap">Three stars each: finish it, finish it without being shown a command, and get the report right.</p>`, 'The Range');
@@ -111,6 +112,7 @@ window.RangeUI = function (A) {
     A.quiz($('#quiz'), l.report, 'Question', ok => {
       const d = A.G.labs[l.id], all = ok === l.report.length; let e = 0; if (d.first === null) d.first = ok; if (all && !d.c) { d.c = true; e = 40; A.G.credits += e; beep('good'); } A.save(); return `<h2>${ok} of ${l.report.length} right</h2><div class="stars">${starHTML(l.id)}</div><p>${all ? 'A clear report. The client can act on it.' : 'Have another go. You need them all for the star.'}</p>${e ? `<div class="coin">+$${e}</div>` : ''}`;
     });
+    if (l.id === 'R2') $('main').insertAdjacentHTML('beforeend', '<section class="box"><h2>Fernhill Dental called back</h2><p>Two staff sign-ins were flagged before reception opens. They want you on the case.</p><button type="button" class="btn" data-go="incidents">Open Incident Files</button></section>');
   }
 
   /* ---------- night shift ---------- */

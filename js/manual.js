@@ -6,8 +6,11 @@ window.TERMS = [
   ['Active Directory', 'Microsoft\'s system for managing users and computers in a Windows network.', 'G'],
   ['AES', 'The standard symmetric cipher. One key locks and unlocks.', 'K'],
   ['Alert fatigue', 'When so many false alarms fire that people stop looking.', 'U'],
+  ['Alert threshold', 'The point at which a rule sends a record for review. A threshold reflects the client’s policy. Check the evidence before acting.', 'U'],
   ['Argon2id', 'A slow, memory-hungry hash made for passwords. A good default.', 'H'],
   ['Attack surface', 'Everything an attacker could reach and try.', 'C'],
+  ['Backup verification', 'Restoring a copy in isolation and checking the result against the data you need to recover.', 'V'],
+  ['Baseline', 'A trusted reference such as the approved file digests used to check a software release.', 'I'],
   ['Authentication', 'Proving who you are.', 'G'],
   ['Authorisation', 'Deciding what you are allowed to do.', 'G'],
   ['Backporting', 'Fixing a flaw in an old version without changing its version number.', 'M'],
@@ -157,6 +160,10 @@ window.PYTHON = [
 /* Where the lessons come from: [name, what it shaped, address]. Hexward explains everything in its own words
    and is not connected with, or approved by, any of them. */
 window.SOURCES = [
+  ['Python standard library', 'Reading JSON records in exported HexCode scripts.', 'https://docs.python.org/3/library/json.html'],
+  ['Python hashlib', 'File comparisons in the Bramble Hotel assignment.', 'https://docs.python.org/3/library/hashlib.html'],
+  ['Microsoft Entra risk investigation', 'Assessing a sign-in and verifying activity with the user.', 'https://learn.microsoft.com/en-us/entra/id-protection/howto-identity-protection-investigate-risk'],
+  ['CIS Control 11', 'Trusted recovery for Gull Point Ferries.', 'https://www.cisecurity.org/controls/data-recovery'],
   ['CS50 Cybersecurity, Harvard', 'A free course in five lectures: accounts, data, systems, software and privacy. Hexward covers every one of those areas. Watch it alongside the game.', 'https://cs50.harvard.edu/cybersecurity/'],
   ['NIST SP 800-63B-4', 'The current rules for passwords and login: long, not complicated, and checked against leaks.', 'https://pages.nist.gov/800-63-4/sp800-63b.html'],
   ['OWASP Top 10, 2025', 'The ten biggest risks for web applications. Every one of them has a contract or lab here.', 'https://owasp.org/Top10/2025/'],

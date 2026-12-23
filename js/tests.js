@@ -80,6 +80,93 @@
   { const no = LABS.filter(l => !Px.SPR[l.sprite] || !(l.report || []).length || !l.report.every(q => q.a[q.c] && q.why)); say(!no.length, 'every lab has a picture and a report', no.map(l => l.id).join(', ')); }
   /* alerts: harmless ones carry no clue, threats carry at least one, and the labels never give it away */
   ALERTS.forEach(a => { let bad = ''; for (let s = 1; s <= 100 && !bad; s++) { const y = a.make(new Eng.World(s), true), n = a.make(new Eng.World(s), false); if (!y.rows.some(r => r[2])) bad = 'a threat with no clue'; else if (n.rows.some(r => r[2])) bad = 'a harmless alert with a clue'; else if (y.rows.map(r => r[0]).join() !== n.rows.map(r => r[0]).join()) bad = 'the labels differ'; else if (/undefined|NaN/.test(JSON.stringify([y, n])) || !y.why || !n.why) bad = 'broken text'; } say(!bad, 'alert ' + a.id, bad); });
+  /* Every incident variant supports sound evidence collection, targeted containment, and a verified recovery. */
+  INCIDENTS.forEach(file => {
+    for (let variant = 0; variant < file.variants; variant++) {
+      const c = Incident.start(file.id, variant), step = (kind, id) => Incident.apply(c, kind, id);
+      const sourceIds = c.scene.sources.map(source => source.id);
+      const known = sourceIds.every(id => step('read', id)) && c.scene.support.every(group => step('pin', group[0]));
+      const choice = c.scene.responses.find(a => a.effect === 'target');
+      const verify = c.scene.verify.find(a => a.effect === 'verified');
+      const passed = known && step('respond', choice.id) && step('verify', verify.id) && Incident.result(c).stars === 3;
+      const progress = Incident.fresh(), pay = Incident.finish(progress, c);
+      say(passed && pay === file.pay + 50 && Incident.finish(progress, c) === 0 && progress.files[file.id].handoff,
+        `incident ${file.id}, variant ${variant + 1}: evidence, verified recovery, one-time credits`);
+    }
+  });
+  {
+    const id = INCIDENTS[0].id, c = Incident.start(id, 0, false, true);
+    const assigned = Incident.apply(c, 'assign', 'device') && !c.read.has('device')
+      && Incident.apply(c, 'read', 'callback') && c.read.has('device') && c.minute === 3;
+    const failed = assigned && Incident.apply(c, 'respond', 'dismiss') && c.stage === 'investigate'
+      && c.evidence.some(e => e.id === 'followup') && Incident.apply(c, 'respond', 'block-all') && c.service === 'offline';
+    const copy = Incident.restore(id, Incident.snapshot(c));
+    say(failed && copy?.pending === null && copy.service === 'offline' && Incident.apply(copy, 'verify', 'green')
+      && copy.stage === 'recover' && Incident.apply(copy, 'verify', 'check') && copy.service === 'online'
+      && copy.impact === 5 && Incident.result(copy).stars === 1, 'incident handoff, early closure, service disruption and recovery survive a save');
+    const returning = Incident.start(INCIDENTS[1].id, 0, true);
+    const regular = Incident.start(INCIDENTS[1].id);
+    say(returning.evidence.some(e => e.id === 'baseline') && !regular.evidence.some(e => e.id === 'baseline')
+      && Incident.apply(returning, 'read', 'audit') && Incident.apply(regular, 'read', 'audit') && returning.minute < regular.minute,
+      'a returning client uses the last shift handoff');
+  }
+  {
+    const sample = DETECTION.validation, defaultResult = Incident.evaluate(Incident.defaultRule(), sample);
+    const tuned = Incident.evaluate({ minimum: 2, vpn: true, report: true }, sample);
+    say(defaultResult.missed > 0 && defaultResult.falseAlarms > 0 && tuned.caught === 3 && tuned.missed === 0 && tuned.falseAlarms === 0,
+      'detection workshop scores unseen true positives, missed incidents, and false alarms');
+    say(!Incident.normalize().tuning && Object.keys(Incident.normalize({ active: { 'first-appointment': { journal: [['respond', 'unknown']] } } }).active).length === 0,
+      'legacy saves and invalid incident journals load safely');
+  }
+  /* HexOS exercises must be solvable across the campaign and survive an older backup. */
+  {
+    const city = Harbour.normalize();
+    const [clinic, hotel] = HARBOUR;
+    say(Harbour.available(city, clinic, 0) && !Harbour.available(city, hotel, 0)
+      && Harbour.available(city, hotel, 0, true), 'HexOS honours referrals and trainer mode');
+    const trial = Harbour.fresh();
+    const practiceOnly = 'reported or (new_device and denials == 3)';
+    trial.deployed.signin = practiceOnly;
+    trial.cases['signin-0'] = { stars: 0, asked: [true, true], wrong: 0 };
+    const incomplete = Harbour.resolve(trial, clinic, 0, 0);
+    trial.deployed.signin = clinic.solution;
+    const improved = Harbour.resolve(trial, clinic, 0, 0);
+    say(Harbour.check(clinic, practiceOnly).pass && incomplete.rating === 2 && improved.rating === 3
+      && improved.pay === 20 && trial.news.length === 1 && !Harbour.available(trial, hotel, 0),
+      'a missed alert costs one star and a better deployment only earns the missing bonus');
+    trial.cases['signin-1'] = { stars: 0, asked: [true, true], wrong: 0 };
+    const mistake = Harbour.resolve(trial, clinic, 1, 2);
+    const fixed = Harbour.resolve(trial, clinic, 1, 0);
+    say(mistake.wrong && fixed.rating === 2 && !fixed.verified && Harbour.available(trial, hotel, 0)
+      && !Harbour.available(trial, clinic, 2), 'a corrected call earns the referral while the festival stays locked');
+    for (const client of HARBOUR) {
+      const records = Harbour.parseLog(client, Harbour.jsonl(client.practice));
+      const practice = Harbour.check(client, client.solution, records);
+      say(practice.pass && !Harbour.check(client, client.starter).pass
+        && Harbour.script(client, client.solution).includes(Harbour.signature(client)), client.name + ' starter, Python, JSON Lines and export');
+      city.deployed[client.id] = practice.line;
+      for (const [index, shift] of client.shifts.entries()) {
+        const id = Harbour.key(client, index);
+        city.cases[id] = { stars: 0, asked: [false, false], wrong: 0 };
+        const needsEvidence = !Harbour.resolve(city, client, index, 0);
+        city.cases[id].asked = [true, true];
+        const first = Harbour.resolve(city, client, index, 0);
+        const again = Harbour.resolve(city, client, index, 0);
+        say(needsEvidence && first.rating === 3 && first.pay === 140 + index * 60 && again.pay === 0
+          && Harbour.check(client, practice.line, shift.records).pass, shift.subject + ' evidence, alerts and one-time fees');
+      }
+    }
+    city.drafts.signin = 'unfinished';
+    const loaded = Harbour.normalize(JSON.parse(JSON.stringify(city)));
+    say(loaded.news.length === 9 && HARBOUR.every(client => Harbour.trust(loaded, client) === 9)
+      && loaded.deployed.signin === clinic.solution && loaded.drafts.signin === 'unfinished', 'HexOS preserves deployed checks independently from drafts');
+    say(['no_such_field', 'True or reported()', 'denials = 3', '007', 'denials', 'reported; pass'].every(code => Harbour.check(clinic, code).error),
+      'HexCode rejects unsupported syntax and non-boolean results');
+    let rejected = false;
+    try { Harbour.parseLog(clinic, '{"id":"A","denials":"0","new_device":false,"reported":true}'); }
+    catch (error) { rejected = error.message.includes('Line 1'); }
+    say(rejected, 'HexCode identifies malformed data without silently converting the field type');
+  }
   say(SOURCES.length > 5 && SOURCES.every(x => x.length === 3 && /^https:\/\//.test(x[2])), 'sources have a name, a reason and a secure address');
   const h = document.createElement('h2'); h.textContent = R.fail.length ? `${R.fail.length} FAILED` : `All ${R.pass} tests passed`; h.className = R.fail.length ? 'no' : 'ok'; out.prepend(h);
 })();

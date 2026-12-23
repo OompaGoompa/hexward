@@ -48,6 +48,29 @@ The US [NICE Framework](https://niccs.cisa.gov/workforce-development/nice-framew
 | Building safe software | S1 to S6, R8 |
 | Advising people | J, P1 to P6, R6 |
 
+## Port Meridian and HexCode
+
+Players practise an expression on labelled examples, deploy it to a fictional client and investigate its results on two later shifts. Each dispatch awards one star for the recommendation, one for matching the review policy and one for checking both sources before the first correct call. The numerical thresholds are fictional client policies.
+
+| Client | Practice | References |
+| --- | --- | --- |
+| Fernhill Dental | Combine independent evidence and verify disputed sign-ins, extending U | [Microsoft Entra risk investigation](https://learn.microsoft.com/en-us/entra/id-protection/howto-identity-protection-investigate-risk) |
+| Bramble Hotel | Compare SHA-256 file digests and distinguish an approved update from an unexplained change, extending I | [Python hashlib](https://docs.python.org/3/library/hashlib.html), [Web Crypto digest](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/digest) |
+| Gull Point Ferries | Check backup age and restore results, then select a recovery point, extending V | [CIS Control 11](https://www.cisecurity.org/controls/data-recovery) |
+
+The exported scripts read [JSON](https://docs.python.org/3/library/json.html) records. The browser evaluates a bounded Python condition in the game interpreter. The downloaded version wraps that condition in a standalone Python function.
+
+## Incident Files and Detection Workshop
+
+Incident Files use fictional records to teach investigation, containment, recovery and handoffs. The three cases share a client, so an evidence-backed handoff carries forward to the next case.
+
+| Exercise | What you practice | References |
+| --- | --- | --- |
+| Before the First Appointment | Compare sign-in and device records, verify through a trusted callback, and check access after revocation | [Microsoft Entra risk investigation](https://learn.microsoft.com/en-us/entra/id-protection/howto-identity-protection-investigate-risk), [Microsoft Entra access revocation](https://learn.microsoft.com/en-us/entra/identity/users/users-revoke-access) |
+| The Friday Invoice | Preserve mailbox evidence, verify changed payment details using a directory number, and contain the affected account | [Microsoft mailbox incident response](https://learn.microsoft.com/en-us/defender-office-365/responding-to-a-compromised-email-account), [FBI business email compromise guidance](https://www.fbi.gov/how-we-can-help-you/common-frauds-and-scams/business-email-compromise) |
+| Restore the Schedule | Isolate a host, compare recovery points, and test a staged restore before reopening service | [CISA StopRansomware guide](https://www.cisa.gov/sites/default/files/publications/CISA_MS-ISAC_Ransomware%20Guide_S508C_.pdf#page=11), [NIST SP 800-61 Rev. 3](https://csrc.nist.gov/pubs/sp/800/61/r3/final) |
+| Detection Workshop | Compare alert thresholds and narrow exceptions on two sets of sign-in records | [Microsoft Sentinel false positives](https://learn.microsoft.com/en-us/azure/sentinel/false-positives) |
+
 ## How it teaches
 
 - **Predict, run, then change.** Lesson examples ask for a guess before they run, then invite a change. This follows [PRIMM](https://static.raspberrypi.org/files/curriculum/quickreads/11-Pedagogy_Summary_PRIMM_V4_2023.pdf), a way of teaching programming.

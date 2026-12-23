@@ -21,10 +21,14 @@ Each contract has lesson cards, a live network scene, a coding task, a debrief w
 
 ## Ways to play
 
+- **HexOS.** Open the desktop from HQ to visit Port Meridian. Respond to nine requests from a dental clinic, hotel and ferry operator. Review the records in Monitor, check independent evidence in HexChat and recommend a response in HexMail. Close two jobs per client to earn referrals and unlock the waterfront festival.
+- **HexCode.** Write one Python condition per client. Run it against practice records and deploy it to the simulated client. Each later dispatch runs the deployed version on new records. You can keep editing a draft between calls.
 - **Run it, change it.** Most code examples in the lessons have a Run button. Guess what will happen, run it, then change it and see.
 - **Build it from blocks.** Stuck on a blank editor? Put the program together from pieces first, then type your own.
 - **The Range.** Twelve labs in a pretend Linux terminal, with a map of the client's network. Read logs, scan a hotel, crack a weak password file, find a leaked key in a project's history, throw out an intruder, repair a badly set up firewall. The commands (`grep`, `nmap`, `curl`, `ssh`, `dig` and more, about 50 in all) behave closely enough to the real ones that the habits carry over. Every job has a scope. Touch something outside it and the job is over.
 - **Night shift.** Ten alerts. Tap the line that gives an attack away, or close the alert as harmless. False alarms count against you, as they do in a real security team. Play it calm, or against the clock.
+- **Incident Files.** Follow three linked incidents at Fernhill Dental. Pin evidence from different systems, contain the problem, and verify recovery. Actions cost simulated minutes, and broad responses can disrupt work at the clinic. Finish **Paper Trail** to start. A supported handoff helps your next case, and a hired analyst can gather one source while you investigate another.
+- **Detection Workshop.** Tune a sign-in alert against labeled records and try it on a different shift. Compare incidents caught, incidents missed, and false alarms. Finish your first Incident File to open the workshop.
 
 ## Where the lessons come from
 
@@ -32,7 +36,24 @@ The lessons are written in our own words and checked against public sources, inc
 
 **Contracts unlock as you solve them.** A chapter stays locked until you have cleared the ones it builds on, so the difficulty ramps up instead of dropping you in at the deep end. The money you earn buys **upgrades** that change how you play — faster run speeds, analysts who raise every fee, a free first hint — and **office decor** you can customise. A six-part training record (Coding, Networks, Defence, Attack, Response, Engineering) fills in as you solve the contracts in each area.
 
-**Everything is simulated.** The game never touches a real network, and it makes no network requests of its own. Use the skills only on systems you own or have written permission to test.
+**The client networks are simulated.** HexCode also lets you check files you choose on your own device. These files stay local and their contents are left out of saved games. Use the skills only on systems you own or have written permission to test.
+
+## Take a check into Python
+
+In **HQ → Open HexOS → HexCode**, pass the practice checks to download a Python 3 script and sample log. The script includes your condition, input validation and practice records. It uses the standard library. Run it in the download folder.
+
+```sh
+python hexward_signin.py
+python hexward_signin.py hexward_signin.jsonl
+```
+
+Each output line identifies one record and whether your rule sends it for review. For your own data, match the sample fields and types with one JSON object per line. In the browser the log limit is 100 records and 256 KB.
+
+The hotel check also compares the SHA-256 digests of two local files. Select a trusted original and a current copy in HexCode (up to 1 MiB each), or supply paths to the downloaded script.
+
+```sh
+python hexward_integrity.py --compare original.txt current.txt
+```
 
 ## Run it on your computer
 
@@ -56,7 +77,7 @@ It then opens full screen and works without a connection.
 
 ## For trainers
 
-- **Record > Trainer mode** opens all 76 contracts and 12 labs in any order.
+- **Record > Trainer mode** opens all 76 contracts, 12 labs, three Incident Files, the Detection Workshop and nine HexOS dispatches in any order.
 - **Record > Copy record for my trainer** gives a text summary: stars, runs, hints used, first quiz scores, labs finished, and how well they judged alerts.
 - Records are stored on the player's own device and the player can change them. Treat them as a guide to progress, not as exam evidence.
 - Star 1 is for solving the contract. Star 2 is for code that also works on six other randomly made clients, so typing in the answers does not earn it. Star 3 is for a perfect quiz.
@@ -68,6 +89,10 @@ It then opens full screen and works without a connection.
 | Missions, lessons, quizzes | `missions/` |
 | Terminal labs | `labs/labs.js` |
 | Night shift alerts | `labs/alerts.js` |
+| Incident case files and detection exercise data | `labs/incidents.js` |
+| Incident simulation, scoring and screens | `js/incidents.js`, `js/incident-ui.js` |
+| Port Meridian clients, dispatches and exercises | `labs/harbour.js` |
+| HexOS screens, city graphics, rule execution and Python downloads | `js/hexos.js`, `js/skyline.js`, `js/harbour.js` |
 | Glossary, Python help and sources | `js/manual.js` |
 | Hands-on lesson toys | `js/widgets.js` |
 | Screens, shop, editor | `js/app.js` |

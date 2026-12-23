@@ -7,13 +7,15 @@
   const mark = s => esc(s).split(/(`[^`]+`)/).map(p => p[0] === '`' && p.length > 1 ? `<code>${p.slice(1, -1)}</code>` : p.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*([^*\s][^*]*?)\*/g, '<em>$1</em>')).join('').replace(/\n/g, '<br>');
 
   /* ---------- progress ---------- */
-  const fresh = () => ({ v: 1, name: '', company: '', credits: 0, done: {}, code: {}, tries: {}, hints: {}, shop: {}, labs: {}, blocks: {}, shift: { n: 0, lvl: 1, best: 0, seen: 0, right: 0, miss: 0, false: 0 }, sound: true, all: false });
+  const fresh = () => ({ v: 1, name: '', company: '', credits: 0, done: {}, code: {}, tries: {}, hints: {}, shop: {}, labs: {}, blocks: {}, shift: { n: 0, lvl: 1, best: 0, seen: 0, right: 0, miss: 0, false: 0 }, incidents: Incident.fresh(), harbour: Harbour.fresh(), sound: true, all: false });
   let G = fresh();
   function valid(d) {
     const g = fresh(); if (!d || typeof d !== 'object' || d.v !== 1) return null; const str = (x, n) => typeof x === 'string' ? x.slice(0, n) : '', num = x => Number.isFinite(x) && x >= 0 ? Math.floor(x) : 0;
     g.name = str(d.name, 40); g.company = str(d.company, 40); g.credits = num(d.credits); g.sound = d.sound !== false; g.all = d.all === true;
     MISSIONS.forEach(m => { const k = m.id, x = (d.done || {})[k]; if (x) g.done[k] = { a: !!x.a, b: !!x.b, c: !!x.c, first: Number.isFinite(x.first) ? num(x.first) : null, when: str(x.when, 10) }; if (d.code && typeof d.code[k] === 'string') g.code[k] = d.code[k].slice(0, 20000); g.tries[k] = num((d.tries || {})[k]); g.hints[k] = num((d.hints || {})[k]); });
     MISSIONS.forEach(m => { if ((d.blocks || {})[m.id]) g.blocks[m.id] = 1; }); LABS.forEach(l => { const x = (d.labs || {})[l.id]; if (x) g.labs[l.id] = { a: !!x.a, b: !!x.b, c: !!x.c, first: Number.isFinite(x.first) ? num(x.first) : null, when: str(x.when, 10) }; }); Object.keys(g.shift).forEach(k => { g.shift[k] = num((d.shift || {})[k]); }); g.shift.lvl = Math.min(4, Math.max(1, g.shift.lvl));
+    g.incidents = Incident.normalize(d.incidents);
+    g.harbour = Harbour.normalize(d.harbour);
     SHOP.forEach(s => { const n = num((d.shop || {})[s.id]); if (n) g.shop[s.id] = Math.min(n, s.price.length); }); return g;
   }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(G)); } catch (e) { /* private mode: progress lasts until the page closes */ } };
@@ -21,7 +23,7 @@
     { id: 'fast', n: 'Overclocked rig', d: 'Run your code at 4x speed.', s: 'chip', kind: 'up', price: [250] },
     { id: 'rack', n: 'Server rack', d: 'Run at 8x speed, and line the office with servers.', s: 'server', kind: 'up', price: [900], need: 'fast' },
     { id: 'cluster', n: 'Compute cluster', d: 'Run at 16x speed, for the long boss contracts.', s: 'db', kind: 'up', price: [2500], need: 'rack' },
-    { id: 'staff', n: 'Hire an analyst', d: 'Each analyst adds 10% to every contract fee.', s: 'user', kind: 'up', price: [350, 700, 1200] },
+    { id: 'staff', n: 'Hire an analyst', d: 'Each hire adds 10% to contract fees. Assign one analyst to gather evidence while you work an incident.', s: 'user', kind: 'up', price: [350, 700, 1200] },
     { id: 'training', n: 'Training budget', d: 'The first hint on any contract becomes free: it stops counting against your record.', s: 'log', kind: 'up', price: [400] },
     { id: 'plant', n: 'Office plant', d: 'Green and calm.', s: 'plant', price: [60] },
     { id: 'coffee', n: 'Coffee machine', d: 'For night shifts.', s: 'cafe', price: [120] },
@@ -68,7 +70,7 @@
   }
   function closeSheet() { const s = $('.sheet'); if (s) s.remove(); }
   function sheet(cls, html) { closeSheet(); const s = el('section', { class: 'sheet ' + cls, role: 'dialog', 'aria-label': 'Message' }); s.innerHTML = html; app.append(s); s.addEventListener('click', e => { if (e.target.closest('[data-x]')) closeSheet(); }); const f = s.querySelector('.btn'); if (f) f.focus({ preventScroll: true }); return s; }
-  const GO = { hq, jobs, range: () => R.range(), manual, shop, record };
+  const GO = { hq, jobs, range: () => R.range(), incidents: () => I.board(), detection: () => I.workshop(), manual, shop, record };
 
   function title() {
     app.className = ''; app.innerHTML = `<main class="scroll title"><canvas class="pix" id="tc" width="200" height="124" role="img" aria-label="A small security office at night"></canvas><div class="logo">Hexward</div><p style="text-align:center">Run a security company. Write real code. Learn cyber security from A to Z.</p>
@@ -81,9 +83,11 @@
   function hq() {
     const n = nextM(), d = count(), T = total(), az = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(solved), azd = az.filter(Boolean).length;
     show('hq', `<canvas class="pix" id="oc" width="200" height="124" role="img" aria-label="Your office. ${azd} of 26 lights on the A to Z wall are lit."></canvas>
+      ${OS.card()}
       ${n ? `<section class="box"><div class="row" style="gap:14px"><div class="big-l">${n.id}</div><div><div class="sub">${d ? 'Next contract' : 'First contract'}: ${esc(n.client)}</div><h2 style="font-size:24px;line-height:28px">${esc(n.name)}</h2><div class="coin">$${pay(n)}</div></div></div><p>${mark(n.story)}</p><button type="button" class="btn" data-job="${n.id}">Take the contract</button>${d < 3 && !solved('1') ? '<button type="button" class="btn alt" data-job="1">New to code? Boot camp first</button>' : ''}</section>`
         : `<section class="box"><h2 style="font-size:24px;line-height:28px">Every contract cleared</h2><p>All ${T} contracts are complete, from the boot camp to the Magpie. Go back for missing stars, or open your record for your certificate.</p><button type="button" class="btn" data-go="record">See certificate</button></section>`}
       <section class="box"><div class="row" style="gap:14px;align-items:flex-start">${spr('router')}<div class="grow"><h2>${R.next() ? 'Range: ' + esc(R.next().name) : 'The Range'}</h2><p class="cap">${R.next() ? 'Hands on, in a real-style terminal. ' + esc(R.next().client) + ' needs you.' : 'Every lab is done. The night shift never ends, though.'}</p></div></div><div class="row">${R.next() ? `<button type="button" class="btn alt" data-lab="${R.next().id}">Open the terminal</button>` : ''}<button type="button" class="btn alt" data-shift="calm">Night shift</button></div></section>
+      ${I.card()}
       <section class="box"><h2>${d} of ${T} contracts</h2><div class="meter" role="img" aria-label="${d} of ${T} done"><i style="width:${d / T * 100}%"></i></div><p class="cap">Three stars each: solve it, make your code work for other clients too, and pass the quiz. Contracts get harder and unlock as you go.</p><button type="button" class="btn alt" data-go="jobs">See all contracts</button></section>`);
     const cv = $('#oc'); loops.push({ cv, fn: (dt, t) => Px.office(cv, { done: az, has: G.shop, staff: own('staff') }, t) });
   }
@@ -115,25 +119,37 @@
     const starsTot = MISSIONS.reduce((a, m) => a + stars(m.id).filter(Boolean).length, 0);
     const L = [`Hexward training record`, `Name: ${G.name}`, `Company: ${G.company}`, `Level: ${rank()}`, `Contracts: ${count()} of ${total()}`, `Stars: ${starsTot} of ${total() * 3}`, ''];
     L.push(`Range labs: ${R.count()} of ${LABS.length}`, `Night shift: ${G.shift.seen ? `${G.shift.right} of ${G.shift.seen} alerts judged right, ${G.shift.miss} attacks missed, ${G.shift.false} false alarms, level ${G.shift.lvl}` : 'not worked yet'}`, '');
+    const incidents = I.trainingLines();
+    if (incidents.length) L.push('Incident Files and Detection Workshop', ...incidents, '');
+    const city = OS.training();
+    if (city.length) L.push('Port Meridian', ...city, '');
     L.push('Skills:'); SKILLS.forEach(s => L.push(`  ${s}: ${skillPct(s)}%`)); L.push('');
     MISSIONS.forEach(m => { const d = G.done[m.id]; if (d) L.push(`${m.id} ${m.name}: ${stars(m.id).filter(Boolean).length}/3 stars, ${G.tries[m.id] || 0} runs, ${G.hints[m.id] || 0} hints, first quiz ${d.first === null ? 'not taken' : d.first + '/' + m.quiz.length}${G.blocks[m.id] ? ', used blocks' : ''}${d.when ? ', ' + d.when : ''}`); });
     L.push(''); LABS.forEach(l => { const d = G.labs[l.id]; if (d) L.push(`Lab ${l.id.slice(1)} ${l.name}: ${R.stars(l.id).filter(Boolean).length}/3 stars, first report ${d.first === null ? 'not written' : d.first + '/' + l.report.length}${d.when ? ', ' + d.when : ''}`); }); return L.join('\n');
   }
   function record() {
     const d = count(), taken = MISSIONS.filter(m => G.done[m.id] && G.done[m.id].first !== null), right = taken.reduce((a, m) => a + G.done[m.id].first, 0), tot = taken.reduce((a, m) => a + m.quiz.length, 0);
-    const T = total(), starsTot = MISSIONS.reduce((a, m) => a + stars(m.id).filter(Boolean).length, 0);
+    const T = total(), starsTot = MISSIONS.reduce((a, m) => a + stars(m.id).filter(Boolean).length, 0), incidents = I.trainingLines();
+    const city = OS.training();
     show('record', `${d >= T ? `<section class="cert"><h2>Certificate of completion</h2><p>This is to record that</p><h1>${esc(G.name)}</h1><p>of ${esc(G.company)} completed all ${T} Hexward contracts, from the boot camp through A to Z and on to the Master tier.</p><p>${starsTot} of ${T * 3} stars${R.count() ? `, and ${R.count()} of ${LABS.length} labs` : ''}</p></section>` : ''}
       <section class="box"><h2>${esc(G.name)}</h2><table><tbody><tr><td>Contracts solved</td><td>${d} of ${T}</td></tr><tr><td>Stars earned</td><td>${starsTot} of ${T * 3}</td></tr><tr><td>First-try quiz score</td><td>${tot ? Math.round(right / tot * 100) + '%' : 'none yet'}</td></tr><tr><td>Hints opened</td><td>${Object.values(G.hints).reduce((a, b) => a + b, 0)}</td></tr></tbody></table></section>
       <section class="box"><h2>Skills</h2><div style="display:grid;gap:10px">${SKILLS.map(s => { const p = skillPct(s); return `<div><div class="row" style="justify-content:space-between"><span class="cap">${s}</span><span class="cap">${p}%</span></div><div class="meter" role="img" aria-label="${s} ${p} percent"><i style="width:${p}%"></i></div></div>`; }).join('')}</div><p class="cap">Each bar fills as you solve the contracts in that part of the game.</p></section>
       <section class="box"><h2>Contracts</h2><table><thead><tr><th>Contract</th><th>Runs</th><th>Stars</th></tr></thead><tbody>${MISSIONS.filter(m => G.done[m.id] || G.tries[m.id]).map(m => `<tr><td>${m.id} ${esc(m.name)}</td><td>${G.tries[m.id] || 0}</td><td>${stars(m.id).filter(Boolean).length}/3</td></tr>`).join('') || '<tr><td colspan="3">Solve your first contract and it will show here.</td></tr>'}</tbody></table><button type="button" class="btn" id="copyrec">Copy record for my trainer</button></section>
       <section class="box"><h2>The Range</h2><table><tbody><tr><td>Labs finished</td><td>${R.count()} of ${LABS.length}</td></tr><tr><td>Alerts judged right</td><td>${G.shift.seen ? Math.round(G.shift.right / G.shift.seen * 100) + '%' : 'none yet'}</td></tr><tr><td>Attacks missed</td><td>${G.shift.miss}</td></tr><tr><td>False alarms</td><td>${G.shift.false}</td></tr></tbody></table></section>
+      ${incidents.length ? `<section class="box"><h2>Incident Files and Detection Workshop</h2><ul class="incident-summary">${incidents.map(line => `<li>${esc(line)}</li>`).join('')}</ul></section>` : ''}
+      ${city.length ? `<section class="box"><h2>Port Meridian</h2><ul class="incident-summary">${city.map(line => `<li>${esc(line)}</li>`).join('')}</ul></section>` : ''}
       <section class="box"><h2>Move to another device</h2><p class="cap">Progress is stored on this device only. Copy the backup code, then paste it on the other device.</p><button type="button" class="btn alt" id="copyback">Copy backup code</button><label class="cap" for="paste">Paste a backup code</label><input class="field" id="paste" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="button" class="btn alt" id="restore">Load backup</button></section>
-      <section class="box"><h2>Settings</h2><button type="button" class="btn alt" id="snd" aria-pressed="${G.sound}">Sound: ${G.sound ? 'on' : 'off'}</button><button type="button" class="btn alt" id="all" aria-pressed="${G.all}">Trainer mode: ${G.all ? 'on' : 'off'}</button><p class="cap">Trainer mode unlocks every contract and lab in any order, in case you want to jump around.</p><button type="button" class="btn alt" id="wipe">Start over</button></section>
+      <section class="box"><h2>Settings</h2><button type="button" class="btn alt" id="snd" aria-pressed="${G.sound}">Sound: ${G.sound ? 'on' : 'off'}</button><button type="button" class="btn alt" id="all" aria-pressed="${G.all}">Trainer mode: ${G.all ? 'on' : 'off'}</button><p class="cap">Trainer mode unlocks every contract, lab, case and HexOS dispatch in any order.</p><button type="button" class="btn alt" id="wipe">Start over</button></section>
       <p class="cap" id="say" role="status"></p><textarea id="dump" class="field" readonly hidden style="min-height:140px" aria-label="Text to copy by hand"></textarea>`, 'Training record');
     const say = t => { $('#say').textContent = t; $('#say').scrollIntoView({ block: 'nearest' }); };
     const copy = async (t, ok) => { try { await navigator.clipboard.writeText(t); say(ok); } catch (e) { const d2 = $('#dump'); d2.hidden = false; d2.value = t; d2.focus(); d2.select(); say('This browser blocked copying. The text is selected below, so copy it from there.'); } };
     $('#copyrec').onclick = () => copy(recordText(), 'Record copied. Paste it into a message to your trainer.');
-    $('#copyback').onclick = () => copy('HEX1.' + btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(G)))), 'Backup code copied.');
+    $('#copyback').onclick = () => {
+      const bytes = new TextEncoder().encode(JSON.stringify(G));
+      let binary = '';
+      for (let i = 0; i < bytes.length; i += 8192) binary += String.fromCharCode(...bytes.subarray(i, i + 8192));
+      copy('HEX1.' + btoa(binary), 'Backup code copied.');
+    };
     $('#restore').onclick = () => { let g = null; try { const s = $('#paste').value.trim(); if (s.startsWith('HEX1.')) g = valid(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.slice(5)), c => c.charCodeAt(0))))); } catch (e) { g = null; } if (!g) return say('That is not a complete backup code. It starts with HEX1. and is quite long.'); G = g; save(); record(); $('#say').textContent = 'Backup loaded.'; };
     $('#snd').onclick = () => { G.sound = !G.sound; save(); record(); beep('coin'); }; $('#all').onclick = () => { G.all = !G.all; save(); record(); };
     let sure = false; $('#wipe').onclick = e => { if (!sure) { sure = true; e.currentTarget.textContent = 'Tap again to erase everything'; e.currentTarget.classList.add('stop'); return; } G = fresh(); save(); title(); };
@@ -255,7 +271,7 @@
       let bad = null; if (!m.fixed) for (let i = 1; i <= 6 && !bad; i++) { const r = Eng.headless(m, seed + i * 7919, src); if (!r.pass) bad = r.error ? `Python stopped with: ${r.error.message}.` : r.fail || r.goals.filter(x => !x.done).map(x => x.text + (x.note ? '. ' + x.note : '')).join('. '); }
       const d = G.done[m.id] = G.done[m.id] || { a: false, b: false, c: false, first: null, when: '' }, first = !d.a, bonus = !bad && !d.b; let earn = 0; if (first) { earn += pay(m); d.when = new Date().toISOString().slice(0, 10); } if (bonus) earn += 40; d.a = true; if (!bad) d.b = true; G.credits += earn; save(); beep('good'); msg.textContent = 'Contract complete.';
       const chapWon = chDone(m.ch), chp = CHAPTERS[m.ch], fin = m.id === 'ZZ';
-      const banner = fin ? `<div class="hint" style="border-color:var(--yolk)"><b>You beat Hexward.</b> Every contract, every crew, the Magpie. That is the whole game.</div>` : chapWon ? `<div class="hint"><b>${esc(chp.name)} cleared.</b> A new set of contracts is unlocked.</div>` : '';
+      const banner = fin ? `<div class="hint" style="border-color:var(--yolk)"><b>Campaign complete.</b> You stopped the Magpie. Head back to HQ for HexOS and the Range.</div>` : chapWon ? `<div class="hint"><b>${esc(chp.name)} cleared.</b> A new set of contracts is unlocked.</div>` : '';
       const s = sheet('good', `<h2>${fin ? 'The last contract' : 'Contract complete'}</h2><div class="stars" aria-label="${stars(m.id).filter(Boolean).length} of 3 stars">${starHTML(m.id)}</div><p>${mark(m.win)}</p>${banner}${bad ? `<div class="hint"><b>Second star missed.</b> Your code worked here, then failed for another client: ${esc(bad)}</div>` : m.fixed ? '' : '<p class="cap">Your code also passed on six other clients.</p>'}${earn ? `<div class="coin">+$${earn}</div>` : ''}<div class="row"><button type="button" class="btn" data-d>Debrief</button><button type="button" class="btn alt" data-x>Stay here</button></div>`); s.querySelector('[data-d]').onclick = () => debrief(m); const b = app.querySelector('[data-stage="2"]'); if (b) { b.disabled = false; b.style.opacity = 1; }
     }
     leave = () => { stop = true; clearTimeout(ft); }; load(); task(); keys(); pick(G.code[m.id] !== undefined && !solved(m.id) ? 'code' : 'task');
@@ -264,6 +280,7 @@
   function debrief(m) {
     if (leave) { leave(); leave = null; } app.className = ''; if (!solved(m.id)) return field(m); const nx = nextM();
     app.innerHTML = head(m, 2) + `<main class="scroll"><section class="box"><h2>In the real world</h2><pre class="cmd" tabindex="0">${esc(m.real.cmd)}</pre><p>${mark(m.real.p)}</p></section><section class="box"><h2>The other side</h2><p>${mark(m.real.flip)}</p><p class="cap">Look up: ${esc(m.real.ref)}</p></section><section class="box" id="quiz"></section></main><div class="foot">${nx ? `<button type="button" class="btn" style="flex:1" data-job="${nx.id}">Next: ${nx.id}, ${esc(nx.name)}</button>` : '<button type="button" class="btn" style="flex:1" data-go="record">See certificate</button>'}</div>`;
+    $('#quiz').insertAdjacentHTML('afterend', OS.fromLesson(m.id));
     quiz($('#quiz'), m.quiz, 'Quiz', ok => {
       const d = G.done[m.id]; if (d.first === null) d.first = ok; const all = ok === m.quiz.length; let e = 0; if (all && !d.c) { d.c = true; e = 40; G.credits += e; beep('good'); } save();
       return `<h2>${ok} of ${m.quiz.length} right</h2><div class="stars">${starHTML(m.id)}</div><p>${all ? 'Quiz star earned.' : 'Read the cards again and have another go. You need them all for the star.'}</p>${e ? `<div class="coin">+$${e}</div>` : ''}<button type="button" class="btn alt" data-stage="0" data-m="${m.id}">Reread cards</button>`;
@@ -284,7 +301,8 @@
   });
 
   /* the parts that live in their own files */
-  const shared = { $, app, esc, mark, beep, spr, sprites, still, paint, save, show, sheet, closeSheet, quiz, own, get G() { return G; }, loop: l => loops.push(l), leave: f => { leave = f; }, begin: () => { if (leave) { leave(); leave = null; } app.className = ''; } }, P = Practice(shared), R = RangeUI(shared);
+  const shared = { $, app, esc, mark, beep, spr, sprites, still, paint, save, show, sheet, closeSheet, quiz, own, get G() { return G; }, loop: l => loops.push(l), leave: f => { leave = f; }, begin: () => { if (leave) { leave(); leave = null; } app.className = ''; } }, P = Practice(shared), R = RangeUI(shared), I = IncidentUI(shared);
+  const OS = HexOS(shared);
 
   /* keep the layout above the phone keyboard */
   const vv = window.visualViewport, fit = () => { document.documentElement.style.setProperty('--h', (vv ? Math.round(vv.height) : window.innerHeight) + 'px'); if (vv) app.style.transform = vv.offsetTop > 1 ? `translateY(${vv.offsetTop}px)` : ''; }; if (vv) { vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); } window.addEventListener('resize', fit); fit();
