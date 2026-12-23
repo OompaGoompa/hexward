@@ -1,6 +1,6 @@
 # Hexward
 
-A pixel-art game that teaches cyber security from the ground up. You run a growing security company. You work through **76 contracts** by writing real Python-style code, **11 terminal labs** by typing real commands, and **night shifts** where alerts land on your desk and you decide which ones are attacks. It starts with a coding boot camp for people who have never written a line, runs through the A-to-Z foundations, then climbs into advanced, expert and master tiers that get harder as you go. It is made for iPhone and also runs on any modern browser.
+A pixel-art game that teaches cyber security from the ground up. You run a growing security company. You work through **76 contracts** by writing real Python-style code, **12 terminal labs** by typing real commands, and **night shifts** where alerts land on your desk and you decide which ones are attacks. It starts with a coding boot camp for people who have never written a line, runs through the A-to-Z foundations, then climbs into advanced, expert and master tiers that get harder as you go. It is made for iPhone and also runs on any modern browser.
 
 | Tier | Chapter | Contracts | You learn |
 | --- | --- | --- | --- |
@@ -23,7 +23,7 @@ Each contract has lesson cards, a live network scene, a coding task, a debrief w
 
 - **Run it, change it.** Most code examples in the lessons have a Run button. Guess what will happen, run it, then change it and see.
 - **Build it from blocks.** Stuck on a blank editor? Put the program together from pieces first, then type your own.
-- **The Range.** Eleven labs in a pretend Linux terminal, with a map of the client's network. Read logs, scan a hotel, crack a weak password file, find a leaked key in a project's history, throw out an intruder. The commands (`grep`, `nmap`, `curl`, `ssh`, `dig` and more, about 50 in all) behave closely enough to the real ones that the habits carry over. Every job has a scope. Touch something outside it and the job is over.
+- **The Range.** Twelve labs in a pretend Linux terminal, with a map of the client's network. Read logs, scan a hotel, crack a weak password file, find a leaked key in a project's history, throw out an intruder, repair a badly set up firewall. The commands (`grep`, `nmap`, `curl`, `ssh`, `dig` and more, about 50 in all) behave closely enough to the real ones that the habits carry over. Every job has a scope. Touch something outside it and the job is over.
 - **Night shift.** Ten alerts. Tap the line that gives an attack away, or close the alert as harmless. False alarms count against you, as they do in a real security team. Play it calm, or against the clock.
 
 ## Where the lessons come from
@@ -56,7 +56,7 @@ It then opens full screen and works without a connection.
 
 ## For trainers
 
-- **Record > Trainer mode** opens all 76 contracts and 11 labs in any order.
+- **Record > Trainer mode** opens all 76 contracts and 12 labs in any order.
 - **Record > Copy record for my trainer** gives a text summary: stars, runs, hints used, first quiz scores, labs finished, and how well they judged alerts.
 - Records are stored on the player's own device and the player can change them. Treat them as a guide to progress, not as exam evidence.
 - Star 1 is for solving the contract. Star 2 is for code that also works on six other randomly made clients, so typing in the answers does not earn it. Star 3 is for a perfect quiz.

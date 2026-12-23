@@ -12,7 +12,7 @@ Hexward explains everything in its own words. It is not connected with, or appro
 | --- | --- |
 | 0. Securing accounts | P1 Password rules, P2 How long would it last?, P3 Seen before, P4 Passkeys, O Online guessing, B5 Rate and reset, R7 Crack the sack |
 | 1. Securing data | H Hashes, X XOR, K Keys, S2 Signed and sealed, C4 No weak ciphers, C7 Rotate the keys, V Virus, W Witness |
-| 2. Securing systems | C Connections, F Firewall, D DNS, P6 Evil twin, B Big sweep, M Mapping, R3 Open mic, R4 Knock knock, R10 Uninvited process |
+| 2. Securing systems | C Connections, F Firewall, D DNS, P6 Evil twin, B Big sweep, M Mapping, R3 Open mic, R4 Knock knock, R10 Uninvited process, R12 Hold the gate |
 | 3. Securing software | J Junk mail, Q Queries, R Rendering, S1 Forged clicks, B3 Command the line, S3 Lookalike packages, N N-days, R5 The forgotten page |
 | 4. Preserving privacy | P5 The watchers, P3 Seen before, D DNS, K Keys |
 
@@ -23,7 +23,7 @@ Hexward explains everything in its own words. It is not connected with, or appro
 | Risk | Play |
 | --- | --- |
 | A01 Broken Access Control | G, P, B2, B4, B8, S1 |
-| A02 Security Misconfiguration | S, C2, R4, R5 |
+| A02 Security Misconfiguration | S, C2, R4, R5, R12 |
 | A03 Software Supply Chain Failures | S3, S4 |
 | A04 Cryptographic Failures | H, K, C4, R3, R7 |
 | A05 Injection | Q, R, B3, B7 |
@@ -43,7 +43,7 @@ The US [NICE Framework](https://niccs.cisa.gov/workforce-development/nice-framew
 | Responding to an incident | V, W, H4, R10, ZZ |
 | Hunting for intruders | Y, H3, H6, H7, H8 |
 | Testing with permission | L, M, O, P, Q, R, B1 to B8, R4, R5, R7, R9, R11 |
-| Running networks | A to F, W1 to W6 |
+| Running networks | A to F, W1 to W6, R12 |
 | Designing safe systems | Z, C1 to C9 |
 | Building safe software | S1 to S6, R8 |
 | Advising people | J, P1 to P6, R6 |
