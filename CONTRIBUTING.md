@@ -8,6 +8,8 @@ You need a text editor and a small web server (see the README). There is no buil
 4. If you changed art, look at `/tools/gallery.html`.
 5. If you publish it, raise the number in `CACHE` at the top of `sw.js` so installed copies update.
 
+For Undercurrent changes, `python tools/check_intel.py` compares the exported Python reader with the game over 300 watches and 15 time windows. This optional check needs Python 3.8+ and Node.js on your path.
+
 ## Anatomy of a mission
 
 Missions live in `missions/`. Each one is a single `mission({ ... })` call.

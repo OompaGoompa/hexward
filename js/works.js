@@ -6,7 +6,7 @@ window.Works = (function () {
   const byId = id => assets.find(a=>a.id===id);
   const brief = ticket => ({...byId(ticket.id), ...CHANGE_WINDOW.followups[ticket.ref]});
   const palettes = ['Harbour','Orchid','Ember'];
-  const pins = ['Service desk','Academy','SOC','Dead Air','Switchyard','Access Desk','Beacon Station','Cloudline'];
+  const pins = ['Service desk','Academy','SOC','Dead Air','Switchyard','Access Desk','Beacon Station','Cloudline','Undercurrent'];
   const dice = () => 1+Math.floor(Math.random()*999999);
   const validSeed = n => Number.isInteger(n) && n>0 && n<=999999;
   const freshExam = seed => ({seed, choices:[], graded:false, best:0});

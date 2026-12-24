@@ -73,6 +73,24 @@ Correct decisions earn $55 plus $5 per field kit level. Other decisions earn $12
 
 The exported scripts read [JSON](https://docs.python.org/3/library/json.html) records. The browser evaluates a bounded Python condition in the game interpreter. The downloaded version wraps that condition in a standalone Python function.
 
+## Undercurrent
+
+Give the learner the bulletin and nine local records from **Kit**. Ask them to separate three questions. Did the reported value occur on the assigned device during this watch? What does another source add? Who may receive the resulting handoff?
+
+| Dive | Evidence to discuss |
+| --- | --- |
+| A quiet buoy | A resolver rejected a lookup. What additional claim can the gateway log support for this interval? What remains unknown about the device? |
+| Shared waters | Two services can use one address. Compare the reported address with the proxy’s named service and the owner’s confirmation. What legitimate work would a broad block interrupt? |
+| The old chart | Compare the observation with the report’s expiry, then consider the provider’s reassignment notice. Why retain the historical record? |
+| Second signal | Separate a completed transfer from a later launch. Explain what warrants escalation and why attribution or data loss would require more evidence. |
+| Midnight crossing | Compare an approved exercise with an unexpected launch. Replay the same brief with the other outcome. Explain which local fact changes the response despite the source’s high confidence. |
+
+**Correlation exercise.** In this lab the watch starts inclusively and ends exclusively, in UTC. Require an exact indicator and device match. Pair it with a later context row (`value` is `null`) from a different source on that device within five minutes, including the fifth minute. A second notice from the same sensor does not qualify. Run `python link_watch.py watch.json` and try `--minutes 1` and `--minutes 10`. The short window misses the relevant context. The longer one also catches the unrelated shift change. A pair is a candidate for review. The time threshold is a local exercise rule.
+
+**Handoff.** Use the widest audience allowed by the simulated report, assuming a protective need for the duty team and affected client. The port community includes peers outside the client relationship. The exercise covers `TLP:AMBER+STRICT`, `TLP:AMBER` and `TLP:GREEN`. In live work respect the source’s restrictions and share only with appropriate recipients. The game sends nothing. One star rewards filing, one rewards the first correct pairing and one rewards a correct first assessment and sharing decision.
+
+**References.** [RFC 9424](https://www.rfc-editor.org/rfc/rfc9424.html) covers indicator context, expiry and false positives. [FIRST TLP 2.0](https://www.first.org/tlp/) defines the sharing boundaries. [NIST SP 800-150](https://csrc.nist.gov/pubs/sp/800/150/final) describes how organisations plan threat information sharing. The fictional domains and addresses use [reserved example names](https://www.rfc-editor.org/rfc/rfc2606.html) and [documentation address space](https://www.rfc-editor.org/rfc/rfc5737.html).
+
 ## Cloudline
 
 The weather fleet needs the latest charts before it can fly. Pilot reads `charts/` objects, Weather writes `charts/` objects and Clerk reads `crew/` objects. All three roles must stay out of `archive/`. The bucket and the roles belong to one fictional account.

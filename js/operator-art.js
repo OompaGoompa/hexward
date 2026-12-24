@@ -84,6 +84,17 @@ window.OperatorArt = (function () {
       if(k===1) {r(ink,34,21,3,4);r(glow,34,20,3,2);r(ink,50,21,3,4);r(glow,50,20,3,2);}
       if(k===3) {r(ink,43,14,1,5);r(glow,42,13,3,2);r('#b09bff',40,17,7,2);}
       r(glow,40,21,2,2);r(glow,45,21,2,2);r(glow,41,28,5,1);
+      if(k===5) {
+        const rose='#ff8fce',violet='#b278ed';
+        r(ink,36,16,15,11);r(ink,38,14,11,4);r(ink,40,13,7,2);
+        r(rose,38,17,11,7);r(violet,37,21,13,4);r(rose,39,15,9,4);r(pale,40,16,4,1);
+        r(ink,40,19,2,3);r(ink,45,19,2,3);r(pale,37,24,13,1);
+        for(let j=0;j<5;j++){
+          const u=37+3*j,h=3+(j%2)*2;
+          r(ink,u,25,2,h+1);r(j%2?glow:rose,u,25,1,h);
+          r(pale,u+Math.round(Math.sin(time/260+j)),25+h,1,1);
+        }
+      }
       if(k===4) {
         const rust='#ba4839', orange='#ff9044', cream='#ffedc3';
         const tip=Math.sin(time/420)>0?0:1;

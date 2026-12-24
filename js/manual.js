@@ -160,6 +160,9 @@ window.PYTHON = [
 /* Where the lessons come from: [name, what it shaped, address]. Hexward explains everything in its own words
    and is not connected with, or approved by, any of them. */
 window.SOURCES = [
+  ['RFC 9424', 'Indicator context, false positives and expiry in Undercurrent.', 'https://www.rfc-editor.org/rfc/rfc9424.html'],
+  ['FIRST TLP 2.0', 'Sharing boundaries for threat reports.', 'https://www.first.org/tlp/'],
+  ['NIST SP 800-150', 'Planning threat information sharing.', 'https://csrc.nist.gov/pubs/sp/800/150/final'],
   ['Python standard library', 'Reading JSON records in exported HexCode scripts.', 'https://docs.python.org/3/library/json.html'],
   ['Python hashlib', 'File comparisons in the Bramble Hotel assignment.', 'https://docs.python.org/3/library/hashlib.html'],
   ['Microsoft Entra risk investigation', 'Assessing a sign-in and verifying activity with the user.', 'https://learn.microsoft.com/en-us/entra/id-protection/howto-identity-protection-investigate-risk'],

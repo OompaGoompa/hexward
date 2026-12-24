@@ -138,6 +138,11 @@ window.OperationsUI = function (A, helpers) {
   function snapshots() {
     const s = state(), call = s.ops.call;
     const files = {};
+    for (const r of A.G.intel.runs) if (r.pins.length || r.miss) {
+      files['link_watch.py']=IntelExport.python();
+      files['watch-'+(r.i+1)+'.json']=IntelExport.json(r);
+      if(r.signed)files['handoff-'+(r.i+1)+'.txt']=IntelExport.handoff(r);
+    }
     for (const r of A.G.cloud.runs) if (r.pinned || r.miss) {
       files['review_flight.py']=CloudExport.python();
       files['flight-'+(r.i+1)+'.json']=CloudExport.json(r);

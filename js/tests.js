@@ -760,6 +760,50 @@
     say(!bad.runs[0].signed && !bad.runs[0].tested && C.normalize(null).runs.length===4,'invalid drafts cannot remain signed and old saves open');
   }
 
+  // Undercurrent · observation, context and sharing are separate decisions.
+  {
+    const I=Intel,g={intel:I.fresh(),operator:Operator.fresh(),credits:0};
+    const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+    const restore=()=>I.normalize(JSON.parse(JSON.stringify(g.intel)));
+    say(!I.available(g.intel,1)&&!I.sign(g,1)&&!Operator.equip(g,'buddy',5),'Later reports and Moon jelly start locked');
+    I.cases.forEach((c,i)=>{
+      const check=(ok,label)=>say(ok,c.title+' · '+label);
+      const r=g.intel.runs[i], q=I.packet(r), pair=I.correlate(q)[0];
+      const samples=Array.from({length:60},(_,n)=>I.packet(I.start(i,n+1)));
+      check(samples.every(s=>s.events.length===9 && new Set(s.events.map(e=>e.id)).size===9 &&
+        I.correlate(s,1).length===0 && I.correlate(s).length===1 && I.correlate(s,10).length===2),
+        'unique five-minute pair and unrelated later observations across 60 seeds');
+      check(samples.every(s=>I.correlate(s)[0].expired===(i===2)),'expiry assessed at the time of the hit');
+      check(pair.ids.every(id=>q.events.some(e=>e.id===id&&e.device===q.report.device)),'pair belongs to assigned device');
+      check(!I.pin(r,'outside')&&!I.link(r)&&!I.choose(r,'action',0)&&!I.sign(g,i)&&!IntelExport.handoff(r),'evidence required before handoff');
+      check(I.pin(r,pair.ids[1])&&same(restore(),g.intel)&&!I.link(r),'a single pin survives backup');
+      check(I.pin(r,pair.ids[0])&&!I.pin(r,q.events[0].id)&&I.link(r)&&!I.pin(r,pair.ids[0]),'reverse pin order works and linked pair stays fixed');
+      check(!I.choose(r,'audience',4)&&!I.choose(r,'action',-1)&&!I.choose(r,'signed',1)&&!I.sign(g,i),'handoff needs valid choices');
+      check(I.choose(r,'action',0)&&I.choose(r,'audience',[0,2,1,0,1][i])&&same(restore(),g.intel),'draft audience follows the report marking');
+      const out=I.sign(g,i);
+      check(out?.score===3&&out.pay===c.pay&&!I.sign(g,i)&&!I.choose(r,'action',1)&&same(restore(),g.intel),'one-time pay and signed restore');
+      const handoff=IntelExport.handoff(r);
+      check(same(JSON.parse(IntelExport.json(r)),q)&&Object.keys(q).length===2&&handoff.startsWith(q.report.handling)&&
+        handoff.includes(I.spec(r).action)&&pair.ids.every(id=>handoff.includes('  '+id+'  ')),'original packet and marked handoff with both citations');
+    });
+    say(g.credits===1150&&I.count(g.intel)===5&&I.stars(g.intel)===15&&Operator.equip(g,'buddy',5),'Moon jelly awarded on completion');
+    const previous=I.spec(g.intel.runs[4]).action;
+    I.replay(g.intel,4);
+    const r=g.intel.runs[4],q=I.packet(r),pair=I.correlate(q)[0];
+    say(previous!==I.spec(r).action&&Operator.option(g,'buddy',5).unlocked,'final replay changes the decision and keeps the companion');
+    const duplicate=q.events.find(e=>e.summary.includes('Repeat notice'));
+    I.pin(r,pair.ids[0]);I.pin(r,duplicate.id);
+    say(!I.link(r)&&restore().runs[4].miss,'a repeated sensor message is not independent context');
+    I.pin(r,duplicate.id);I.pin(r,pair.ids[1]);I.link(r);
+    I.choose(r,'action',1);I.choose(r,'audience',3);
+    const rejected=I.sign(g,4);
+    say(!rejected.assessment&&!rejected.sharing&&restore().runs[4].revised&&!r.signed,'unsupported response and public sharing rejected');
+    I.choose(r,'action',0);I.choose(r,'audience',1);
+    say(I.sign(g,4).score===1&&g.credits===1150&&g.intel.best[4]===3,'correction preserves the best result without paying twice');
+    const invalid=I.normalize({best:[3],runs:[{seed:1,pins:['E0','E0'],linked:true,signed:true,action:0,audience:0}]});
+    say(!invalid.runs[0].linked&&!invalid.runs[0].signed&&I.normalize().runs.length===5,'invalid pins cannot restore a signed report and old saves load');
+  }
+
   say(SOURCES.length > 5 && SOURCES.every(x => x.length === 3 && /^https:\/\//.test(x[2])), 'sources have a name, a reason and a secure address');
   const h = document.createElement('h2'); h.textContent = R.fail.length ? `${R.fail.length} FAILED` : `All ${R.pass} tests passed`; h.className = R.fail.length ? 'no' : 'ok'; out.prepend(h);
 })();

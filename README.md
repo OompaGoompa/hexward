@@ -1,8 +1,10 @@
 # Hexward
 
-[**Project roadmap**](ROADMAP.md) · Shipped through 3.4 with [graphics goals for 4.0](ROADMAP.md#graphics-goals-for-40).
+[**Project roadmap**](ROADMAP.md) · Shipped through 3.5 with [graphics goals for 4.0](ROADMAP.md#graphics-goals-for-40).
 
-**3.4 · [Cloudline](#cloudline)** opens the Skyport above Port Meridian. Open **Range → Cloudline** or find it in **HexOS**. Investigate a crew manifest exposure and restore chart deliveries in four weather flights. Earn a winged Flight suit for your operator.
+**3.5 · [Undercurrent](#undercurrent)** takes you 80 metres below Port Meridian to investigate five threat reports. Open **Range → Undercurrent** or find it in **HexOS**. Follow a signal across two sources and earn the Moon jelly companion.
+
+**[Cloudline](#cloudline)** opens the Skyport above Port Meridian. Open **Range → Cloudline** or find it in **HexOS**. Investigate a crew manifest exposure and restore chart deliveries in four weather flights. Earn a winged Flight suit for your operator.
 
 **[Beacon Station](#beacon-station)** puts you on the early shift at Gull Point Ferries. Open **Range → Beacon Station** or find it in **HexOS**. Get the Linux timetable publisher and Windows departure board through a storm, then bring the Beacon fox home to HQ.
 
@@ -62,6 +64,38 @@ The lessons are written in our own words and checked against public sources, inc
 **Contracts unlock as you solve them.** A chapter stays locked until you have cleared the ones it builds on, so the difficulty ramps up instead of dropping you in at the deep end. The money you earn buys **upgrades** that change how you play — faster run speeds, analysts who raise every fee, a free first hint — and **office decor** you can customise. A six-part training record (Coding, Networks, Defence, Attack, Response, Engineering) fills in as you solve the contracts in each area.
 
 **The client networks are simulated.** HexCode also lets you check files you choose on your own device. These files stay local and their contents are left out of saved games. Use the skills only on systems you own or have written permission to test.
+
+## Undercurrent
+
+<p>
+  <img src="docs/screenshots/intel-station.png" width="245" alt="The subsea cable station with a whale and jellyfish outside the observation window.">
+  <img src="docs/screenshots/intel-trace.png" width="245" alt="Local records from an overnight watch with filters for the assigned device and exact matches.">
+  <img src="docs/screenshots/intel-jelly.png" width="245" alt="Nova with the Moon jelly companion in the wardrobe.">
+</p>
+
+*The observatory, the evidence board and an example profile with the reward equipped.*
+
+A partner flags a destination. A local device shows a match. Do you interrupt the tide gauges, monitor the device or call the incident team?
+
+1. In **Brief**, check the exact value, assigned device and watch times. Compare the bulletin’s expiry with the observation.
+2. In **Trace**, filter the nine records. Pin the matching event and a context row from another source on that device within the next five minutes. Tap a pinned row to release it. Choose **Link pins**.
+3. In **File**, recommend an action and select the widest audience the bulletin permits. The sharing guide explains each label. Save the filed handoff as text with the two cited records. No messages are sent.
+
+File all five reports to unlock the **Moon jelly**. Earn up to **15 stars** and **$1,150** in first-time fees. Replay **Midnight crossing** to see how different local evidence changes the decision. Your best scores and reward carry over. Track the companion at HQ and find your results in the skills portfolio.
+
+### Compare time windows with Python
+
+In **Kit**, save `watch.json` and `link_watch.py` in the same folder. Run these commands there with Python 3.8 or newer.
+
+```sh
+python link_watch.py watch.json
+python link_watch.py watch.json --minutes 1
+python link_watch.py watch.json --minutes 10
+```
+
+The reader returns candidate record IDs, the delay in minutes and whether the report had expired. Read the extra row from the ten-minute run. Does it explain the original event? See [the instructor notes and sources](CURRICULUM.md#undercurrent).
+
+The exercise uses fictional records and runs offline with the Python standard library. HexOS Files holds numbered snapshots for investigated reports and a text handoff for each filed dive. Download a handoff before replaying if you want to keep the previous version.
 
 ## Cloudline
 
@@ -147,6 +181,7 @@ Use **Goals → Track at HQ** to follow a reward. Existing campaign progress cou
 | Crown | 12 identity stars and 18 network stars |
 | Beacon fox | Five Beacon Station shifts |
 | Flight suit | Four Cloudline flights |
+| Moon jelly | Five Undercurrent reports |
 
 **Kit** upgrades are permanent and work with any appearance. The comms pack costs $250. The signal array costs $500 after all four identity reviews. The relay core costs $850 after all six network shifts. Buy them in sequence. Each level adds $5 to correct On call responses, up to $15 extra per correct handoff. Every learning exercise is available without buying gear.
 
@@ -351,6 +386,7 @@ It then opens full screen and works without a connection.
 | Operator wardrobe, pixel art, campaign rewards and field kit | `js/operator.js`, `js/operator-art.js`, `js/operator-ui.js` |
 | Beacon Station shifts, consoles, scene and local review | `labs/station.js`, `js/station.js`, `js/station-ui.js`, `js/station-art.js`, `js/station-export.js` |
 | Cloudline flights, policy tests, rooftop scene and Python exercise | `labs/cloud.js`, `js/cloud.js`, `js/cloud-ui.js`, `js/cloud-art.js`, `js/cloud-export.js` |
+| Undercurrent bulletins, evidence, subsea scene and handoffs | `labs/intel.js`, `js/intel.js`, `js/intel-ui.js`, `js/intel-art.js`, `js/intel-export.js` |
 | Port Meridian clients, dispatches and exercises | `labs/harbour.js`, `labs/districts.js` |
 | On-call incidents, calendar, company, files and terminal | `js/operations.js`, `js/operations-ui.js` |
 | HexOS screens, city graphics, rule execution and Python downloads | `js/hexos.js`, `js/skyline.js`, `js/harbour.js` |

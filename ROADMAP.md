@@ -1,10 +1,10 @@
 # Hexward roadmap
 
-**Playable now · [3.4 Cloud Security](README.md#cloudline)**
+**Playable now · [3.5 Threat Intelligence](README.md#undercurrent)**
 
-**Next proposed milestone · 3.5 Threat Intelligence**
+**Next proposed milestone · 3.6 Web Application Security**
 
-Open **Range → Cloudline**. A weather pilot can read the crew manifest. Can you close that access while keeping the forecast available to every flight?
+Open **Range → Undercurrent**. A ferry client reports a suspicious destination. Is the overnight transfer an incident or an approved exercise? Find the second record that changes the call.
 
 Tap your character in **HQ** or **Shop** to [customise your operator](README.md#your-operator), set a reward goal and upgrade the field kit. The wardrobe brings the first career rewards into the game ahead of the proposed Career Mode expansion.
 
@@ -14,6 +14,7 @@ Tap your character in **HQ** or **Shop** to [customise your operator](README.md#
 
 | Milestone | What you can play |
 | --- | --- |
+| **3.5 · [Undercurrent](CURRICULUM.md#undercurrent)** | Investigate five threat reports from the subsea observatory. Link local records, decide who needs to know, export a handoff and compare time windows with Python. Unlock the Moon jelly. |
 | **3.4 · [Cloudline](CURRICULUM.md#cloudline)** | Investigate four weather flights, change role and bucket policies and test 18 requests per flight in the game or with Python. Unlock the winged Flight suit. |
 | **3.3 · [Beacon Station](CURRICULUM.md#beacon-station)** | Restore two servers across five shifts in an animated harbour control room. Compare inspections with Python, PowerShell or grep. Unlock the Beacon fox, the eighth campaign reward. |
 | **3.2 · [Enterprise Identity](CURRICULUM.md#enterprise-identity)** | Complete four linked access reviews, investigate sign-in evidence and run a local Python review. Earn seven appearance rewards and upgrade your operator’s field kit through three levels. |
@@ -27,15 +28,14 @@ Tap your character in **HQ** or **Shop** to [customise your operator](README.md#
 
 The core game also includes **76 coding contracts**, **12 terminal labs** and night-shift alert triage. Client systems and incidents are simulated. Players can run the exported Python exercises locally and inspect the synthetic captures with real tools.
 
-**3.4 verification** includes 943 automated checks, mobile and desktop browser playthroughs, backup restoration, offline reloads and local checks of exported records with Python, PowerShell and grep. Physical iPhone testing remains unverified.
+**3.5 verification** includes 1,000 automated checks, phone and desktop browser playthroughs, backup restoration and offline reloads. Python and the game agreed across 300 generated watches and 15 time windows. Physical iPhone testing remains unverified.
 
-## Proposed milestones after 3.4
+## Proposed milestones after 3.5
 
 The order and scope may change. No release dates are set.
 
 | Milestone | Proposed player experience |
 | --- | --- |
-| **3.5 · Threat Intelligence** | Compare a threat report with local evidence and explain whether the findings warrant action. |
 | **3.6 · Web Application Security** | Review code, repair authentication and access checks, and write regression tests. |
 | **3.7 · Digital Forensics II** | Preserve evidence, examine filesystem records and reconstruct events across multiple devices. |
 | **3.8 · Cyber Crisis** | Manage a multi-day emergency, prioritise critical services and keep customers informed during recovery. |
@@ -44,7 +44,7 @@ The order and scope may change. No release dates are set.
 
 ## Graphics goals for 4.0
 
-Use [Beacon Station in the storm](docs/screenshots/station-storm.png), [after recovery](docs/screenshots/station-dawn.png) and [Cloudline at departure](docs/screenshots/cloud-flight.png) as the starting point for a game-wide pixel art pass.
+Use [Beacon Station in the storm](docs/screenshots/station-storm.png), [after recovery](docs/screenshots/station-dawn.png), [Cloudline at departure](docs/screenshots/cloud-flight.png) and [the subsea observatory](docs/screenshots/intel-station.png) as the starting point for a game-wide pixel art pass.
 
 - **Port Meridian.** Give each district a recognisable skyline and street life. Layer moving ferries, traffic, weather and window lights behind the action. Let the city reflect the time of day and which clients have recovered.
 - **Your crew.** Carry the player’s outfit, field kit and companion into each workplace. Add short animations for inspecting equipment, helping a teammate and celebrating a hard-earned promotion.

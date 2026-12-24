@@ -586,6 +586,27 @@ pre.code.given { border-left-color: var(--line); padding-top: 8px; padding-botto
   .iam-tabs button, .op-slots button, .op-choices button { font-size:12px; }
   .op-card small { font-size:12px; }
 }
+/* Undercurrent · the pin tray stays visible while comparing records. */
+.uc-launch { background:#163e53; border-color:#71ffec; }
+.uc-launch b, .uc-launch .hx-arrow, .uc-good { color:#7af9e0; }
+#uc-sea { width:calc(100% + 32px); margin-inline:-16px; }
+.uc-tabs button, .uc-scope button { min-height:44px; font-size:clamp(11px,3.45vw,14px); }
+.uc-tabs button[aria-pressed=true], .uc-scope button[aria-pressed=true] { background:#155567; border-bottom:3px solid #75f7e5; }
+.uc-box { background:#193e56; border-left:4px solid #70e3df; }
+.uc-stack { display:grid; gap:8px; }
+.uc-stack .hx-entry > span:last-child { flex:none; color:#ffdc8d; }
+.uc-box, .uc-scope, .uc-dock, .uc-event, .uc-option { font-size:14px; overflow-wrap:anywhere; }
+.uc-scope p { margin:8px 0; }
+.uc-scope small, .uc-event small, .uc-ticket small { display:block; font-size:13px; color:#c6e5eb; margin-top:4px; }
+.uc-dock { display:flex; align-items:center; justify-content:space-between; gap:8px; position:sticky; top:0; padding:6px 10px; background:#142137; box-shadow:0 3px 0 #45808c; z-index:1; }
+.uc-dock .btn { flex:none; font-size:13px; padding-inline:10px; }
+.uc-dock div { color:#a4f3f2; font-size:13px; }
+.uc-ticket, .uc-event, .uc-option { background:#091c30; padding:12px; text-align:left; clip-path:var(--notch); }
+.uc-event span { display:block; font-size:13px; color:#95dfef; }
+.uc-option, .uc-event { border-left:4px solid #396383; min-height:46px; }
+.uc-option[aria-pressed=true], .uc-event[aria-pressed=true] { background:#14545c; border-color:#7affef; }
+.uc-option[aria-pressed=true]::before, .uc-event[aria-pressed=true]::before { content:'✓ '; color:#7affef; }
+.uc-box .cmd { white-space:pre-wrap; overflow-wrap:anywhere; }
 /* Cloudline · rooftop flight deck */
 .cl-launch { background:#353159; border-color:#cda2ff; }
 .cl-launch b, .cl-launch .hx-arrow { color:#ebc3ff; }
