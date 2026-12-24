@@ -476,6 +476,64 @@ pre.code.given { border-left-color: var(--line); padding-top: 8px; padding-botto
   .cw-tabs button, .cw-rack button, .cw-colors .alt { font-size: 12px; }
   .cw-compact .hx-grid button { font-size: 10px; }
 }
+/* Switchyard · physical ports, gateway policy and service checks */
+.yd-launch { background: #143d58; border-color: #60e4dd; }
+.yd-launch b, .yd-launch .hx-arrow { color: #76f8e5; }
+.cw-pins [data-favorite="4"] { grid-column: 1/-1; }
+.yd-shift:disabled { opacity: .63; }
+.yd-tabs button { min-height: 44px; font-size: 13px; }
+.yd-tabs button[aria-pressed="true"] { color: #7df5db; background: #184553; box-shadow: inset 0 -3px #60dfce; }
+.yd-brief { background: #173953; }
+.yd-brief progress { width: 100%; height: 12px; accent-color: var(--mint); }
+.yd-alert { border-left: 4px solid var(--yolk); }
+.yd-alert h2 { color: var(--yolk); }
+.yd-count, .yd-tools, .yd-rule div { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+.yd-count b { flex: none; font: 16px/20px var(--pixel); color: var(--yolk); }
+.yd-map { height: 282px; position: relative; isolation: isolate; background: radial-gradient(#204059 1px,transparent 1px) 0 0/12px 12px, #091723; clip-path: var(--notch); }
+.yd-map svg { position: absolute; width: 100%; height: 100%; inset: 0; z-index: -1; }
+.yd-map path { fill: none; stroke: var(--mint); stroke-width: 3; stroke-dasharray: 8 4; animation: yd-data 2s linear infinite; }
+.yd-map .down { stroke: var(--yolk); stroke-dasharray: 3 5; animation: none; }
+@keyframes yd-data { to { stroke-dashoffset: -36; } }
+.yd-device { position: absolute; display: grid; width: 31%; max-width: 115px; min-height: 72px; justify-items: center; align-content: center; transform: translateX(-50%); clip-path: var(--notch); background: #16334a; font-size: 13px; box-shadow: inset 0 -3px var(--mint); }
+.yd-device[data-ok="false"] { background: #46382b; box-shadow: inset 0 -3px var(--yolk); }
+.yd-device small { color: #cfe1ef; }
+.yd-device:active { background: var(--line); }
+.yd-pc0 { top: 7px; left: 25%; }
+.yd-pc1 { top: 7px; left: 75%; }
+.yd-gateway { top: 105px; left: 50%; }
+.yd-resolver { bottom: 7px; left: 16.67%; }
+.yd-board { bottom: 7px; left: 50%; }
+.yd-crew { bottom: 7px; left: 83.33%; }
+.yd-matrix, .yd-frames, .yd-log { display: grid; gap: 4px; }
+.yd-matrix button { display: flex; align-items: center; justify-content: space-between; gap: 5px; padding: 10px; font-size: 14px; text-align: left; background: var(--ink); border-left: 3px solid var(--mint); }
+.yd-matrix b { text-align: right; color: var(--mint); }
+.yd-matrix [data-ok="false"] { border-color: var(--yolk); }
+.yd-matrix [data-ok="false"] b { color: var(--yolk); }
+.yd-matrix small, .yd-packet summary span { display: block; color: var(--mute); }
+.yd-tabs ~ .box, .yd-field { min-width: 0; overflow-wrap: anywhere; }
+.yd-field { display: grid; gap: 4px; font-size: 13px; color: var(--mute); }
+.yd-packet, .yd-group, .yd-rule, .yd-log { background: var(--ink); font-size: 14px; }
+.yd-packet summary { padding: 10px; color: var(--sky); cursor: pointer; list-style: none; }
+.yd-packet summary::after { content: " +"; color: var(--yolk); }
+.yd-packet[open] summary::after { content: " −"; }
+.yd-packet p { padding: 0 10px 10px; }
+.yd-log { padding: 12px; border-left: 3px solid var(--violet); }
+#yd-query { display: grid; gap: 8px; }
+#yd-expression { background: #16334a; }
+#yd-match { color: var(--yolk); }
+.yd-group, .yd-rule { display: grid; grid-template-columns: minmax(0,1fr); gap: 10px; padding: 12px; }
+.yd-group select { background: #173953; }
+.yd-pool { padding: 8px; border-left: 3px solid var(--sky); }
+.yd-tools .btn { flex: 1; font-size: 13px; padding-inline: 3px; }
+.yd-rule button { flex: 1; background: var(--line); font-size: 18px; min-height: 44px; }
+.yd-rule button:last-child { flex: 2; font-size: 14px; }
+.yd-rule button:disabled, .yd-tabs ~ .box button:disabled { opacity: .48; cursor: default; }
+.yd-tabs ~ .box .cmd { white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 365px) {
+  .yd-tabs button { font-size: 11px; }
+  .yd-device, .yd-matrix button { font-size: 12px; }
+  .yd-matrix button { padding: 8px; }
+}
 /* extra lesson toys */
 .tree { display: grid; gap: 4px; } .tree button { text-align: left; background: var(--ink); min-height: 44px; padding: 8px 10px; font-size: 14px; white-space: pre-wrap; } .tree .bad { color: var(--coral); } .tree .on { box-shadow: inset 0 0 0 2px var(--yolk); }
 

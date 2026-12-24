@@ -1,6 +1,8 @@
 # Hexward
 
-**3.0 · The Living Cyber World** adds **Change Window**, a three-week service desk campaign. Open **HQ → Open HexOS → Service desk**. Run a team, handle nine customer requests and keep four systems working through a storm. Your staff, installed versions, invoices and customer trust carry forward. Existing saves keep their progress.
+**3.1 · Switchyard** adds six network operations shifts at Gull Point Ferries. Open **Range → Switchyard** or find it in **HexOS**. Configure the switch, write and reorder firewall rules, repair DNS, read packets and keep the terminal online during a storm. Download a real PCAP containing the simulated traffic and inspect it with Wireshark or Python.
+
+**Change Window** is a three-week service desk campaign. Open **HQ → Open HexOS → Service desk**. Run a team, handle nine customer requests and keep four systems working through a storm. Your staff, installed versions, invoices and customer trust carry forward. Existing saves keep their progress.
 
 **Cyber Range Academy** offers six guided drills and three practical assessments. Open **Range → Cyber Range Academy** or use the Academy in HexOS. Choose Linux operations, network defence or evidence analysis. Each exercise has a downloadable Python kit with the same case data.
 
@@ -50,6 +52,31 @@ The lessons are written in our own words and checked against public sources, inc
 **Contracts unlock as you solve them.** A chapter stays locked until you have cleared the ones it builds on, so the difficulty ramps up instead of dropping you in at the deep end. The money you earn buys **upgrades** that change how you play — faster run speeds, analysts who raise every fee, a free first hint — and **office decor** you can customise. A six-part training record (Coding, Networks, Defence, Attack, Response, Engineering) fills in as you solve the contracts in each area.
 
 **The client networks are simulated.** HexCode also lets you check files you choose on your own device. These files stay local and their contents are left out of saved games. Use the skills only on systems you own or have written permission to test.
+
+## Switchyard
+
+Both the dispatch office and the public kiosk need the departures board. Only Dispatch may reach the crew manifest. Start with **Missing from the board**. Tap **Inspect the reported fault**, expand a frame, and compare it with the gateway and application logs. The **Reported** view preserves the original incident. **Current** reflects your edits.
+
+| Control | What to try |
+| --- | --- |
+| Map | Tap a device to configure it. Amber identifies a failing check along the path. Several devices may be affected by one fault. |
+| Packets | Pick a client and service. Inspect the DNS question, reply and TCP connection setup. Select a filter or type one using **Write a display filter**. |
+| Config | Assign access VLANs, renew leases, publish A records, clear a stale client answer, edit the first-match firewall or select a healthy application pool. Undo reverses the last change. |
+| Tests | Check all four paths, the switch plan and both records. The kiosk must resolve the correct manifest address and be denied by the gateway. A broken lookup fails this test. |
+
+Each shift pays once. Earn stars for delivery, a first-try diagnosis and passing every submitted handoff. Preview checks as often as you like. Replay to improve your score. The last shift starts with an empty firewall and missing records. Opening the pier triggers a live handover with two more problems. Progress survives a reload and appears in the training record and downloadable portfolio.
+
+### Take a packet capture outside the game
+
+From **Packets**, choose a path with traffic and save `pier.pcap`. Open it using [Wireshark’s File → Open](https://www.wireshark.org/docs/wsug_html_chunked/ChIOOpenSection.html). Try `dns.flags.rcode == 3` on the first reported fault. On a working web path, try `tcp.flags.syn == 1 && tcp.flags.ack == 0` to isolate the opening request. Switchyard supports a [subset of Wireshark display filters](https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html). Filtering leaves the downloaded capture intact.
+
+For a second view, download `read_pier.py` into the same folder. Run it with Python 3.8 or newer. No packages or capture permissions are needed.
+
+```sh
+python read_pier.py pier.pcap
+```
+
+The reader prints a JSON line for every frame. Compare the source and destination ports, DNS transaction IDs, response code, returned address and TCP flags with the game. This small decoder supports the lab’s big-endian Ethernet/IPv4 PCAP format. The game generates synthetic frames and never records network traffic. Gateway decisions and HTTP results come from separate simulated monitors and are excluded from the capture. See [teaching notes and technical sources](CURRICULUM.md#switchyard).
 
 ## Change Window
 
@@ -206,6 +233,7 @@ It then opens full screen and works without a connection.
 | SOC emergencies, detection rules, live monitor and team response | `labs/soc.js`, `js/soc.js`, `js/soc-ui.js` |
 | Academy case generation, grading, local kits and skill tree | `labs/academy.js`, `js/academy.js`, `js/academy-kit.js`, `js/academy-ui.js` |
 | Service desk tickets, staff, release reviews and portfolio | `labs/change-window.js`, `js/works.js`, `js/works-export.js`, `js/works-ui.js` |
+| Switchyard topology, service probes, PCAP export, Python reader and controls | `labs/switchyard.js`, `js/yard.js`, `js/yard-capture.js`, `js/yard-ui.js` |
 | Port Meridian clients, dispatches and exercises | `labs/harbour.js`, `labs/districts.js` |
 | On-call incidents, calendar, company, files and terminal | `js/operations.js`, `js/operations-ui.js` |
 | HexOS screens, city graphics, rule execution and Python downloads | `js/hexos.js`, `js/skyline.js`, `js/harbour.js` |

@@ -128,6 +128,7 @@ if __name__ == "__main__":
     });
     const areas = Academy.tracks.map((t,i)=>`<li>${t.name} · ${academy.badges[i]?t.badge+' badge earned':'Practical pending'}</li>`);
     const controls = W.exams.map((e,n)=>`<li>${e.title} · ${s.exams[n].best}/${e.types.length} best</li>`);
+    const network = Yard.training(g.yard).map(line=>`<li>${line}</li>`);
     const deployments=HARBOUR.filter(c=>g.harbour.deployed[c.id]).map(c=>`<li>${esc(c.name)} · ${esc(c.title)}</li>`);
     return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
       <title>Hexward · Cybersecurity practice portfolio</title>
@@ -141,7 +142,7 @@ if __name__ == "__main__":
         footer{font-size:13px;border-top:2px solid #087566;padding-top:14px;margin-top:24px}@media print{body{padding:0;font-size:11pt}}
       </style><header><div class="meta">Hexward / Learning portfolio</div><h1>Cybersecurity practice</h1><p>${who}</p></header>
       <div class="grid">${[[MISSIONS.filter(m=>g.done[m.id]?.a).length+'/'+MISSIONS.length,'Contracts'],[LABS.filter(l=>g.labs[l.id]?.a).length+'/'+LABS.length,'Terminal labs'],[academy.passed+'/9','Academy tasks'],[s.history.length+'/9','Changes delivered']].map(([n,t])=>`<span><b>${n}</b>${t}</span>`).join('')}</div>
-      <h2>Practical skills</h2><ul>${areas.join('')}${controls.join('')}
+      <h2>Practical skills</h2><ul>${areas.join('')}${controls.join('')}${network.join('')}
         <li>Security operations · ${esc(soc.title)} · ${soc.count}/3 shifts · ${soc.stars}/9 stars</li>
         <li>Dead Air · ${air.count}/4 investigations · ${air.player}/12 stars</li>
         <li>Port Meridian · ${g.harbour.news.length}/27 dispatches · ${g.harbour.ops.turn} on-call handoffs</li></ul>

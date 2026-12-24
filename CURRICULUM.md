@@ -73,6 +73,23 @@ Correct decisions earn $55 and others earn $12. An accurate rule plus a correct 
 
 The exported scripts read [JSON](https://docs.python.org/3/library/json.html) records. The browser evaluates a bounded Python condition in the game interpreter. The downloaded version wraps that condition in a standalone Python function.
 
+## Switchyard
+
+The player operates a small ferry network. Dispatch belongs to the staff segment on VLAN 10. The public kiosk belongs to VLAN 20. Each access VLAN has its own IPv4 /24 subnet. Three services sit on a separate routed subnet. Students can change the assignment and watch the source address change when the simulated client receives its new lease.
+
+| Shift | Evidence and discussion | Technical reference |
+| --- | --- | --- |
+| Missing from the board | Pair the question and response using the transaction ID. An NXDOMAIN response differs from receiving no answer. Identify the name and compare its A record with inventory. | [RFC 1035, section 4](https://www.rfc-editor.org/rfc/rfc1035.html#section-4) |
+| The rule above | A permit exists, yet the gateway logs a deny. Trace the first matching rule and explain which traffic a change would affect. Ask what an unanswered SYN alone can establish. | [NIST SP 800-41 Rev. 1](https://csrc.nist.gov/pubs/sp/800/41/r1/final) |
+| Crossed cables | Compare the kiosk source address, port assignment and intended role. Require both a successful public workflow and enforced denial of the private one. | [CIS Control 12, safeguard 12.2](https://cas.docs.cisecurity.org/en/latest/source/Controls12/) |
+| Yesterday’s address | Compare a positive cached answer with the published record and the approved destination. Explain the remaining time to live and why changing the record alone may leave one client behind. | [RFC 1034, resource records](https://www.rfc-editor.org/rfc/rfc1034.html#section-3.6) |
+| Green lights, empty pier | Reconstruct SYN, SYN-ACK and ACK. Use the separate application result to diagnose HTTP 503. Confirm the standby serves the expected content. | [TCP connection establishment](https://www.rfc-editor.org/rfc/rfc9293.html#section-3.5) and [HTTP 503](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.6.4) |
+| Last sailing | Build the policy and name records from scratch. Repeat the acceptance matrix after opening. A backend outage can temporarily hide a failure of access control. Explain what happens once the service recovers. | [CIS network infrastructure management](https://cas.docs.cisecurity.org/en/latest/source/Controls12/) |
+
+**Packet practical.** On the working Dispatch to Manifest path, compare `tcp.flags.syn == 1` with `tcp.flags.syn == 1 && tcp.flags.ack == 0`. Explain why the first includes the server reply. Inspect the same PCAP in Wireshark or use the offline Python reader. Check [Wireshark’s TCP fields](https://www.wireshark.org/docs/dfref/t/tcp.html) and [DNS fields](https://www.wireshark.org/docs/dfref/d/dns.html) for flag names.
+
+**Model boundaries.** These are fixed, fictional systems using [reserved .test names](https://www.rfc-editor.org/rfc/rfc2606.html). A rule matches a source segment and one or all of three predefined service endpoints. Unmatched requests are denied. Replies to permitted flows are allowed. This exercise uses short UDP DNS exchanges and an IPv4 TCP handshake. It omits DHCP packet exchange, retransmissions, DNS over TCP, TLS payloads and other traffic. The capture point is on the client access link, so VLAN membership comes from switch configuration. Simulated time stays fixed during troubleshooting. Probes use the displayed cache state without populating new entries. A destination that disagrees with inventory stops the probe before connection setup.
+
 ## Change Window
 
 The service desk starts with fictional vendor notices and ends with signed change records. The learning goal is to explain why a particular release is ready, which observation would stop it and how to recover. Players revisit four systems over three weeks, with new customer requirements on each visit.

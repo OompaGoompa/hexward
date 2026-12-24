@@ -502,6 +502,101 @@
     say(moved.journal.length===7 && moved.jobs[0].owner===1 && moved.jobs[1].owner===0,'Cross-ticket staffing changes stay bounded and replay in order');
   }
 
+  // Switchyard · independent service paths, evidence and replay.
+  {
+    const Y=Yard, g={yard:Y.fresh(),credits:0};
+    const save=s=>Y.normalize(JSON.parse(JSON.stringify(s)));
+    const edge=(r,k,v)=>Y.edit(r,'dns',k,v);
+    const permit=(r,src,target)=>Y.edit(r,'add',0,Y.rule(src,target));
+    const deploy=r=>{
+      Y.services.forEach((svc,k)=>edge(r,k,svc.ip));
+      permit(r,0,'dns');permit(r,0,'board');permit(r,10,'crew');
+    };
+    const fixes=[
+      r=>edge(r,0,Y.services[0].ip),
+      r=>Y.edit(r,'move',3,-1) && Y.edit(r,'move',2,-1) && Y.edit(r,'move',1,-1),
+      r=>Y.edit(r,'port',1,20),
+      r=>{edge(r,1,Y.services[1].ip);say(!Y.check(3,r).ok,'Local cache outlives DNS edit');Y.edit(r,'flush');},
+      r=>Y.edit(r,'pool',0,1),
+      deploy
+    ];
+    const checkSum=(bytes)=>{
+      let sum=0;
+      for (let j=0;j<bytes.length;j++) sum+=bytes[j]*(j%2?1:256);
+      return sum%65535===0;
+    };
+    function validPcap(p) {
+      const bytes=YardCapture.pcap(p), v=new DataView(bytes.buffer);
+      if (v.getUint32(0)!==0xa1b2c3d4 || v.getUint32(20)!==1) return false;
+      let pos=24;
+      for (const frame of p.records) {
+        const size=v.getUint32(pos+8);
+        if (size!==v.getUint32(pos+12) || v.getUint32(pos+4)!==frame.ms*1000) return false;
+        const ip=pos+30, length=v.getUint16(ip+2), transport=ip+20;
+        if (size<14+length || v.getUint16(ip-2)!==0x0800 || !checkSum(bytes.slice(ip,transport))) return false;
+        const n=length-20;
+        if (!checkSum([...bytes.slice(ip+12,transport),0,bytes[ip+9],n>>8,n&255,...bytes.slice(transport,ip+length)])) return false;
+        if (v.getUint16(transport)!==frame.sport || v.getUint16(transport+2)!==frame.dport) return false;
+        pos+=16+size;
+      }
+      return pos===bytes.length;
+    }
+    say(!Y.available(g.yard,1) && !Y.submit(g,1) && !Y.restart(g.yard,5),'Network shifts unlock in order');
+    const faults=['No name','Blocked','Ready','Wrong IP','Unavailable','DNS drop'];
+    const trace=Y.probe(0,Y.start(0),1).records;
+    const filtered=expr=>trace.filter(YardCapture.displayFilter(expr)).map(p=>p.kind).join(',');
+    say(filtered('tcp.flags.syn == 1 && tcp.flags.ack == 0')==='SYN' &&
+      filtered('tcp.port == 443 and ip.src == 10.42.30.20')==='SYN-ACK','Display filters combine TCP flags and endpoints');
+    say(filtered('udp.port == 53')==='DNS,DNS' && filtered('dns.flags.rcode == 0')==='DNS' &&
+      filtered('ip.addr == 10.42.30.20')==='SYN,SYN-ACK,ACK','Display filters keep both directions and distinguish DNS answers');
+    const invalid=expr=>{try {YardCapture.displayFilter(expr);return false;} catch {return true;}};
+    say(['ip.src == 512.0.0.1','tcp.flags.syn == 2','udp.port == 70000','dns || tcp','dns &&','<img>'].every(invalid),'Unsupported or malformed filters show validation errors');
+    Y.shifts.forEach((x,i)=>{
+      const r=g.yard.runs[i], before=Y.check(i,r), p=before.flows[x.focus];
+      say(!before.ok && !p.ok && p.status===faults[i],x.name+' opens on the reported fault');
+      say(before.flows.every(validPcap),x.name+' initial PCAP headers and transport checksums');
+      say(!Y.submit(g,i) && Y.diagnose(r,0) && !Y.diagnose(r,1),x.name+' requires a diagnosis');
+      fixes[i](r);
+      const checked=Y.check(i,r);
+      say(checked.ok && checked.flows.every(validPcap),x.name+' working paths and valid captures');
+      say(checked.flows[3].status==='Blocked' && checked.flows[3].records.length===3,x.name+' private service denied after a successful lookup');
+      say(JSON.stringify(save(g.yard))===JSON.stringify(g.yard),x.name+' edits survive a save');
+      if (i===5) {
+        const surge=Y.submit(g,i);
+        say(surge.status==='surge' && !surge.pay && !r.undo && !Y.check(i,r).ok && save(g.yard).runs[i].live,'Opening surge persists and requires fresh checks');
+        Y.edit(r,'port',1,20);
+        say(!Y.check(i,r).ok,'Recabling alone cannot repair application failure');
+        Y.edit(r,'pool',1,1);
+      }
+      const signed=Y.submit(g,i);
+      say(signed?.stars===3 && signed.pay===x.pay && !Y.submit(g,i) && save(g.yard).runs[i].signed && !Y.edit(r,'undo'),x.name+' handoff pays once');
+    });
+    say(g.credits===1050 && Y.summary(g.yard).stars===18,'Network career total');
+    Y.restart(g.yard,0);
+    const replay=g.yard.runs[0];
+    Y.diagnose(replay,2);Y.diagnose(replay,0);
+    say(Y.submit(g,0).status==='failed' && !replay.signed,'A failed network handoff stays open');
+    fixes[0](replay);
+    const result=Y.submit(g,0);
+    say(result.stars===1 && !result.pay && g.credits===1050 && g.yard.best[0]===3,'Replays retain best stars and cannot farm credits');
+    const blank=Y.start(5);
+    Y.services.forEach((x,n)=>edge(blank,n,x.ip));
+    permit(blank,0,'all');
+    say(!Y.check(5,blank).ok && Y.check(5,blank).flows[3].status==='Ready','A blanket permit leaks the manifest');
+    Y.edit(blank,'add',0,Y.rule(20,'crew','deny'));
+    say(!Y.check(5,blank).ok && Y.edit(blank,'move',1,-1) && Y.check(5,blank).ok,'An earlier narrower deny protects the private app');
+    say(Y.edit(blank,'undo') && !Y.check(5,blank).ok && !Y.edit(blank,'undo'),'Undo restores the previous rule order once');
+    const partial=Y.start(5);
+    permit(partial,10,'all');permit(partial,20,'board');
+    Y.services.forEach((x,n)=>edge(partial,n,x.ip));
+    say(Y.probe(5,partial,3).status==='DNS drop' && !Y.probe(5,partial,3).ok,'No DNS reply cannot prove isolation');
+    say(!Y.edit(partial,'port',0,999) && !edge(partial,1,'127.0.0.1') && !permit(partial,0,'constructor'),'Model accepts only its fixed lab inventory');
+    const bad=Y.fresh();
+    bad.runs[0].config.rules.push({zone:0,action:'allow',target:'<img>'});
+    bad.best=[-10,3,3];
+    say(JSON.stringify(save(bad))===JSON.stringify(Y.fresh()) && !Y.summary(Y.normalize()).done,'Malformed yard and legacy saves reset safely');
+  }
+
   say(SOURCES.length > 5 && SOURCES.every(x => x.length === 3 && /^https:\/\//.test(x[2])), 'sources have a name, a reason and a secure address');
   const h = document.createElement('h2'); h.textContent = R.fail.length ? `${R.fail.length} FAILED` : `All ${R.pass} tests passed`; h.className = R.fail.length ? 'no' : 'ok'; out.prepend(h);
 })();
