@@ -1,12 +1,13 @@
 /* Offline support: try the network first, fall back to the saved copy.
    Raise the number when you publish a new version. */
-const CACHE = 'hexward-10';
+const CACHE = 'hexward-11';
 const FILES = ['./', 'index.html', 'css/style.css', 'font/hexward.ttf', 'js/py.js', 'js/engine.js', 'js/pixel.js', 'js/widgets.js', 'js/manual.js', 'js/app.js', 'missions/chapters.js', 'missions/0-bootcamp.js', 'missions/1-networks.js', 'missions/2-defence.js', 'missions/3-red-team.js', 'missions/4-response.js', 'missions/5-wire.js', 'missions/6-breachlab.js', 'missions/7-hunting.js', 'missions/8-architect.js', 'missions/9-final.js', 'missions/10-people.js', 'missions/11-software.js', 'js/shell.js', 'js/practice.js', 'js/range.js', 'labs/labs.js', 'labs/alerts.js', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 FILES.push('labs/incidents.js', 'js/incidents.js', 'js/incident-ui.js');
 FILES.push('labs/harbour.js', 'js/harbour.js', 'js/skyline.js', 'js/hexos.js');
 FILES.push('labs/districts.js', 'js/operations.js', 'js/operations-ui.js');
 FILES.push('labs/dead-air.js', 'js/forensics.js', 'js/forensics-ui.js');
 FILES.push('labs/soc.js', 'js/soc.js', 'js/soc-ui.js');
+FILES.push('labs/academy.js', 'js/academy.js', 'js/academy-kit.js', 'js/academy-ui.js');
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('hexward-') && x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {

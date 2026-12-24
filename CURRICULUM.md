@@ -73,6 +73,20 @@ Correct decisions earn $55 and others earn $12. An accurate rule plus a correct 
 
 The exported scripts read [JSON](https://docs.python.org/3/library/json.html) records. The browser evaluates a bounded Python condition in the game interpreter. The downloaded version wraps that condition in a standalone Python function.
 
+## Cyber Range Academy
+
+Three paths each contain two guided drills and one independent practical. The exercise seed determines the files, identifiers, client addresses or service ports. A fresh case after completion changes the seed. The browser and the local kit use the same starting data. The assessments are formative exercises, and the downloadable checker is open to inspection.
+
+| Path | Guided work | Practical | References |
+| --- | --- | --- | --- |
+| Linux operations | Read file modes, limit access and filter a log for one desk | Prepare a clinic handoff with different owner and group permissions and a private extract | [chmod](https://man7.org/linux/man-pages/man1/chmod.1.html), [grep](https://man7.org/linux/man-pages/man1/grep.1.html), [Python platform limitations](https://docs.python.org/3/library/os.html#os.chmod) |
+| Network defence | Build a minimal allow list, then place an exception before a broader rule | Maintain both required services while denying unauthorized clients | [NIST SP 800-41 Rev. 1](https://csrc.nist.gov/pubs/sp/800/41/r1/final) |
+| Evidence analysis | Compare an independent digest, preserve original files and deduplicate collector records | Produce a verified bulletin copy, a checksum file and an ordered list of distinct delivery IDs | [NIST SP 800-86](https://csrc.nist.gov/pubs/sp/800/86/final), [sha256sum](https://man7.org/linux/man-pages/man1/sha256sum.1%40%40coreutils.html), [sort](https://man7.org/linux/man-pages/man1/sort.1%40%40coreutils.html) |
+
+**Instructor checks.** Ask the player to explain who can read each file and whether group membership is appropriate. Have them trace a permitted path and a blocked path through the ordered rules. Ask how a matching digest could still leave questions about the source. Compare raw delivery rows with distinct event IDs and retain both counts.
+
+**Limits.** The shell and network are simulations. The permission exercises use regular Unix mode bits and assume the intended group is already assigned. The offline kit checks actual mode bits on POSIX and models them in a JSON file on Windows. The inbound policy model uses first-match IPv4 TCP rules and default deny. It excludes connection tracking, routing, IPv6 and live services. Evidence exercises use synthetic text, an assumed trusted reference and simple comma-delimited records with no quoted fields.
+
 ## Security Operations Centre
 
 Players compare a rule’s alerts with a separate review queue across 24 synthetic service summaries. The city expects nine team investigations, nine monitored exceptions and six routine records. The exercise uses fictional service limits and independent field reports. The five-minute windows, delay samples, rank names and payouts are game mechanics.

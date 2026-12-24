@@ -341,6 +341,70 @@
     say(!invalid.runs[0].closed && S.log(invalid,0)[1].open && !invalid.runs[1].seen
       && JSON.stringify(invalid.deployed) === JSON.stringify(S.defaults()),'SOC rejects invalid rule values and impossible ticket states');
   }
+  {
+    const K = Academy;
+    const game = { academy:K.normalize(), credits:0 };
+    const s = game.academy;
+    function solve(lab,r) {
+      if (!lab.net) {
+        for (const line of lab.steps) K.command(lab,r,line);
+      } else {
+        for (const id of [...r.order]) K.edit(lab,r,id,'toggle');
+        for (const id of lab.steps[0].split(' · ')[1].split(' → ')) K.edit(lab,r,id,'toggle');
+      }
+      return K.grade(lab,r).every(c=>c.pass);
+    }
+    say(!K.start(s,1) && !K.start(s,6) && !K.submit(game,0) && !K.available(s,-1)
+      && [0,2,4].every(i=>K.available(s,i)), 'Academy starts with three independent paths');
+    for (const [i,title] of K.titles.entries()) {
+      const generated = Array.from({length:12},(_,n)=>n+1).every(seed=>{
+        const lab = K.build(i,seed), r = { changes:{},order:lab.net?[...lab.net.initial]:[] };
+        if (K.grade(lab,r).every(c=>c.pass) || !solve(lab,r)) return false;
+        if (lab.net && i!==2) {
+          K.edit(lab,r,r.order[0],'down');
+          if (K.grade(lab,r).every(c=>c.pass)) return false;
+        }
+        return JSON.stringify(lab) === JSON.stringify(K.build(i,seed));
+      });
+      say(generated, title+' · 12 reproducible variants with unsolved starts and valid final states');
+      const lab = K.start(s,i), r = s.runs[i];
+      if (!i) {
+        const names = Object.keys(lab.modes);
+        K.command(lab,r,'chmod go-rwx '+names[0]);
+        K.command(lab,r,'chmod 640 '+names[1]);
+        say(K.grade(lab,r).every(c=>c.pass),'equivalent symbolic and numeric modes both pass');
+      } else if (i===1) {
+        K.command(lab,r,'cat access.log > review.txt');
+        say(!K.submit(game,i).pass && !r.closed && r.tries===1,'Academy rejects excessive disclosure and allows correction');
+        r.help=true;
+      } else if (i===4) {
+        K.command(lab,r,'cat take-a.txt > trusted.txt');
+        say(!Object.keys(r.changes).length,'source redirect cannot replace the trusted digest');
+      }
+      solve(lab,r);
+      if (i===4) {
+        K.command(lab,r,'sha256sum -b verified.txt > verified.sha256');
+        say(K.grade(lab,r).every(c=>c.pass) && r.changes['verified.sha256'].text.includes(' *verified.txt'),
+          'standard binary-mode checksum markers preserve the exact digest and filename');
+        K.command(lab,r,'sha256sum trusted.txt > verified.sha256');
+        say(!K.grade(lab,r).every(c=>c.pass),'unrelated checksum files fail integrity review');
+        K.command(lab,r,'sha256sum verified.txt > verified.sha256');
+      }
+      const restored = K.normalize(JSON.parse(JSON.stringify(s)));
+      say(K.grade(lab,restored.runs[i]).every(c=>c.pass) && AcademyKit(lab).includes('def check()'),
+        title+' · workspace survives reload with a standalone kit');
+      const award = K.submit(game,i);
+      say(award.pass && award.stars===(i===1?1:3) && !K.submit(game,i),
+        title+' · graded on state, no duplicate award');
+    }
+    const before = game.credits, previous = s.runs[1].seed, retry = K.start(s,1,true);
+    solve(retry,s.runs[1]);
+    say(retry.seed!==previous && K.submit(game,1).pay===40 && game.credits===before+40 && K.stats(s).complete
+      && K.stats(s).stars===27 && K.transcript(s).includes('Evidence analyst'), 'new case preserves progress and pays for improvements only');
+    const damaged = K.normalize({focus:9,runs:[{seed:5,changes:{'odd':{text:'test',mode:'777'}}},{seed:4,best:3}]});
+    say(!damaged.focus && !damaged.runs[1].seed && !Object.keys(damaged.runs[0].changes).length,
+      'unexpected filenames and locked progress are ignored on import');
+  }
   say(SOURCES.length > 5 && SOURCES.every(x => x.length === 3 && /^https:\/\//.test(x[2])), 'sources have a name, a reason and a secure address');
   const h = document.createElement('h2'); h.textContent = R.fail.length ? `${R.fail.length} FAILED` : `All ${R.pass} tests passed`; h.className = R.fail.length ? 'no' : 'ok'; out.prepend(h);
 })();

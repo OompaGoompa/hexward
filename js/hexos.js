@@ -31,6 +31,7 @@ window.HexOS = function (A) {
   OperationsUI(A, { toolbar, table, download });
   const air = ForensicsUI(A, { toolbar, download });
   const soc = SocUI(A, { toolbar, download });
+  const academy = AcademyUI(A, { toolbar, download });
   const map = () => `<div class="seg hx-areas">${O.districts.map((name, i) =>
     `<button data-area="${i}" aria-pressed="${area === i}">${name}</button>`).join('')}</div>
     <div class="hx-map"><canvas class="pix" width="240" height="128" id="harbour-map" role="img" aria-label="Port Meridian · ${O.districts[area]}"></canvas>
@@ -73,6 +74,7 @@ window.HexOS = function (A) {
           ? `data-desk="${route}"` : `data-hx="${route}" data-ticket="${launch.id}"`;
         return `<button ${attr}>${spr(icon)}<span>${name}</span>${route === 'mail' && queue.length ? `<small>${queue.length}</small>` : ''}</button>`;
       }).join('')}</div></section>
+      ${academy.banner()}
       ${soc.banner()}
       ${air.banner()}
       <button class="hx-entry" data-air="lab">${spr('log')}<span>Digital forensics lab<small>Compare timestamps · Export Python</small></span><b>→</b></button>
@@ -451,7 +453,7 @@ python ${name}.py ${name}.jsonl</pre>
   function training() {
     return HARBOUR.filter(c => active(c) || signed(c)).map(c =>
       `${c.name} · ${H.trust(state(), c)}/${c.shifts.length * 3} stars · ${active(c) ? c.title + ' deployed' : 'No active rule'}`)
-      .concat(state().ops.turn ? [`${state().ops.turn} on-call handoffs · ${O.offices[state().ops.office].name}`] : [], air.training(), soc.training());
+      .concat(state().ops.turn ? [`${state().ops.turn} on-call handoffs · ${O.offices[state().ops.office].name}`] : [], air.training(), soc.training(), academy.training());
   }
   function fromLesson(lesson) {
     const client = HARBOUR.find(c => c.lesson === lesson);

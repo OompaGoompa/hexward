@@ -1,6 +1,8 @@
 # Hexward
 
-**2.8 · Security Operations Centre** brings three simulated emergencies to Port Meridian. Open **HQ → Open HexOS → Security Operations Centre**. Watch the four sites, search the live log, tune your detector and dispatch teams. Existing saves keep their progress.
+**2.9 · Cyber Range Academy** adds six guided drills and three practical assessments. Open **Range → Cyber Range Academy** or use the Academy in HexOS. Choose Linux operations, network defence or evidence analysis. Each exercise has a downloadable Python kit with the same case data.
+
+**Security Operations Centre** brings three simulated emergencies to Port Meridian. Open **HQ → Open HexOS → Security Operations Centre**. Watch the four sites, search the live log, tune your detector and dispatch teams. Existing saves keep their progress.
 
 **Dead Air** starts with a false ferry announcement. Trace it through four linked investigations, compete with two rival firms and build a timeline from 24 fictional records. Open **HQ → Open HexOS → Dead Air** to play.
 
@@ -46,6 +48,32 @@ The lessons are written in our own words and checked against public sources, inc
 **Contracts unlock as you solve them.** A chapter stays locked until you have cleared the ones it builds on, so the difficulty ramps up instead of dropping you in at the deep end. The money you earn buys **upgrades** that change how you play — faster run speeds, analysts who raise every fee, a free first hint — and **office decor** you can customise. A six-part training record (Coding, Networks, Defence, Attack, Response, Engineering) fills in as you solve the contracts in each area.
 
 **The client networks are simulated.** HexCode also lets you check files you choose on your own device. These files stay local and their contents are left out of saved games. Use the skills only on systems you own or have written permission to test.
+
+## Cyber Range Academy
+
+Pick a path on the skill tree. Finish both drills to unlock its practical assessment with fresh data. The Academy grades the resulting files or policy, so different valid solutions can pass. Each submission counts toward the first-pass star. Opening a drill walkthrough uses the independent-work star. You can retry a failed submission, reset the workspace or start a fresh case after passing. Best stars and existing rewards carry forward.
+
+The teaching shell models a limited set of commands on the exercise files. You can use pipes and a single `>` redirect to a named output. The browser saves file changes and rule order. It does not replay your command history. The networking workbench shows how rule order changes which virtual clients can reach the archive server.
+
+### Take a case outside the game
+
+Download `academy.py` from the exercise. Run it with Python 3.8 or newer from a folder you can write to.
+
+```sh
+python academy.py setup
+```
+
+Setup creates a new `hexward-<exercise>-<case>` folder. It refuses to overwrite an existing folder. Enter that folder, read `brief.txt` and work on the supplied files. Then return to the parent directory and run the check.
+
+```sh
+python academy.py check
+```
+
+- **Linux operations** checks Unix mode bits on POSIX filesystems. On Windows, edit the three-digit strings in `modes.json` to model those bits. This does not change Windows permissions.
+- **Network defence** reads an ordered list of active rule IDs in `policy.json`. It tests ten simulated paths using Python’s standard library. It never sends packets or changes a machine’s firewall.
+- **Evidence analysis** compares exact bytes, including LF line endings. The checker accepts both standard GNU text and binary checksum markers.
+
+Use a separate folder for each downloaded kit. The script reproduces the starting case. Local checks are self-guided and do not write to the game. The in-game record and badges document practice and have no external certification status. See the [Academy teaching notes](CURRICULUM.md#cyber-range-academy) for the tools and skills behind the exercises.
 
 ## Security Operations Centre
 
@@ -144,6 +172,7 @@ It then opens full screen and works without a connection.
 | Incident simulation, scoring and screens | `js/incidents.js`, `js/incident-ui.js` |
 | Dead Air, rival firms, forensics lab and Python timeline export | `labs/dead-air.js`, `js/forensics.js`, `js/forensics-ui.js` |
 | SOC emergencies, detection rules, live monitor and team response | `labs/soc.js`, `js/soc.js`, `js/soc-ui.js` |
+| Academy case generation, grading, local kits and skill tree | `labs/academy.js`, `js/academy.js`, `js/academy-kit.js`, `js/academy-ui.js` |
 | Port Meridian clients, dispatches and exercises | `labs/harbour.js`, `labs/districts.js` |
 | On-call incidents, calendar, company, files and terminal | `js/operations.js`, `js/operations-ui.js` |
 | HexOS screens, city graphics, rule execution and Python downloads | `js/hexos.js`, `js/skyline.js`, `js/harbour.js` |
