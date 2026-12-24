@@ -138,6 +138,12 @@ window.OperationsUI = function (A, helpers) {
   function snapshots() {
     const s = state(), call = s.ops.call;
     const files = {};
+    if (A.G.station.runs.some(r=>r.audit.length || r.tested)) {
+      files['review_station.py']=StationExport.python();
+      for (const r of A.G.station.runs) {
+        if (r.audit.length || r.tested) files['station-'+(r.i+1)+'.csv']=StationExport.csv(r);
+      }
+    }
     if (A.G.identity.roster) {
       files['access.json']=IdentityExport.data(A.G.identity);
       files['review_access.py']=IdentityExport.python();

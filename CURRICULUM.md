@@ -73,6 +73,24 @@ Correct decisions earn $55 plus $5 per field kit level. Other decisions earn $12
 
 The exported scripts read [JSON](https://docs.python.org/3/library/json.html) records. The browser evaluates a bounded Python condition in the game interpreter. The downloaded version wraps that condition in a standalone Python function.
 
+## Beacon Station
+
+At Gull Point a Linux service reads a private timetable. A Windows worker reads a local layout file each time it renders a departure. Ask the learner to draw the path from the timetable to a passenger and name one observation that tests each step.
+
+| Shift | Evidence to explain | Command references |
+| --- | --- | --- |
+| Before first light | What distinguishes a planned stop from a startup failure? Compare service state with the publisher’s recent events. Check the state again after the approved start. | [systemctl](https://www.freedesktop.org/software/systemd/man/latest/systemctl.html), [journalctl](https://www.freedesktop.org/software/systemd/man/latest/journalctl.html) |
+| A sealed timetable | Read the owner and group alongside the mode. The publisher belongs to `pier`. Explain why `640` gives it read access while `600` does not. Why does fixing the file alone leave the board stale? | [GNU stat](https://man7.org/linux/man-pages/man1/stat.1.html), [chmod](https://man7.org/linux/man-pages/man1/chmod.1.html) |
+| The quiet concourse | Use the Application log for the display provider to explain a planned stop. Check the service after starting it and test a fresh departure. | [Get-WinEvent](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.diagnostics/get-winevent?view=powershell-7.5), [Start-Service](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/start-service?view=powershell-7.5), [Get-Service](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-service?view=powershell-7.5) |
+| One right too many | Test the display before inspecting the layout file. Why can the correct ferry appear while the service account has Modify? Explain how `/grant:r` replaces the account’s explicit allow rights and check the other entries. | [Microsoft icacls](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/icacls) |
+| Storm crossing | Check both replacement hosts. Which fault prevents the publisher starting? Which leaves a running worker showing a cached sailing? Compare the new ferry and gate with the public display. | [systemctl](https://www.freedesktop.org/software/systemd/man/latest/systemctl.html), [Get-Service](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-service?view=powershell-7.5) |
+
+**Practical exercise.** Save a CSV before changing either host and another after testing. Use [Import-Csv](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/import-csv?view=powershell-7.5) and [Where-Object](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/where-object?view=powershell-7.5) to filter the current rows. Predict which observations will differ from the targets, then run `python review_station.py station.csv` on each export. The checker trusts the supplied targets. It can identify missing checks and mismatches within the exercise. It cannot authenticate an export or inspect a live system.
+
+**Assessment.** Award a star for signing, one for avoiding a blocked permission change and one for a correct first handoff answer. Replays keep the best score. The fox requires five signed shifts, so learners can recover from mistakes.
+
+**Lab assumptions.** The consoles simulate authorised administration with abbreviated output. The Linux file has a fixed owner and group. The Windows file has explicit entries only. The preflight checks and approved permissions belong to this exercise. Real access reviews also need to account for group membership, inheritance, other access rules and the application’s actual behaviour.
+
 ## Enterprise Identity
 
 Access Desk follows three service desk engineers in a single fictional customer directory. Account status, multifactor authentication (MFA), assigned permissions and existing sessions are separate pieces of evidence. The four reviews carry signed decisions forward.

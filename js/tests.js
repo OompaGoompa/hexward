@@ -658,6 +658,65 @@
     say(sign().pay===0 && g.credits===650 && g.identity.best[0]===3,'Identity replay improves stars without paying again');
   }
 
+  // Beacon Station · two independent services and a shared public board.
+  {
+    const S=Station, X=StationExport, g={station:S.fresh(),credits:0};
+    const restore=s=>S.normalize(JSON.parse(JSON.stringify(s)));
+    const line=(k,op)=>S.hosts[k].commands.find(c=>c[0]===op)[1];
+    const inspect=(r,k)=>['status','logs','access'].every(op=>S.command(r,k,line(k,op))?.ok);
+    const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+    S.hosts.forEach((host,k)=>host.commands.forEach(([op,text])=>{
+      say(S.parse(k,text)===op && !S.parse(1-k,text),host.name+' guide command · '+op);
+    }));
+    say(!S.available(g.station,1) && !S.submit(g,1,0) && !S.replay(g.station,0),'No late shifts or premature replay');
+    const first=g.station.runs[0];
+    say(!S.command(first,0,line(0,'start')).ok && !first.on[0],'Collect context before a start');
+    say(!S.command(first,1,line(1,'logs')) && !S.command(first,0,'systemctl status beacon; echo hello').ok &&
+      !S.command(first,0,'stat -c "%a %U %G" /other').ok && !first.audit.length,'Only the assigned hosts, commands and paths can change this lab');
+    say(S.parse(0,'systemctl status beacon')==='status' && S.parse(1,'get-service pierdisplay')==='status' &&
+      S.parse(1,'ICACLS C:\\Pier\\layout.ini /grant:r PierSvc:R')==='repair','Common console spellings work');
+    S.cases.forEach((c,i)=>{
+      const r=g.station.runs[i];
+      say(!S.probe(r) && !S.verified(r) && X.issues(r).length>0,c.title+' opens without proof');
+      if (i===3) say(S.screen(r)===r.sailing && !S.exact(r,1),'Working display still fails excess permission check');
+      if (i===4) say(S.status(r,1)==='Running' && !S.ready(r,1) && S.screen(r)==='STALE','A running worker can retain an old sailing');
+      for(const k of c.scope) {
+        const tag=c.title+' · '+S.hosts[k].name;
+        say(inspect(r,k) && S.inspected(r,k),tag+' status, event log and file evidence');
+        if (!S.exact(r,k)) {
+          if (!r.on[k]) say(!S.command(r,k,line(k,'start')).ok,tag+' checks file before starting');
+          say(S.command(r,k,line(k,'repair')).ok && !S.inspected(r,k) && !r.tested,tag+' edit invalidates file evidence and probe');
+          S.command(r,k,line(k,'access'));
+        }
+        if (!r.on[k]) {
+          say(S.command(r,k,line(k,'start')).ok && !S.inspected(r,k) && !r.tested,tag+' start requires a fresh status check');
+          S.command(r,k,line(k,'status'));
+        }
+        say(!S.submit(g,i,0) && same(restore(g.station),g.station),tag+' unsent checks and repair state survive backup');
+      }
+      say(S.probe(r) && S.screen(r)===r.sailing && X.issues(r).length===0 && X.rows(r).filter(v=>v[0]==='Current').length===7,c.title+' verifies both services and exact permissions');
+      const result=S.submit(g,i,0);
+      say(result?.score===3 && result.pay===c.pay && !S.submit(g,i,0) && !S.command(r,c.scope[0],line(c.scope[0],'logs')) &&
+        same(restore(g.station),g.station),c.title+' signed record and one-time reward');
+    });
+    say(g.credits===930 && S.count(g.station)===5 && S.stars(g.station)===15,'All shifts pay $930 and earn 15 stars');
+    g.operator=Operator.fresh();
+    say(Operator.equip(g,'buddy',4) && Operator.normalize(g.operator,g).look.buddy===4,'Beacon fox available on a completed save');
+    const old=g.station.runs[1].seed;
+    S.replay(g.station,1);
+    const r=g.station.runs[1];
+    say(old!==r.seed && Operator.option(g,'buddy',4).unlocked,'A new shift preserves the companion reward');
+    inspect(r,0);
+    for(let j=0;j<30;j++) S.command(r,0,'chmod 660 /srv/beacon/sailings.csv');
+    say(r.mode==='600' && r.audit.length===4 && restore(g.station).runs[1].unsafe,'Broader grants are blocked without inflating the save');
+    for(const op of ['repair','start','status','access']) S.command(r,0,line(0,op));
+    S.probe(r);
+    say(!S.submit(g,1,2).ok && S.submit(g,1,0).score===1 && g.credits===930 &&
+      g.station.best[1]===3,'A corrected handoff preserves best stars without repaying');
+    const bad=S.normalize({runs:[{seed:1,signed:true,on:[true,true],tested:true,audit:['0start','0unknown','1repair']}],best:[]});
+    say(!bad.runs[0].signed && !bad.runs[0].on[0] && S.normalize().runs.length===5,'Only validated console actions reconstruct lab state');
+  }
+
   say(SOURCES.length > 5 && SOURCES.every(x => x.length === 3 && /^https:\/\//.test(x[2])), 'sources have a name, a reason and a secure address');
   const h = document.createElement('h2'); h.textContent = R.fail.length ? `${R.fail.length} FAILED` : `All ${R.pass} tests passed`; h.className = R.fail.length ? 'no' : 'ok'; out.prepend(h);
 })();

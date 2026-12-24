@@ -1,8 +1,10 @@
 # Hexward
 
-[**Project roadmap**](ROADMAP.md) · Shipped through 3.2 and proposed milestones through 4.0.
+[**Project roadmap**](ROADMAP.md) · Shipped through 3.3 with [graphics goals for 4.0](ROADMAP.md#graphics-goals-for-40).
 
-**3.2 · Enterprise Identity** adds four linked access reviews at Gull Point Ferries. Open **HQ → Open HexOS → Access Desk**. Onboard Ari, handle a transfer, investigate disputed activity and close a contractor’s access. Use Python to examine the same records locally.
+**3.3 · [Beacon Station](#beacon-station)** puts you on the early shift at Gull Point Ferries. Open **Range → Beacon Station** or find it in **HexOS**. Get the Linux timetable publisher and Windows departure board through a storm, then bring the Beacon fox home to HQ.
+
+**Enterprise Identity** adds four linked access reviews at Gull Point Ferries. Open **HQ → Open HexOS → Access Desk**. Onboard Ari, handle a transfer, investigate disputed activity and close a contractor’s access. Use Python to examine the same records locally.
 
 **Customise your operator** by tapping your name in **HQ** or **Shop**. Try different looks against the harbour skyline, unlock companions and upgrade your field kit. Track a reward at HQ while you play.
 
@@ -59,6 +61,36 @@ The lessons are written in our own words and checked against public sources, inc
 
 **The client networks are simulated.** HexCode also lets you check files you choose on your own device. These files stay local and their contents are left out of saved games. Use the skills only on systems you own or have written permission to test.
 
+## Beacon Station
+
+<p>
+  <img src="docs/screenshots/station-storm.png" width="245" alt="The storm over Gull Point. The test expects F196 G1 but the concourse board still shows an old sailing.">
+  <img src="docs/screenshots/station-dawn.png" width="245" alt="At sunrise both racks are online, F196 G1 has reached the board and the Beacon fox is beside Nova.">
+  <img src="docs/screenshots/station-fox.png" width="245" alt="Nova equipping the Beacon fox from the Buddy tab in the operator wardrobe.">
+</p>
+
+*Storm crossing before the repair and after signing the shift and equipping the fox. Example profile with the Storm shell.*
+
+The pier has a problem. Its display service can be running while passengers see an old sailing. Work five shifts to find out why.
+
+1. In **Room**, tap an assigned rack. Type a command or choose **Status**, **Logs** or **File** and press **Run**. The two consoles recognise a small set of real commands. They simulate both servers locally and never execute your input on your device.
+2. Compare the evidence with **Host guide and repair commands**. Fix only the problem you found. After changing access, inspect the file again. After starting a service, check its status again.
+3. In **Test**, send a sailing. Compare the expected ferry and gate with the public board. A working board can still fail the permission review. Explain the result to sign the shift.
+
+Earn up to **15 stars** and **$930** in first-time shift fees. Finish all five to unlock the **Beacon fox**. Replays keep your best stars. Your training record and skills portfolio include the results.
+
+### Inspect a shift on your computer
+
+In Beacon Station’s **Files** tab, download `station.csv` and `review_station.py` into the same folder. Run the checker with Python 3.8 or newer. It needs only the standard library.
+
+```sh
+python review_station.py station.csv
+```
+
+Compare `Opening` with `Current` before and after the repairs. The checker compares seven current observations with targets in the file. `Unchecked` means you still need to inspect something. `Reference` marks the log of a host outside your assignment. The export omits your profile and typed commands. HexOS Files also keeps a snapshot per active shift, such as `station-1.csv`.
+
+To see just the current rows, use `Import-Csv ./station.csv | Where-Object Phase -eq Current` in PowerShell or `grep '^Current,' station.csv` in a shell with grep.
+
 ## Your operator
 
 <p>
@@ -81,6 +113,7 @@ Use **Goals → Track at HQ** to follow a reward. Existing campaign progress cou
 | Echo bot | Four Dead Air investigations |
 | Response suit | Three SOC emergencies |
 | Crown | 12 identity stars and 18 network stars |
+| Beacon fox | Five Beacon Station shifts |
 
 **Kit** upgrades are permanent and work with any appearance. The comms pack costs $250. The signal array costs $500 after all four identity reviews. The relay core costs $850 after all six network shifts. Buy them in sequence. Each level adds $5 to correct On call responses, up to $15 extra per correct handoff. Every learning exercise is available without buying gear.
 
@@ -283,6 +316,7 @@ It then opens full screen and works without a connection.
 | Switchyard topology, service probes, PCAP export, Python reader and controls | `labs/switchyard.js`, `js/yard.js`, `js/yard-capture.js`, `js/yard-ui.js` |
 | Ferry roles, SOC evidence, account checks and Python review | `labs/identity.js`, `js/identity.js`, `js/identity-ui.js`, `js/identity-export.js` |
 | Operator wardrobe, pixel art, campaign rewards and field kit | `js/operator.js`, `js/operator-art.js`, `js/operator-ui.js` |
+| Beacon Station shifts, consoles, scene and local review | `labs/station.js`, `js/station.js`, `js/station-ui.js`, `js/station-art.js`, `js/station-export.js` |
 | Port Meridian clients, dispatches and exercises | `labs/harbour.js`, `labs/districts.js` |
 | On-call incidents, calendar, company, files and terminal | `js/operations.js`, `js/operations-ui.js` |
 | HexOS screens, city graphics, rule execution and Python downloads | `js/hexos.js`, `js/skyline.js`, `js/harbour.js` |

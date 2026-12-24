@@ -586,6 +586,52 @@ pre.code.given { border-left-color: var(--line); padding-top: 8px; padding-botto
   .iam-tabs button, .op-slots button, .op-choices button { font-size:12px; }
   .op-card small { font-size:12px; }
 }
+/* Beacon Station · the two outer racks are also console selectors. */
+.bs-launch { background:#493444; border-color:#ffab73; }
+.bs-launch b, .bs-launch .hx-arrow { color:#ffcd94; }
+.cw-pins [data-favorite="6"] { grid-column:1/-1; }
+.bs-scene { position:relative; margin-inline:-16px; background:#080f21; border-block:2px solid #344465; }
+.bs-scene button { position:absolute; top:10%; bottom:16%; width:24%; }
+.bs-scene button:first-of-type { left:0; }
+.bs-scene button:last-of-type { right:0; }
+.bs-scene button:active:enabled { background:#fff2; }
+.bs-scene button:disabled { cursor:default; }
+.bs-head { background:#203951; border-left:4px solid #f5a174; }
+.bs-tabs button { min-height:44px; font-size:14px; }
+.bs-tabs button[aria-pressed="true"] { color:#ffd199; background:#513649; border-bottom:3px solid #ffab73; }
+.bs-roster, .bs-check, .bs-guide div { display:grid; gap:8px; }
+.bs-roster button:disabled { cursor:default; opacity:.65; }
+.bs-hosts, .bs-quick, .bs-bits, .bs-board { display:flex; gap:5px; }
+.bs-hosts { margin-top:-10px; }
+.bs-hosts button, .bs-quick button, .bs-check button { background:#1b4862; min-height:44px; flex:1; padding:7px 3px; font-size:14px; }
+.bs-hosts button[aria-pressed="true"] { box-shadow:inset 0 0 0 2px var(--mint); background:#163e4d; }
+.bs-hosts small { display:block; font-size:12px; color:#c1deed; }
+.bs-hosts button:disabled { background:#162940; cursor:default; }
+.bs-brief { font-size:14px; gap:7px; }
+.bs-terminal, .bs-check { background:#0a1627; padding:12px; clip-path:var(--notch); font-size:14px; overflow-wrap:anywhere; }
+.bs-term-head { display:flex; justify-content:space-between; color:#adc6da; }
+#bs-output { margin:10px 0; padding:8px; height:148px; overflow:auto; background:#060e1a; color:#bdeebc; font:13px/19px var(--mono); }
+#bs-output pre { margin:3px 0 8px; font:inherit; white-space:pre-wrap; }
+#bs-output b { color:var(--sky); }
+.bs-fail { color:#ffb2a1; }
+#bs-form label { color:var(--mint); }
+#bs-form div { display:flex; margin:5px 0; gap:5px; }
+#bs-line { flex:1; min-width:0; padding:8px; font:16px/20px var(--mono); color:#fff; background:#162d44; border:1px solid #406380; }
+#bs-form .btn { padding-inline:12px; }
+.bs-quick button { color:#dfedff; }
+.bs-bits { margin-top:10px; }
+.bs-bits span { flex:1; color:#abc5d7; font-size:13px; text-align:center; }
+.bs-bits [data-ok=true] { color:var(--mint); }
+#bs-cue { margin-top:10px; color:#ffcd94; }
+.bs-guide button { background:#173750; text-align:left; padding:12px; }
+.bs-guide code, .bs-files .cmd { white-space:pre-wrap; overflow-wrap:anywhere; }
+.bs-guide small { color:#c9e1f3; display:block; margin-top:5px; }
+.bs-board span { color:#c6d5e9; text-align:center; padding:8px 2px; flex:1; background:#0a1627; font-size:13px; }
+.bs-board b { display:block; margin-top:8px; color:var(--yolk); font:16px/20px var(--pixel); }
+@media(max-width:365px) {
+  .bs-tabs button, .bs-hosts small { font-size:11px; }
+  .bs-board b { font-size:13px; }
+}
 /* extra lesson toys */
 .tree { display: grid; gap: 4px; } .tree button { text-align: left; background: var(--ink); min-height: 44px; padding: 8px 10px; font-size: 14px; white-space: pre-wrap; } .tree .bad { color: var(--coral); } .tree .on { box-shadow: inset 0 0 0 2px var(--yolk); }
 
