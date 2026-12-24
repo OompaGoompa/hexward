@@ -1,5 +1,7 @@
 # Hexward
 
+[**Project roadmap**](ROADMAP.md) · See what shipped through 3.1, what’s next for Enterprise Identity in 3.2 and the proposed path to 4.0.
+
 **3.1 · Switchyard** adds six network operations shifts at Gull Point Ferries. Open **Range → Switchyard** or find it in **HexOS**. Configure the switch, write and reorder firewall rules, repair DNS, read packets and keep the terminal online during a storm. Download a real PCAP containing the simulated traffic and inspect it with Wireshark or Python.
 
 **Change Window** is a three-week service desk campaign. Open **HQ → Open HexOS → Service desk**. Run a team, handle nine customer requests and keep four systems working through a storm. Your staff, installed versions, invoices and customer trust carry forward. Existing saves keep their progress.
