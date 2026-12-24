@@ -1,5 +1,5 @@
 /* Port Meridian. Each group of three landmarks aligns with the map buttons. */
-window.HarbourSkyline = function (canvas, districts, festival, area, skyMode) {
+window.HarbourSkyline = function (canvas, districts, festival, area, skyMode, visit={}) {
   const ctx = canvas.getContext('2d');
   const ink = '#0a172e', shadow = '#142748', facade = '#274265', light = '#ffcf77', mint = '#67efcc';
   const rectangle = (x, y, w, h, colour) => {
@@ -69,7 +69,7 @@ window.HarbourSkyline = function (canvas, districts, festival, area, skyMode) {
     rectangle(0, 92, 240, 36, ink);
     rectangle(0, 94, 240, 20, shadow);
     for (let x = 0; x < 240; x += 16) rectangle(x, 119, 8, 1, '#7184a1');
-    const x = (tick * 2 + 60 * area) % 280 - 32;
+    const x = visit.held?109:(tick * 2 + 60 * area) % 280 - 32;
     rectangle(x, 111, 25, 7, colour);
     rectangle(x + 2, 110, 20, 1, light);
     for (let i = 2; i < 23; i += 5) rectangle(x + i, 112, 3, 3, '#95d3ed');
@@ -85,11 +85,14 @@ window.HarbourSkyline = function (canvas, districts, festival, area, skyMode) {
     const sky = night ? ['#080f2b', '#121d43', '#232955', '#37396b', '#654a81']
       : day ? ['#2763a2', '#4189c3', '#66b0d8', '#90cee8', '#ffdcab']
       : ['#192854', '#344179', '#69548a', '#ca7183', '#ffa074'];
-    sky.forEach((colour, i) => rectangle(0, i * 14, 240, 14, colour));
+    const gradient=ctx.createLinearGradient(0,0,0,70);
+    (visit.storm?['#132747','#305074','#939cbe']:sky).forEach((colour,i,list)=>gradient.addColorStop(i/(list.length-1),colour));
+    rectangle(0,0,240,70,gradient);
+    for(let j=0;j<11;j++)rectangle((j*47+Math.floor(tick/6))%286-42,10+j*13%33,12+j*3,2,'#eee6f635');
     for (let i = 0; !day && i < 38; i++) {
       rectangle(i * 67 % 240, i * 29 % 39, 1, 1, (tick + i) % 13 ? '#8fa3d3' : '#fffddd');
     }
-    for (let y = -11; y <= 11; y++) {
+    if(!visit.storm)for (let y = -11; y <= 11; y++) {
       const w = Math.round(Math.sqrt(121 - y * y));
       rectangle(181 - w, 30 + y, 2 * w, 1, night ? '#c3e9ff' : '#ffeca8');
     }
@@ -107,6 +110,23 @@ window.HarbourSkyline = function (canvas, districts, festival, area, skyMode) {
     }
     if (area) avenue(tick);
     else waterfront(tick);
+    if(area===1){
+      for(let j=0;j<12;j++)rectangle(55+j*6,23,5,1,'#152446');
+      const cab=51+Math.round(68*(1+Math.sin(tick/31)));
+      rectangle(cab,18,2,8,ink);rectangle(cab-5,25,12,8,'#ed5264');rectangle(cab-4,26,10,4,'#bbecff');
+      rectangle(0,17,240,1,ink);
+    }
+    if(area===3)for(let j=0;j<4;j++){
+      const x=(tick*3+j*69)%275-29;
+      rectangle(x,121,21,5,'#7253b3');rectangle(x+3,120,14,3,'#7ae7f3');rectangle(x+20,124,2,1,light);
+    }
+    for(let j=0;j<(visit.held?7:3);j++){
+      const x=visit.held?76+j*12:(tick+j*71)%248-4;
+      MeridianArt.person(ctx,x,area?106:100,[mint,light,'#ff8993'][j%3],time+100*j);
+    }
+    if(visit.storm)for(let j=0;j<83;j++){
+      const y=(tick*4+j*67)%128;rectangle(Math.floor((275+j*37-y*.25)%240),y,1,3,'#bce5ff88');
+    }
     districts.forEach((district, i) => {
       const x = area ? 40 + 80 * i : [37, 115, 190][i];
       const y = area ? roofs[area][i] - (area === 1 && i === 1 ? 20 : 9) : [41, 16, 60][i];
@@ -154,7 +174,7 @@ window.HarbourSkyline = function (canvas, districts, festival, area, skyMode) {
     rectangle(216, 42, 8, 2, ink);
     if (districts[2].lit) rectangle(197, 48, 19, 1, light);
     [4, 18, 55, 68, 78, 145, 156].forEach(x => tree(x, 84));
-    ferry((tick + 76) % 290 - 32);
+    ferry(visit.held?166:(tick + 76) % 290 - 32);
     if (festival) {
       for (let i = 0; i < 3; i++) {
         const size = (tick + i * 9) % 24;

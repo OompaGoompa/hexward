@@ -7,7 +7,7 @@
   const mark = s => esc(s).split(/(`[^`]+`)/).map(p => p[0] === '`' && p.length > 1 ? `<code>${p.slice(1, -1)}</code>` : p.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*([^*\s][^*]*?)\*/g, '<em>$1</em>')).join('').replace(/\n/g, '<br>');
 
   /* ---------- progress ---------- */
-  const fresh = () => ({ v: 1, name: '', company: '', credits: 0, done: {}, code: {}, tries: {}, hints: {}, shop: {}, labs: {}, blocks: {}, shift: { n: 0, lvl: 1, best: 0, seen: 0, right: 0, miss: 0, false: 0 }, incidents: Incident.fresh(), harbour: Harbour.fresh(), air: Forensics.fresh(), soc: SOC.fresh(), academy: Academy.fresh(), works: Works.fresh(), yard: Yard.fresh(), identity: Identity.fresh(), station: Station.fresh(), cloud: Cloud.fresh(), intel: Intel.fresh(), turnstile: Turnstile.fresh(), cold: Cold.fresh(), night: Night.fresh(), highrise: Highrise.fresh(), operator: Operator.fresh(), sound: true, all: false });
+  const fresh = () => ({ v: 1, name: '', company: '', credits: 0, done: {}, code: {}, tries: {}, hints: {}, shop: {}, labs: {}, blocks: {}, shift: { n: 0, lvl: 1, best: 0, seen: 0, right: 0, miss: 0, false: 0 }, incidents: Incident.fresh(), harbour: Harbour.fresh(), air: Forensics.fresh(), soc: SOC.fresh(), academy: Academy.fresh(), works: Works.fresh(), yard: Yard.fresh(), identity: Identity.fresh(), station: Station.fresh(), cloud: Cloud.fresh(), intel: Intel.fresh(), turnstile: Turnstile.fresh(), cold: Cold.fresh(), night: Night.fresh(), highrise: Highrise.fresh(), cross: Crosscurrent.fresh(), operator: Operator.fresh(), sound: true, all: false });
   let G = fresh();
   function valid(d) {
     const g = fresh(); if (!d || typeof d !== 'object' || d.v !== 1) return null; const str = (x, n) => typeof x === 'string' ? x.slice(0, n) : '', num = x => Number.isFinite(x) && x >= 0 ? Math.floor(x) : 0;
@@ -29,6 +29,7 @@
     g.cold = Cold.normalize(d.cold);
     g.night = Night.normalize(d.night);
     g.highrise = Highrise.normalize(d.highrise);
+    g.cross = Crosscurrent.normalize(d.cross);
     g.operator = Operator.normalize(d.operator,g);
     SHOP.forEach(s => { const n = num((d.shop || {})[s.id]); if (n) g.shop[s.id] = Math.min(n, s.price.length); }); return g;
   }
@@ -87,16 +88,18 @@
   const GO = { hq, jobs, range: () => R.range(), incidents: () => I.board(), detection: () => I.workshop(), manual, shop, record };
 
   function title() {
-    app.className = ''; app.innerHTML = `<main class="scroll title"><canvas class="pix" id="tc" width="200" height="124" role="img" aria-label="A small security office at night"></canvas><div class="logo">Hexward</div><p style="text-align:center">Run a security company. Write real code. Learn cyber security from A to Z.</p>
+    app.className = ''; app.innerHTML = `<main class="scroll title"><canvas class="pix" id="tc" width="240" height="144" role="img" aria-label="Port Meridian at sunset"></canvas><div class="logo">Hexward</div><p style="text-align:center">Run a security company. Write real code. Learn cyber security from A to Z.</p>
       <form id="start" class="box"><div><label class="cap" for="nm">Your name</label><input class="field" id="nm" maxlength="40" autocomplete="off" required></div><div><label class="cap" for="co">Your company's name</label><input class="field" id="co" maxlength="40" autocomplete="off" required></div><button class="btn" type="submit">Open for business</button></form>
       <p class="cap" style="text-align:center">Never written code? Good. You start with one line.</p></main>`;
-    const cv = $('#tc'); loops.push({ cv, fn: (dt, t) => Px.office(cv, { done: MISSIONS.map((_, i) => i % 3 === 0), has: { neon: 1, plant: 1, cat: 1, coffee: 1, wall: 1 }, staff: 1 }, t) });
+    const cv = $('#tc'); loops.push({cv,fn:MeridianArt.site(cv,G,0)});
     $('#start').addEventListener('submit', e => { e.preventDefault(); G.name = $('#nm').value.trim() || 'Trainee'; G.company = $('#co').value.trim() || 'My company'; save(); beep('good'); hq(); });
   }
 
   function hq() {
     const n = nextM(), d = count(), T = total(), az = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(solved), azd = az.filter(Boolean).length;
-    show('hq', `<canvas class="pix" id="oc" width="200" height="124" role="img" aria-label="Your office. ${azd} of 26 lights on the A to Z wall are lit."></canvas>
+    const office=Operations.offices[G.harbour.ops.office].name,area=Crosscurrent.sites[G.cross.area].area;
+    show('hq', `<div class="cc-hq"><canvas class="pix" id="oc" width="240" height="144" role="img" aria-label="${office}. ${azd} of 26 lights on the A to Z wall are lit."></canvas>
+      <button data-cc="home"><span>${office} · ${area}</span><b>${G.cross.active?'Resume SOC':'City'} →</b></button></div>
       ${profile.card()}
       ${OS.card()}
       ${n ? `<section class="box"><div class="row" style="gap:14px"><div class="big-l">${n.id}</div><div><div class="sub">${d ? 'Next contract' : 'First contract'}: ${esc(n.client)}</div><h2 style="font-size:24px;line-height:28px">${esc(n.name)}</h2><div class="coin">$${pay(n)}</div></div></div><p>${mark(n.story)}</p><button type="button" class="btn" data-job="${n.id}">Take the contract</button>${d < 3 && !solved('1') ? '<button type="button" class="btn alt" data-job="1">New to code? Boot camp first</button>' : ''}</section>`
@@ -105,8 +108,8 @@
       ${I.card()}
       <section class="box"><h2>${d} of ${T} contracts</h2><div class="meter" role="img" aria-label="${d} of ${T} done"><i style="width:${d / T * 100}%"></i></div><p class="cap">Three stars each: solve it, make your code work for other clients too, and pass the quiz. Contracts get harder and unlock as you go.</p><button type="button" class="btn alt" data-go="jobs">See all contracts</button></section>`);
     profile.paintCard();
-    const cv = $('#oc'), operator = profile.office();
-    loops.push({ cv, fn: (dt, t) => Px.office(cv, { done: az, has: G.shop, staff: own('staff'), operator }, t) });
+    const cv = $('#oc');
+    loops.push({cv,fn:MeridianArt.office(cv,G,az)});
   }
 
   function jobs() {

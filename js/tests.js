@@ -971,6 +971,58 @@
     say(H.result(2,{picks:[0,2,2]}).pass,'Retention accepts an equivalent left join');
   }
 
+  // Crosscurrent · frozen coverage, session evidence, handoffs and replay
+  {
+    const H=Crosscurrent,X=CrossExport,s=H.fresh();
+    const g={cross:s,shop:{},harbour:{ops:{office:0}},highrise:{team:[]},
+      yard:{best:[0,0,0,0,0,0]},operator:Operator.fresh(),credits:0};
+    const restored=()=>H.normalize(JSON.parse(JSON.stringify(s)),g);
+    say(!H.lock(g)&&!H.deploy(s,0)&&!Operator.equip(g,'gear',7),'City starts without coverage or a Tide visor');
+    say(H.toggle(g,'review',0)&&!H.toggle(g,'review',1)&&!H.lock(g),'One reviewer cannot cover two transfers');
+    say(H.toggle(g,'route',2)&&!H.toggle(g,'route',3),'Backup capacity has a separate limit');
+    for(let tour=1;tour<=4;tour++){
+      say(H.lock(g)&&!H.toggle(g,'route',2)&&!H.advance(s),'Plan stays fixed until all four visits');
+      for(const i of [1,2,0,3]){
+        say(H.deploy(s,i)&&!H.visit(s,0)&&!H.deploy(s,3),'Only one incident at a time');
+        const a=s.active,p=H.packet(a),ids=p.link.map(e=>e.id);
+        const first=a.week===3;
+        say(a.review===(i===0)&&a.route===(i===2)&&p.live===(i===2||a.support===2),'Site cover and incoming support');
+        say(p.allow===(tour%2?i!==0:a.support===1)&&p.requested===(tour%2?H.sites[i].restricted:H.sites[i].needed),'Observed decision follows the requested duty');
+        say(!H.flip(a,0)&&!H.test(a)&&!H.finish(g,1),'No change without evidence');
+        if(first){
+          const extra=p.events.find(e=>e.subject!==p.id).id;
+          [extra,ids[1],ids[2]].forEach(id=>H.pin(a,id));
+          say(H.conclude(a,1)==='scope','Exclude other staff');
+          H.pin(a,extra);H.pin(a,ids[0]);
+          say(H.conclude(a,1)==='order','Sequence the evidence');
+          ids.forEach(id=>H.pin(a,id));
+        }
+        ids.forEach(id=>H.pin(a,id));
+        if(first)say(H.conclude(a,0)==='claim','Claim must match the application');
+        say(H.conclude(a,Number(p.allow))==='linked'&&!H.pin(a,ids[0]),'Link and freeze three events');
+        a.access.forEach((x,j)=>{if(x!==(j===1||j===2))H.flip(a,j);});
+        if(first){
+          H.flip(a,3);
+          say(!H.test(a)&&!H.finish(g,1),'Anonymous access blocks closure');
+          H.flip(a,3);
+        }
+        say(H.test(a)&&!H.finish(g,0),'A handoff is required');
+        H.flip(a,0);H.flip(a,0);
+        say(!H.ready(a)&&H.test(a),'Retest after any edit');
+        say(JSON.stringify(s)===JSON.stringify(restored())&&H.ready(restored().active),'Verified save resumes');
+        const bad=JSON.parse(JSON.stringify(s));bad.active.pins=['E99'];
+        say(!H.ready(H.normalize(bad,g).active),'An imported test flag cannot bypass the evidence');
+        const next=i%2+1,result=H.finish(g,next);
+        say(result.score===(first?1:3)&&result.pay===(tour===1?450:0)&&s.support===next&&!H.deploy(s,i),'Scores, unique pay and relief');
+      }
+      say(H.advance(s)&&!H.advance(s)&&!s.locked,'New tour after four different districts');
+    }
+    say(g.credits===1800&&H.stars(s)===12&&s.history.length===12&&X.log(s).includes('Week 18'),'Retain best score and the last twelve visits');
+    say(Operator.equip(g,'gear',7)&&Operator.normalize(g.operator,g).look.gear===7,'Restored visor stays equipped');
+    g.highrise.team=[0,1];g.shop.staff=2;g.harbour.ops.office=2;g.yard.best.fill(1);
+    say(H.capacity(g).review===3&&H.capacity(g).route===3,'Career progress increases both budgets');
+  }
+
   say(SOURCES.length > 5 && SOURCES.every(x => x.length === 3 && /^https:\/\//.test(x[2])), 'sources have a name, a reason and a secure address');
   const h = document.createElement('h2'); h.textContent = R.fail.length ? `${R.fail.length} FAILED` : `All ${R.pass} tests passed`; h.className = R.fail.length ? 'no' : 'ok'; out.prepend(h);
 })();

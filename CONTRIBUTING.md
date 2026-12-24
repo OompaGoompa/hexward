@@ -18,6 +18,8 @@ For Nightfall changes, run `python tools/check_night.py` in a trusted checkout w
 
 For Highrise changes, run `python tools/check_highrise.py` in a trusted checkout with Python 3.8+, SQLite and Node.js. It compares every query in the builder with the exported SQLite runner across both datasets and both variants of all four reviews.
 
+For Crosscurrent changes, run `python tools/check_cross.py` in a trusted checkout with Python 3.8+ and Node.js. It compares 1,536 proposals with the exported audit across all districts, both request types, every coverage and handoff combination, and all four control switches. It also removes the matching gateway record from each case to test incomplete evidence.
+
 ## Anatomy of a mission
 
 Missions live in `missions/`. Each one is a single `mission({ ... })` call.

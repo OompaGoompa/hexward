@@ -109,8 +109,25 @@
     draw(dt, still) {
       const x = this.x, W = Eng.W, H = Eng.H, L = LAND[this.ch] || LAND[0]; this.t += dt; const T = still ? 0 : this.t; x.save();
       if (this.shakeT > 0) { this.shakeT--; if (!still) x.translate(this.shakeT % 4 < 2 ? 1 : -1, 0); }
-      x.fillStyle = L[0]; x.fillRect(-2, 0, W + 4, H); x.fillStyle = L[1]; for (let i = 0; i < 25; i++) for (let j = 0; j < 17; j++) if ((i + j) % 2) x.fillRect(i * 8, j * 8, 8, 8);
-      x.fillStyle = L[2]; for (let i = 0; i < 40; i++) x.fillRect((i * 73) % W, (i * 47 + 9) % H, 2, 1);
+      // Cache the etched board beneath the live contract diagram.
+      if(!this.board||this.boardChapter!==this.ch){
+        const board=this.board=document.createElement('canvas');
+        board.width=W;board.height=H;this.boardChapter=this.ch;
+        const g=board.getContext('2d'),tone=g.createLinearGradient(0,0,W,H);
+        tone.addColorStop(0,L[2]);tone.addColorStop(.58,L[0]);tone.addColorStop(1,'#101b32');
+        g.fillStyle=tone;g.fillRect(0,0,W,H);
+        for(let y=4;y<H;y+=12)for(let u=4;u<W;u+=12){
+          g.fillStyle='#b1e6ff30';g.fillRect(u,y,1,1);
+          if((y*3+u+this.ch)%5===0){
+            g.fillStyle='#97c4ee16';g.fillRect(u,y,7,1);g.fillRect(u+6,y,1,6);g.fillRect(u+5,y+5,3,3);
+          }
+        }
+        g.fillStyle='#85d6ed73';
+        for(const u of [1,W-9])for(const y of [1,H-2]){
+          g.fillRect(u,y,8,1);g.fillRect(u===1?u:u+7,y===1?y:y-6,1,7);
+        }
+      }
+      x.drawImage(this.board,0,0);
       this.v.links.forEach((l, i) => {
         const a = this.get(l.a), b = this.get(l.b); if (!a || !b) return; const my = Math.round((a.y + b.y) / 2), vert = Math.abs(a.y - b.y) > 12;
         x.fillStyle = l.cut ? C.R : '#0f2d40'; const seg = (x0, y0, x1, y1) => { if (l.cut) { const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)); for (let k = 0; k < n; k += 5) x.fillRect(Math.round(x0 + (x1 - x0) * k / n), Math.round(y0 + (y1 - y0) * k / n), 2, 2); } else x.fillRect(Math.min(x0, x1), Math.min(y0, y1), Math.abs(x1 - x0) + 2, Math.abs(y1 - y0) + 2); };
@@ -119,7 +136,10 @@
         if (!l.cut && !still) { let len = 0; const ls = []; for (let k = 0; k < 3; k++) { const q = Math.abs(pts[k][0] - pts[k + 1][0]) + Math.abs(pts[k][1] - pts[k + 1][1]); ls.push(q); len += q; } let p = (T * 0.03 + i * 37) % (len + 40); for (let k = 0; k < 3 && p >= 0; k++) { if (p < ls[k]) { const u = p / ls[k]; x.fillStyle = C.B; x.fillRect(Math.round(pts[k][0] + (pts[k + 1][0] - pts[k][0]) * u), Math.round(pts[k][1] + (pts[k + 1][1] - pts[k][1]) * u), 2, 2); break; } p -= ls[k]; } }
       });
       const lay = spread(this.v.ents); this.v.ents.forEach(e => {
-        const px = Math.round(e.x) - 8, py = Math.round(e.y) - 9; x.fillStyle = 'rgba(8,18,30,.45)'; x.fillRect(px + 1, py + 15, 14, 2); sprite(x, e.sprite, px, py, { dim: e.dim });
+        const px = Math.round(e.x) - 8, py = Math.round(e.y) - 9;
+        x.fillStyle = '#09162b9a'; x.fillRect(px, py + 14, 16, 3);
+        if(e.badge&&BADGE[e.badge]){x.fillStyle=BADGE[e.badge][0];x.fillRect(px+2,py+16,12,1);}
+        sprite(x, e.sprite, px, py, { dim: e.dim });
         if (e.label) { const l = lay.get(e.id) || { dy: 0, s: e.label }; plate(x, l.s, e.x, py + 18 + l.dy, e.dim ? C.S : C.W); }
         if (e.badge && BADGE[e.badge]) { const [bg, ch] = BADGE[e.badge]; x.fillStyle = C.K; x.fillRect(px + 10, py - 3, 9, 9); x.fillStyle = bg; x.fillRect(px + 11, py - 2, 7, 7); x.save(); text(x, ch, px + 12, py - 2, C.K); x.restore(); }
         if (this.sel === e.id) { x.fillStyle = C.Y;[[-2, -2, 4, 1], [-2, -2, 1, 4], [14, -2, 4, 1], [17, -2, 1, 4], [-2, 16, 1, 4], [-2, 19, 4, 1], [17, 16, 1, 4], [14, 19, 4, 1]].forEach(r => x.fillRect(px + r[0], py + r[1] - 1, r[2], r[3])); }

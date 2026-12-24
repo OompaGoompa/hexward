@@ -1,8 +1,12 @@
 # Hexward
 
-[**Project roadmap**](ROADMAP.md) · Shipped through 3.9 with [graphics goals for 4.0](ROADMAP.md#graphics-goals-for-40).
+[**Project roadmap**](ROADMAP.md) · Shipped through 4.0, The Open Cyber World.
 
-**3.9 · [Highrise](#highrise)** brings Career Mode to Port Meridian. Open **Range → Highrise** or find it in **HexOS**. Recruit a team, build SQL queries for four customer reviews and earn your way from Associate to Director.
+**4.0 · [Crosscurrent](#crosscurrent)** connects four districts during a storm. Open **HQ → City**. Decide where your team can prevent trouble, follow the evidence when the storm hits and send help ahead to your next stop.
+
+<p><img src="docs/screenshots/cross-storm.png" width="245" alt="A ferry queue under a stale 06:10 board in the storm"> <img src="docs/screenshots/cross-trace.png" width="245" alt="Mira’s transfer and the SOC evidence"> <img src="docs/screenshots/cross-sail.png" width="245" alt="Board restored to 06:40 as the ferry departs"></p>
+
+**[Highrise](#highrise)** brings Career Mode to Port Meridian. Open **Range → Highrise** or find it in **HexOS**. Recruit a team, build SQL queries for four customer reviews and earn your way from Associate to Director.
 
 **[Nightfall](#nightfall)** puts you in charge of Port Meridian’s recovery after a compromised update. Open **Range → Nightfall** or find it in **HexOS**. You have two crews, five services and three days to bring the city back online.
 
@@ -72,6 +76,31 @@ The lessons are written in our own words and checked against public sources, inc
 **Contracts unlock as you solve them.** A chapter stays locked until you have cleared the ones it builds on, so the difficulty ramps up instead of dropping you in at the deep end. The money you earn buys **upgrades** that change how you play — faster run speeds, analysts who raise every fee, a free first hint — and **office decor** you can customise. A six-part training record (Coding, Networks, Defence, Attack, Response, Engineering) fills in as you solve the contracts in each area.
 
 **The client networks are simulated.** HexCode also lets you check files you choose on your own device. These files stay local and their contents are left out of saved games. Use the skills only on systems you own or have written permission to test.
+
+## Crosscurrent
+
+Mira left dispatch two weeks ago. This morning the SOC saw a connection to the records service. Could she still read the crew manifest? Can you keep the ferry board current while you investigate?
+
+Open **HQ → City**, **Range → Crosscurrent** or the **HexOS** shortcut. Visit Gull Point Ferries, Oxbow Museum, Silverline Post and Harbour Radio in any order.
+
+1. **Plan before the storm.** A reviewer removes access left over from a previous job. A backup link keeps a feed live through a primary outage. Start with one of each. A Shop analyst and the first Highrise hire each add one review. Moving to the loft and finishing all six Switchyard shifts each add a link. Commit at least one of each for the next four visits.
+2. **Go on site.** Look at the board and read the incident brief. In **SOC**, match the staff and session IDs, pin three events in time order and decide what the application allowed. The other staff member made a similar request.
+3. **Test the change.** Check the old permission, the new duty, the private feed and the public boundary. Editing any control calls for another test. Send an owner liaison to activate the next employee’s duties or send a mobile link to protect the next feed. Your choice carries into the next tour, too.
+4. **Return to the city.** Your last 12 visits stay in **Log**. First recovery pays $450 per district, up to $1,800. Earn one star for closing, one for a correct first decision and one for passing your first test. [Finish the tour](docs/screenshots/cross-finale.png) to unlock the [Tide visor](docs/screenshots/cross-visor.png). Replay for 12 best stars. Even tours ask about the new duty and odd tours ask about the previous one.
+
+Visits advance a separate campaign clock. Taking time to investigate does not advance On Call or charge extra rent. Your office, team, rewards and best scores persist.
+
+<p><img src="docs/screenshots/cross-home.png" width="245" alt="Home office overlooking Exchange"> <img src="docs/screenshots/cross-loft.png" width="245" alt="Market loft with a wider view of Exchange"> <img src="docs/screenshots/cross-tower.png" width="245" alt="Harbour tower with panoramic windows and a server rack"></p>
+
+### Audit a visit with Python
+
+During a visit, open **Log** and save `city.json` and `audit_city.py` together. Run this in that folder with Python 3.8 or later.
+
+```sh
+python audit_city.py city.json
+```
+
+Compare `events` with your pins and `decision` with your finding. Change the proposal in **Test**, save the updated JSON over the first copy and run it again. The failed checks should change while the original events stay the same. After a handoff, the kit covers the last completed visit. Save `handoffs.txt` for your notes. The script reads synthetic data locally and makes no network requests.
 
 ## Highrise
 
@@ -306,6 +335,7 @@ Use **Goals → Track at HQ** to follow a reward. Existing campaign progress cou
 | Ember owl | Complete Nightfall and approve the closing bulletin |
 | Solar gold colour | Two Highrise promotions |
 | Director coat | All four Highrise promotions |
+| Tide visor | Restore all four Crosscurrent districts |
 
 **Kit** upgrades are permanent and work with any appearance. The comms pack costs $250. The signal array costs $500 after all four identity reviews. The relay core costs $850 after all six network shifts. Buy them in sequence. Each level adds $5 to correct On call responses, up to $15 extra per correct handoff. Every learning exercise is available without buying gear.
 
@@ -515,6 +545,7 @@ It then opens full screen and works without a connection.
 | Cold Trace evidence, timelines, mountain station and Python reader | `labs/cold.js`, `js/cold.js`, `js/cold-ui.js`, `js/cold-art.js`, `js/cold-export.js` |
 | Nightfall recovery plan, crew orders, city view and downtime analysis | `labs/night.js`, `js/night.js`, `js/night-ui.js`, `js/night-art.js`, `js/night-export.js` |
 | Highrise recruitment, promotions, SQL practicals, tower and SQLite export | `labs/highrise.js`, `js/highrise.js`, `js/highrise-ui.js`, `js/highrise-art.js`, `js/highrise-export.js` |
+| Crosscurrent transfers, site visits, city and office artwork, Python audit | `labs/crosscurrent.js`, `js/crosscurrent.js`, `js/cross-ui.js`, `js/meridian-art.js`, `js/cross-export.js` |
 | Port Meridian clients, dispatches and exercises | `labs/harbour.js`, `labs/districts.js` |
 | On-call incidents, calendar, company, files and terminal | `js/operations.js`, `js/operations-ui.js` |
 | HexOS screens, city graphics, rule execution and Python downloads | `js/hexos.js`, `js/skyline.js`, `js/harbour.js` |

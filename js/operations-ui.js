@@ -144,6 +144,12 @@ window.OperationsUI = function (A, helpers) {
       files['review_'+(i+1)+'.py']=HighriseExport.python(i,r);
       files['query_'+(i+1)+'.sql']=Highrise.sql(r);
     });
+    const cityCase=A.G.cross.active||A.G.cross.history[0];
+    if(cityCase){
+      files['city.json']=CrossExport.evidence(cityCase);
+      files['audit_city.py']=CrossExport.python;
+    }
+    if(A.G.cross.history.length)files['handoffs.txt']=CrossExport.log(A.G.cross);
     files['outage.csv']=NightExport.csv(A.G.night);
     files['recovery.py']=NightExport.python;
     if(Night.read(A.G.night).done)files['nightfall.txt']=NightExport.report(A.G.night);

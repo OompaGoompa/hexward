@@ -1,12 +1,10 @@
 # Hexward roadmap
 
-**Playable now · [3.9 Career Mode](README.md#highrise)**
+**Playable now · [4.0 The Open Cyber World](README.md#crosscurrent)**
 
-**Next proposed milestone · 4.0 The Open Cyber World**
+Open **HQ → City**. A dispatcher has changed jobs. Two weeks later a storm cuts the ferry terminal’s main link and the SOC asks about a crew manifest. Where did you send your reviewer and your backup link?
 
-Open **Range → Highrise**. Pick a specialty and hire a colleague. Can you build an accurate review queue and lead your team through the launch of Port Meridian’s new terminal?
-
-Tap your character in **HQ** or **Shop** to [customise your operator](README.md#your-operator), set a reward goal and upgrade the field kit. Your Highrise promotions unlock Solar gold and the Director coat.
+Finish four visits for the [Tide visor](docs/screenshots/cross-visor.png). Tap your character in **HQ** or **Shop** to [customise your operator](README.md#your-operator), set a reward goal and upgrade the field kit.
 
 [Getting started](README.md#run-it-on-your-computer) · [Curriculum and sources](CURRICULUM.md) · [Contributing](CONTRIBUTING.md)
 
@@ -14,6 +12,7 @@ Tap your character in **HQ** or **Shop** to [customise your operator](README.md#
 
 | Milestone | What you can play |
 | --- | --- |
+| **4.0 · [Crosscurrent](CURRICULUM.md#crosscurrent)** | Plan coverage across four districts, investigate staff transfers, test repairs and send relief ahead. Review the same synthetic evidence with Python. |
 | **3.9 · [Highrise](CURRICULUM.md#highrise)** | Recruit three colleagues, specialise and earn four promotions through hands-on SQL reviews. Run your queries with Python and SQLite and save your career record. |
 | **3.8 · [Nightfall](CURRICULUM.md#nightfall)** | Coordinate the recovery of five services, reconcile missing transactions and publish simulated updates. Analyse downtime in Python and unlock the Ember owl. |
 | **3.7 · [Cold Trace](CURRICULUM.md#cold-trace)** | Verify copies, follow a Linux file through a rename and reconstruct a railway timeline with Python and SQLite. File four cases to earn the Glacier parka. |
@@ -32,26 +31,17 @@ Tap your character in **HQ** or **Shop** to [customise your operator](README.md#
 
 The core game also includes **76 coding contracts**, **12 terminal labs** and night-shift alert triage. Client systems and incidents are simulated. Players can run the exported Python exercises locally and inspect the synthetic captures with real tools.
 
-**3.9 verification** includes 1,313 automated checks, phone-size and desktop browser playthroughs, backup restoration and offline reloads. The Highrise query builder and SQLite agreed on 1,152 results. Physical iPhone testing remains unverified.
+## Inside 4.0
 
-## Proposed milestone after 3.9
+- **City and crew.** The [Highrise team](docs/screenshots/highrise-director.png) joins you on site. Your first recruit, Shop staff, office lease and Switchyard experience affect the next coverage plan. A committed plan lasts four visits, even if the company changes in the meantime. On Call keeps its own calendar and expenses.
+- **Incident scenes.** Compare the [stalled ferry](docs/screenshots/cross-storm.png) with the [restored board](docs/screenshots/cross-sail.png). Watch for the queue, the time and the boat. Each site has a written status so the clues survive reduced motion.
+- **HQ.** Compare the [home office](docs/screenshots/cross-home.png), [Market loft](docs/screenshots/cross-loft.png) and [Harbour tower](docs/screenshots/cross-tower.png). Keep your outfit and companion as the view expands and the team moves in.
+- **Handoffs.** Send a mobile link or an owner liaison to the next site. Replay with new session references and a different audit question. Compare your [SOC evidence](docs/screenshots/cross-trace.png) with the [Python audit](README.md#audit-a-visit-with-python).
 
-The scope may change. No release date is set.
+### Art references
 
-| Milestone | Proposed player experience |
-| --- | --- |
-| **4.0 · The Open Cyber World** | Run a persistent organisation where staffing, network and security decisions shape future incidents. See the effects in the city, at HQ and on the job. |
+The city builds on [Beacon Station in the storm](docs/screenshots/station-storm.png), [Cloudline at departure](docs/screenshots/cloud-flight.png), [the subsea observatory](docs/screenshots/intel-station.png), [the festival finale](docs/screenshots/turnstile-finale.png) and [Summit Rail in the snow](docs/screenshots/cold-station.png). Nightfall shows the [midnight outage](docs/screenshots/night-start.png) and [recovered city](docs/screenshots/night-end.png).
 
-## Graphics goals for 4.0
+### Release checks
 
-Use [Beacon Station in the storm](docs/screenshots/station-storm.png), [Cloudline at departure](docs/screenshots/cloud-flight.png), [the subsea observatory](docs/screenshots/intel-station.png), [the festival finale](docs/screenshots/turnstile-finale.png) and [Summit Rail in the snow](docs/screenshots/cold-station.png) as the starting point for a game-wide pixel art pass. Compare the [midnight outage](docs/screenshots/night-start.png) with the [recovered city](docs/screenshots/night-end.png) to see how player decisions can change the scene.
-
-- **Port Meridian.** Give each district a recognisable skyline and street life. Layer moving ferries, traffic, weather and window lights behind the action. Let the city reflect the time of day and which clients have recovered.
-- **Your crew.** Bring [the Highrise team](docs/screenshots/highrise-director.png) into the wider city. Carry the player’s outfit, field kit and companion into each workplace. Add short animations for inspecting equipment and helping a teammate.
-- **HQ.** Show new desks, staff, decorations and equipment as the company grows. Give the home office, loft and tower distinct views of the same city.
-- **Incident scenes.** Make problems visible in the world. During a ferry outage, show the stale board, waiting passengers and a delayed boat. Pair changes in lights with readable labels, symbols and evidence a player can check.
-- **Release checks.** Compare scenes at 320 and 390 CSS pixels wide, on a desktop and on a physical iPhone. Check pixel sharpness, touch targets, text contrast and animation performance. Reduced motion should preserve every clue in a still frame.
-
-## How the systems could connect in 4.0
-
-A dispatcher transfers to another team before a storm. Weeks later, the SOC flags access to a crew manifest under their old role. The player checks the transfer record, compares sign-ins with network logs and discovers which permission survived the move. To close the incident, they must remove the obsolete access, verify that the employee can still do their new job and keep the ferry terminal running.
+4.0 passed 1,491 game checks. The Python audit matched the game for 1,536 proposals and rejected every incomplete chain in the comparison. Browser playthroughs covered 320 and 390 CSS pixels, desktop layout, reduced motion, save and resume, replay, all three offices, backup restoration and offline reloads. A physical iPhone check is still outstanding.

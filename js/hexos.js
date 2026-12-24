@@ -2,7 +2,7 @@ window.HexOS = function (A) {
   'use strict';
   const { app, $, show, esc, spr, save, beep } = A;
   const H = Harbour, O = Operations;
-  let area = 0;
+  let area = A.G.cross.area, lastArea = -1, lastCase = null;
   const state = () => A.G.harbour;
   const available = (client, i) => H.available(state(), client, i, A.G.all);
   const stars = (client, i) => H.stars(state(), client, i);
@@ -42,18 +42,29 @@ window.HexOS = function (A) {
   const cold = ColdUI(A, { toolbar, download });
   const night = NightUI(A, { toolbar, download });
   const highrise = HighriseUI(A, { toolbar, download });
+  const cross = CrossUI(A, { toolbar, download });
   const map = () => `<div class="seg hx-areas">${O.districts.map((name, i) =>
     `<button data-area="${i}" aria-pressed="${area === i}">${name}</button>`).join('')}</div>
     <div class="hx-map"><canvas class="pix" width="240" height="128" id="harbour-map" role="img" aria-label="Port Meridian · ${O.districts[area]}"></canvas>
-    <div class="hx-sites">${O.clients(area).map(client => `<button data-hx="client" data-ticket="${H.key(client, H.current(state(), client))}">
-      <span>${client.short}</span><small>${district(client).done ? 'Cleared' : district(client).open ? 'Request' : signed(client) ? 'On watch' : 'Referral'}</small></button>`).join('')}</div></div>`;
+    <div class="hx-sites">${O.clients(area).map((client,n) => `<button data-hx="client" data-ticket="${H.key(client, H.current(state(), client))}">
+      <span>${client.short}</span><small>${mapStatus(client,n)}</small></button>`).join('')}</div></div>`;
+  function mapStatus(client,n){
+    if(n===Crosscurrent.sites[area].index){
+      const v=MeridianArt.view(A.G,area);
+      if(v.storm)return v.held?'Feed stale':'On site';
+      if(v.done)return 'Restored';
+    }
+    return district(client).done?'Cleared':district(client).open?'Request':signed(client)?'On watch':'Referral';
+  }
 
   function animate(refresh) {
     const cv = $('#harbour-map');
     const districts = O.clients(area).map(district);
     const ops = state().ops;
-    const sky = ops.theme === 'auto' ? ops.turn % 2 ? 'night' : 'day' : ops.theme;
-    A.loop({ cv, fn: HarbourSkyline(cv, districts, area === 0 && festivalReady(), area, sky) });
+    const v=MeridianArt.view(A.G,area);
+    const sky = ops.theme === 'auto' ? ['day','dusk','night','storm'][v.weather] : ops.theme;
+    if(v.done)districts[Crosscurrent.sites[area].index].lit=true;
+    A.loop({ cv, fn: HarbourSkyline(cv, districts, area === 0 && festivalReady(), area, sky,v) });
     app.querySelectorAll('[data-area]').forEach(b => b.onclick = () => { area = Number(b.dataset.area); refresh(); });
   }
 
@@ -88,6 +99,11 @@ window.HexOS = function (A) {
   }
 
   function desktop() {
+    const tour=A.G.cross;
+    if(lastArea!==tour.area||lastCase!==tour.active){
+      lastArea=area=tour.area;
+      lastCase=tour.active;
+    }
     const queue = pending(), next = queue[0];
     const ops = state().ops;
     if (!ops.call && total()) { O.dispatch(state()); save(); }
@@ -100,9 +116,9 @@ window.HexOS = function (A) {
     const launch = next || byId(state().news[0]) || jobs[0];
     const prefs = A.G.works;
     // Keep the original saved pin indices while featuring the newest apps first.
-    const shortcuts = [works.banner(),academy.banner(),soc.banner(),air.banner(),yard.banner(),identity.banner(),station.banner(),cloud.banner(),intel.banner(),turnstile.banner(),cold.banner(),night.banner(),highrise.banner()];
+    const shortcuts = [works.banner(),academy.banner(),soc.banner(),air.banner(),yard.banner(),identity.banner(),station.banner(),cloud.banner(),intel.banner(),turnstile.banner(),cold.banner(),night.banner(),highrise.banner(),cross.banner()];
     const pinned = shortcuts[prefs.pin];
-    const launches = [12,11,10,9,8,7,6,5,4,0,1,2,3].filter(n=>n!==prefs.pin).map(n=>shortcuts[n]);
+    const launches = [13,12,11,10,9,8,7,6,5,4,0,1,2,3].filter(n=>n!==prefs.pin).map(n=>shortcuts[n]);
     show('hq', `<section class="hx-desktop cw-color-${prefs.palette}${prefs.compact?' cw-compact':''}">
       <div class="hx-bar"><div><h2>Port Meridian</h2><span>${rank()}</span></div><button id="cw-custom">Edit desk</button></div>
       ${map()}
@@ -141,6 +157,7 @@ window.HexOS = function (A) {
 
   function city() {
     show('hq', `${toolbar('City map')}${map()}
+      <button class="btn" data-city-tour>${A.G.cross.active?'Resume Crosscurrent':'Visit '+O.districts[area]} →</button>
       <p>${total()} of ${jobs.length} requests closed. The first job at each waterfront site opens a district. Two jobs earn a local referral.</p>
       <div class="seg" aria-label="Skyline lighting">${['auto','dusk','night'].map(t =>
         `<button data-theme="${t}" aria-pressed="${state().ops.theme === t}">${t}</button>`).join('')}</div>
@@ -148,6 +165,7 @@ window.HexOS = function (A) {
         <p class="cap">Trust ${H.trust(state(), c)}/${c.shifts.length * 3} · ${active(c) ? c.title + ' running' : 'No rule deployed'}</p>
         ${jobs.filter(job => job.client === c).map(job => jobRow(job)).join('')}</section>`).join('')}`, 'Port Meridian');
     animate(city);
+    $('[data-city-tour]').onclick=()=>{Crosscurrent.visit(A.G.cross,area);save();cross.home();};
     app.querySelectorAll('[data-theme]').forEach(b => b.onclick = () => { state().ops.theme = b.dataset.theme; save(); city(); });
   }
 
@@ -491,7 +509,7 @@ python ${name}.py ${name}.jsonl</pre>
   function training() {
     return HARBOUR.filter(c => active(c) || signed(c)).map(c =>
       `${c.name} · ${H.trust(state(), c)}/${c.shifts.length * 3} stars · ${active(c) ? c.title + ' deployed' : 'No active rule'}`)
-      .concat(state().ops.turn ? [`${state().ops.turn} on-call handoffs · ${O.offices[state().ops.office].name}`] : [], air.training(), soc.training(), academy.training(), Works.training(A.G.works), Yard.training(A.G.yard), Identity.training(A.G.identity), Station.training(A.G.station), Cloud.training(A.G.cloud), Intel.training(A.G.intel), Turnstile.training(A.G.turnstile), Cold.training(A.G.cold), Night.training(A.G.night), Highrise.training(A.G.highrise));
+      .concat(state().ops.turn ? [`${state().ops.turn} on-call handoffs · ${O.offices[state().ops.office].name}`] : [], air.training(), soc.training(), academy.training(), Works.training(A.G.works), Yard.training(A.G.yard), Identity.training(A.G.identity), Station.training(A.G.station), Cloud.training(A.G.cloud), Intel.training(A.G.intel), Turnstile.training(A.G.turnstile), Cold.training(A.G.cold), Night.training(A.G.night), Highrise.training(A.G.highrise), Crosscurrent.training(A.G.cross));
   }
   function fromLesson(lesson) {
     const client = HARBOUR.find(c => c.lesson === lesson);
@@ -502,5 +520,5 @@ python ${name}.py ${name}.jsonl</pre>
     return `<section class="box"><h2>Apply this in HexOS</h2><p>${client.name} · ${client.policy}</p>
       ${action('code', 'Build a Python check', task, true)}</section>`;
   }
-  return { card, training, fromLesson };
+  return { card, training, fromLesson, cross };
 };

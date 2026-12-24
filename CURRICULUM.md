@@ -73,6 +73,20 @@ Correct decisions earn $55 plus $5 per field kit level. Other decisions earn $12
 
 The exported scripts read [JSON](https://docs.python.org/3/library/json.html) records. The browser evaluates a bounded Python condition in the game interpreter. The downloaded version wraps that condition in a standalone Python function.
 
+## Crosscurrent
+
+The player reviews four staff transfers during a storm. The exercise separates three questions. Did a person sign in? Was there a network path? Did the application permit the requested action?
+
+| Practice | What the player demonstrates | Reference |
+| --- | --- | --- |
+| Review a transfer | Identify the approved new duty and revoke an obsolete grant. Test both allowed and denied requests, including anonymous access. | [CIS Control 6 · Access Control Management](https://www.cisecurity.org/controls/access-control-management) |
+| Correlate records | Follow one staff ID and synthetic session reference across three sources. Check the resource and application outcome before making a claim. | [CIS Control 8 · Audit Log Management](https://www.cisecurity.org/controls/audit-log-management) and the [OWASP Logging Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html) |
+| Verify and hand off | Compare service continuity with and without a backup, validate the change, then record the evidence and allocate relief. | [NIST SP 800-61 Rev. 3](https://csrc.nist.gov/pubs/sp/800/61/r3/final) |
+
+**Debrief.** A successful sign-in and a connected gateway are consistent with either application outcome. An allow decision alone cannot establish that a file was downloaded or that the employee acted maliciously. Ask what further evidence would support either claim. Repeat the tour with a different allocation and compare the service impact with the access decision.
+
+The [local Python audit](README.md#audit-a-visit-with-python) expects a single morning in UTC, a shared synthetic correlation ID and one supported decision. These IDs are invented labels. Keep real session tokens out of logs. The four switches model a fictional policy. The audit checks the supplied proposal without touching any accounts, services or network equipment.
+
 ## Highrise
 
 **Career Mode** gives the player a customer brief, a colleague to consult and a decision to explain. The [NIST NICE Framework](https://csrc.nist.gov/pubs/sp/800/181/r1/final) informs the emphasis on observable tasks and skills. Hexward’s titles, promotion rules and customer policies are fictional. The practice record is an in-game achievement.

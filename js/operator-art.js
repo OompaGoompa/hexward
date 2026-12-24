@@ -16,7 +16,7 @@ window.OperatorArt = (function () {
     ['#842c48','#f58749','#fff691']
   ];
   const ink='#090f23', boot='#202c47', trim='#465a78', pale='#f0f7ff';
-  function sprite(x,look,level,time,buddy=true) {
+  function sprite(x,look,level,time,buddy=true,action='') {
     const [shadow,face,light]=skin[look.skin], [root,base,shine]=hair[look.hair];
     const [dark,cloth,glow]=suits[look.dye], j=look.jacket, a=look.gear;
     const r=(c,l,t,w,h)=>{x.fillStyle=c;x.fillRect(l,t,w,h);};
@@ -102,6 +102,22 @@ window.OperatorArt = (function () {
       r(ink,19,16,2,4);pair(pale,11,15,2,2);pair(pale,13,17,1,1);
       const glint=Math.floor(time/210)%22;
       if(glint<7)pair(pale,12+glint,15,1,1);
+    }
+    if(a===7){
+      r(ink,7,12,26,9);r('#125887',9,13,22,7);r('#3ac8dd',10,14,20,5);
+      for(let j=0;j<20;j++)r(pale,10+j,16+Math.round(Math.sin(time/340+j*.51)),1,1);
+      pair('#ffd476',7,14,3,5);pair(ink,8,15,1,3);r('#b6fffe',12,14,4,1);
+    }
+    // Work poses use the same sleeves and skin tones as the wardrobe.
+    if(action==='inspect'){
+      const lift=Math.round(Math.sin(time/390));
+      r(ink,7,29,12,7);r(cloth,8,30,9,5);r(face,13,30,5,4);
+      r(ink,15,26+lift,13,10);r(trim,16,27+lift,11,8);r('#10314e',17,28+lift,9,6);
+      r(glow,18,29+lift,5,1);r(glow,18,31+lift,7,1);r(face,27,32+lift,4,3);
+    }else if(action==='assist'||action==='cheer'){
+      const y=action==='cheer'?21:27,hand=y+Math.round(Math.sin(time/225)*2);
+      r(ink,3,y,9,9);r(cloth,4,y+1,7,6);r(ink,1,hand-3,7,8);r(face,2,hand-2,5,6);r(glow,3,hand+3,5,2);
+      if(action==='assist'){r(ink,0,hand-4,7,6);r('#d2ffff',1,hand-3,5,4);r('#2763ae',1,hand-2,4,1);}
     }
     if (buddy && look.buddy) {
       x.translate(0,Math.round(Math.sin(time/300)*1.5));

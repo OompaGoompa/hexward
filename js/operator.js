@@ -9,12 +9,13 @@ window.Operator = (function () {
     hair:items('Midnight','Chestnut','Copper','Silver','Ocean','Berry'),
     jacket:[...items('Hoodie','Bomber'),{name:'Long coat',price:180},{name:'Storm shell',goal:'yard'},{name:'Response suit',goal:'soc'},{name:'Flight suit',goal:'cloud'},{name:'Glacier parka',goal:'cold'},{name:'Director coat',goal:'director'}],
     dye:[...items('Lagoon','Sunset','Iris','Cobalt'),{name:'Gold',price:120},{name:'Aurora',goal:'academy'},{name:'Solar gold',goal:'highrise'}],
-    gear:[...items('None','Frames','Headset'),{name:'Visor',price:200},{name:'Key lens',goal:'identity'},{name:'Crown',goal:'master'},{name:'Prism shades',goal:'turnstile'}],
+    gear:[...items('None','Frames','Headset'),{name:'Visor',price:200},{name:'Key lens',goal:'identity'},{name:'Crown',goal:'master'},{name:'Prism shades',goal:'turnstile'},{name:'Tide visor',goal:'cross'}],
     buddy:[...items('Solo'),{name:'Bit drone',price:250},{name:'Orbit cat',goal:'works'},{name:'Echo bot',goal:'air'},{name:'Beacon fox',goal:'station'},{name:'Moon jelly',goal:'intel'},{name:'Ember owl',goal:'night'}]
   };
   const names={skin:'Skin',cut:'Style',hair:'Hair dye',jacket:'Outfit',dye:'Colour',gear:'Gear',buddy:'Buddy'};
   const goals={
     identity:{label:'Access Desk reviews',max:4,read:g=>g.identity.best.filter(Boolean).length},
+    cross:{label:'Crosscurrent districts',max:4,read:g=>Crosscurrent.total(g.cross)},
     highrise:{label:'Highrise promotions',max:2,read:g=>Math.min(2,Highrise.count(g.highrise))},
     director:{label:'Highrise promotions',max:4,read:g=>Highrise.count(g.highrise)},
     night:{label:'Nightfall recovery',max:1,read:g=>g.night.best?1:0},
