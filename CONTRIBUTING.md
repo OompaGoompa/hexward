@@ -14,6 +14,8 @@ For Turnstile changes, run `python tools/check_turnstile.py` in a trusted checko
 
 For Cold Trace changes, run `python tools/check_cold.py` in a trusted checkout with Python 3.8+ and Node.js. It runs 40 exported readers, compares their SQLite timelines with the game and checks that altered bytes fail before decoding.
 
+For Nightfall changes, run `python tools/check_night.py` in a trusted checkout with Python 3.8+ and Node.js. It compares the exported Python reader with 40 simulated schedules, including partial recoveries and a hypothetical 12-hour delay.
+
 ## Anatomy of a mission
 
 Missions live in `missions/`. Each one is a single `mission({ ... })` call.

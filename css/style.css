@@ -586,6 +586,27 @@ pre.code.given { border-left-color: var(--line); padding-top: 8px; padding-botto
   .iam-tabs button, .op-slots button, .op-choices button { font-size:12px; }
   .op-card small { font-size:12px; }
 }
+/* Nightfall · recovery board */
+.nf-launch { background:#36295b; border-color:#de98ff; }
+.nf-launch b, .nf-launch .hx-arrow { color:#f4beff; }
+#nf-bay { width:calc(100% + 32px); margin-inline:-16px; }
+.nf-tabs button { font-size:14px; min-height:44px; }
+.nf-tabs button[aria-pressed=true] { background:#453461; border-bottom:3px solid #ffbba5; }
+.nf-panel, .nf-card { font-size:14px; overflow-wrap:anywhere; gap:10px; }
+.nf-panel { background:#302c54; border-left:4px solid #ffa786; }
+.nf-card { background:#111d37; }
+.nf-panel .cmd { white-space:pre-wrap; overflow-wrap:anywhere; }
+.nf-line, .nf-site { display:flex; align-items:center; justify-content:space-between; gap:5px; }
+.nf-line { border-top:1px solid #364772; padding-top:8px; }
+.nf-panel small, .nf-card small, .nf-site small { color:#bed7eb; display:block; font-size:13px; }
+.nf-good { color:#87ffde; }
+.nf-warn { color:#ffbf91; }
+.nf-list { display:grid; gap:6px; }
+.nf-pick, .nf-site { min-height:48px; padding:11px; text-align:left; font-size:14px; background:#21395a; border-left:3px solid #9ba0ff; }
+.nf-site strong { color:#92fce2; font-size:13px; }
+.nf-site:disabled { background:#172842; border-color:#456685; }
+.nf-site:disabled strong { color:#ffcd93; }
+.nf-site:focus-visible, .nf-pick:focus-visible { outline:2px solid #ffe19a; }
 /* Cold Trace · working copies and a pinned timeline */
 .ct-launch { background:#25385d; border-color:#8ddaff; }
 .ct-launch b, .ct-launch .hx-arrow { color:#b1eaff; }

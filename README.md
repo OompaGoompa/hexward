@@ -1,8 +1,10 @@
 # Hexward
 
-[**Project roadmap**](ROADMAP.md) · Shipped through 3.7 with [graphics goals for 4.0](ROADMAP.md#graphics-goals-for-40).
+[**Project roadmap**](ROADMAP.md) · Shipped through 3.8 with [graphics goals for 4.0](ROADMAP.md#graphics-goals-for-40).
 
-**3.7 · [Cold Trace](#cold-trace)** takes you to Summit Rail. Two departure notices share a filename. Which one reached the board? Open **Range → Cold Trace** or find it in **HexOS**. Follow the evidence in four cases and earn the Glacier parka.
+**3.8 · [Nightfall](#nightfall)** puts you in charge of Port Meridian’s recovery after a compromised update. Open **Range → Nightfall** or find it in **HexOS**. You have two crews, five services and three days to bring the city back online.
+
+**[Cold Trace](#cold-trace)** takes you to Summit Rail. Two departure notices share a filename. Which one reached the board? Open **Range → Cold Trace** or find it in **HexOS**. Follow the evidence in four cases and earn the Glacier parka.
 
 **[Turnstile](#turnstile)** puts you on the ferry booking team at festival time. Open **Range → Turnstile** or find it in **HexOS**. Repair five Python conditions, build regression tests and unlock Prism shades.
 
@@ -68,6 +70,32 @@ The lessons are written in our own words and checked against public sources, inc
 **Contracts unlock as you solve them.** A chapter stays locked until you have cleared the ones it builds on, so the difficulty ramps up instead of dropping you in at the deep end. The money you earn buys **upgrades** that change how you play — faster run speeds, analysts who raise every fee, a free first hint — and **office decor** you can customise. A six-part training record (Coding, Networks, Defence, Attack, Response, Engineering) fills in as you solve the contracts in each area.
 
 **The client networks are simulated.** HexCode also lets you check files you choose on your own device. These files stay local and their contents are left out of saved games. Use the skills only on systems you own or have written permission to test.
+
+## Nightfall
+
+<p>
+  <img src="docs/screenshots/night-start.png" width="245" alt="Midnight in the response tower with five service lights out">
+  <img src="docs/screenshots/night-crews.png" width="245" alt="Two crews assigned to city sign-in and the clinic portal">
+  <img src="docs/screenshots/night-end.png" width="245" alt="Port Meridian lit up with five recovery targets met">
+</p>
+
+The incident team has contained the outage. A relief sailing needs a reliable passenger manifest, the clinic is taking bookings by phone and the market is writing down voucher redemptions. Which service will you restore first?
+
+1. Open **Crews**. Choose up to two services. Check the vault records for owner approval, a matching digest and a successful restore drill. Tap an assignment to undo it before you run the shift.
+2. **Run shift** advances the clock by 12 hours. Staging puts a copy in an isolated environment. Schedule an owner check on a later shift to reopen the service. The clinic, ferry and voucher desks need city sign-in working at the start of that shift.
+3. Read both crew reports. If paper records disagree with the restored data, schedule a repair and retest. Choose a customer bulletin that reflects the evidence. See **Log** for past updates. All messages stay in the simulation.
+4. When the last service opens, approve the closing update and save your after-action report. You can keep working past the three-day target. Late services remain visible in your report.
+
+Earn up to **8 stars**. Closing earns one, each service back on time earns one, and two more reward getting every backup choice and every bulletin right on the first try. Your first finish pays **$1,350** and unlocks the [Ember owl](docs/screenshots/night-owl.png). Replay switches the 48-hour priority between the ferry and the market. Save the current report before replaying. Your best score and owl carry over.
+
+**Measure downtime with Python.** Open **Kit** at any point and save both files in one folder. Run these commands there with Python 3.8+.
+
+```sh
+python recovery.py outage.csv
+python recovery.py outage.csv --delay 12
+```
+
+The first command measures each completed outage from the initial disruption through owner acceptance. The second adds a hypothetical 12 hours to each completed outage. Check which services change from `met` to `late`. Services still waiting for acceptance stay `offline`. See the [exercise and sources](CURRICULUM.md#nightfall).
 
 ## Cold Trace
 
@@ -243,6 +271,7 @@ Use **Goals → Track at HQ** to follow a reward. Existing campaign progress cou
 | Moon jelly | Five Undercurrent reports |
 | Prism shades | Five Turnstile releases |
 | Glacier parka | Four Cold Trace cases |
+| Ember owl | Complete Nightfall and approve the closing bulletin |
 
 **Kit** upgrades are permanent and work with any appearance. The comms pack costs $250. The signal array costs $500 after all four identity reviews. The relay core costs $850 after all six network shifts. Buy them in sequence. Each level adds $5 to correct On call responses, up to $15 extra per correct handoff. Every learning exercise is available without buying gear.
 
@@ -450,6 +479,7 @@ It then opens full screen and works without a connection.
 | Undercurrent bulletins, evidence, subsea scene and handoffs | `labs/intel.js`, `js/intel.js`, `js/intel-ui.js`, `js/intel-art.js`, `js/intel-export.js` |
 | Turnstile booking policies, player tests, festival pier and Python export | `labs/turnstile.js`, `js/turnstile.js`, `js/turnstile-ui.js`, `js/turnstile-art.js`, `js/turnstile-export.js` |
 | Cold Trace evidence, timelines, mountain station and Python reader | `labs/cold.js`, `js/cold.js`, `js/cold-ui.js`, `js/cold-art.js`, `js/cold-export.js` |
+| Nightfall recovery plan, crew orders, city view and downtime analysis | `labs/night.js`, `js/night.js`, `js/night-ui.js`, `js/night-art.js`, `js/night-export.js` |
 | Port Meridian clients, dispatches and exercises | `labs/harbour.js`, `labs/districts.js` |
 | On-call incidents, calendar, company, files and terminal | `js/operations.js`, `js/operations-ui.js` |
 | HexOS screens, city graphics, rule execution and Python downloads | `js/hexos.js`, `js/skyline.js`, `js/harbour.js` |

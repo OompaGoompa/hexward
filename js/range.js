@@ -13,6 +13,7 @@ window.RangeUI = function (A) {
     const S = A.G.shift, nx = next();
     A.show('range', `<p>A pretend network with real commands. Every machine here is made up, so you cannot hurt anyone. You can still break the rules, so read the scope first.</p>
       ${shiftBox(S)}
+      <button class="hx-launch nf-launch" data-nf="home">${spr('router')}<span><b class="px">Nightfall</b><small>Cyber Crisis · Restore the city</small></span><span class="hx-arrow">→</span></button>
       <button class="hx-launch ct-launch" data-ct="home">${spr('file')}<span><b class="px">Cold Trace</b><small>Digital forensics · Railway records</small></span><span class="hx-arrow">→</span></button>
       <button class="hx-launch ts-launch" data-ts="home">${spr('laptop')}<span><b class="px">Turnstile</b><small>Web security · Code and tests</small></span><span class="hx-arrow">→</span></button>
       <button class="hx-launch uc-launch" data-uc="home">${spr('log')}<span><b class="px">Undercurrent</b><small>Threat intelligence · Local evidence</small></span><span class="hx-arrow">→</span></button>

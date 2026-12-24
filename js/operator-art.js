@@ -99,6 +99,23 @@ window.OperatorArt = (function () {
       if(k===1) {r(ink,34,21,3,4);r(glow,34,20,3,2);r(ink,50,21,3,4);r(glow,50,20,3,2);}
       if(k===3) {r(ink,43,14,1,5);r(glow,42,13,3,2);r('#b09bff',40,17,7,2);}
       r(glow,40,21,2,2);r(glow,45,21,2,2);r(glow,41,28,5,1);
+      if(k===6){
+        const ember='#ff7144', amber='#ffce67',up=Math.sin(time/165)>0;
+        r(ink,36,15,16,13);r(ink,38,13,12,17);
+        pairWing(36,-1);pairWing(50,1);
+        function pairWing(u,dir){
+          for(let j=0;j<4;j++){
+            const v=21+(up?-1:1)*j;
+            r(ink,u+j*dir,v,2,6);r(ember,u+j*dir,v+1,2,3);r(amber,u+j*dir,v+4,2,1);
+          }
+        }
+        r(ember,38,15,12,11);r(amber,40,24,8,5);
+        for(const u of [38,45]){
+          r(ink,u,18,5,6);r(pale,u,18,5,4);r(ink,u+2,19,2,3);
+          r(ink,u,13,5,2);r(amber,u,15,4,2);r(ember,u+1,26,3,2);
+        }
+        r(ink,43,21,2,4);r('#ffbd40',43,21,2,2);r(glow,42,26,4,1);
+      }
       if(k===5) {
         const rose='#ff8fce',violet='#b278ed';
         r(ink,36,16,15,11);r(ink,38,14,11,4);r(ink,40,13,7,2);

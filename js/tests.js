@@ -889,6 +889,50 @@
     say(!C.normalize(bad).runs[0].filed&&!C.normalize().best.some(Boolean),'reject excluded copy on import and migrate older profiles');
   }
 
+  // Nightfall · staged work, owner checks, simulated status page and recovery objectives
+  {
+    const N=Night,X=NightExport,g={night:N.fresh(),operator:Operator.fresh(),credits:0};
+    const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+    const restore=s=>same(N.normalize(JSON.parse(JSON.stringify(s))),s);
+    const order=(s,i)=>N.assign(s,i,N.read(s).rows[i].phase?-1:N.sources(s,i).findIndex(t=>t.includes('approved, digest matches, drill passed')));
+    const approve=g=>N.publish(g,N.choices(g.night).findIndex(x=>!x.why));
+    say(!N.dispatch(g.night)&&!N.publish(g,0)&&!N.replay(g)&&!N.assign(g.night,-1,0)&&!N.assign(g.night,0,-1),'Nightfall rejects empty and invalid orders');
+    say(order(g.night,0)&&!order(g.night,0)&&order(g.night,1)&&!order(g.night,2)&&N.remove(g.night,0)&&N.remove(g.night,1),'Two crew limit, no double booking, reversible draft');
+    say(!Operator.equip(g,'buddy',6)&&!X.report(g.night)&&!N.training(g.night).length,'No early closeout or owl');
+    for(const alt of [false,true]){
+      const s=g.night,rush=alt?3:2,other=alt?2:3;
+      say(N.urgent(s)===rush&&N.read(s).rows[rush].target===48&&N.read(s).rows[other].target===60,'Urgent service follows exercise variant');
+      if(!alt)say(N.assign(s,0,0)==='reject'&&s.sourceMiss&&!s.queue.length,'Rejected copy stays isolated');
+      const shifts=[[0,1],[0,rush],[1,rush],[rush,other],[other,4],[4]];
+      shifts.forEach((team,n)=>{
+        const check=(ok,label)=>say(ok,'Nightfall '+(alt?'market':'ferry')+' shift '+(n+1)+' · '+label);
+        if(n===1)check(!order(s,1),'sign-in required before testing a staged booking service');
+        check(team.every(i=>order(s,i)===true)&&restore(s),'assign and restore crew queue');
+        check(N.dispatch(s)&&!N.dispatch(s)&&!order(s,4)&&s.pending&&N.hours(s)===(n+1)*12&&restore(s),'one shift then pause for bulletin');
+        check(!X.report(s)&&N.choices(s).filter(x=>!x.why).length===1&&!N.publish(g,3),'one supported bulletin and no premature report');
+        if(n===2){
+          const row=N.read(s).rows[rush];
+          check(row.phase===2&&!row.at&&X.csv(s).includes(',held\n'),'owner refusal keeps outage running');
+          if(!alt)check(N.publish(g,N.choices(s).findIndex(x=>x.why)).why&&s.pending&&s.noticeMiss&&restore(s),'correct an unsupported claim before advancing');
+        }
+        const out=approve(g);
+        check(!s.pending&&!N.publish(g,0)&&restore(s)&&out.pay===(!alt&&n===5?1350:0),'publish once and restore');
+      });
+      const d=N.read(s);
+      say(d.met===5&&d.score===(alt?8:6)&&s.best===d.score&&d.rows.every(a=>a.target===a.at),'Recovery exactly at the target counts');
+      say(X.report(s).includes('5/5 recovery targets')&&X.csv(s).trim().split('\n').length===17&&N.training(s).length===1,'All five outage starts and eleven crew results exported');
+      say(g.credits===1350&&Operator.option(g,'buddy',6).unlocked&&N.replay(g)&&g.night.best===d.score&&restore(g.night),'Replay retains reward and best score');
+    }
+    const slow={night:N.fresh(),credits:0};
+    for(const i of [4,4,0,0,3,3,1,1,2,2,2]){
+      order(slow.night,i);N.dispatch(slow.night);approve(slow);
+    }
+    const late=N.read(slow.night);
+    say(late.done&&late.met===1&&late.score===4&&N.hours(slow.night)===132&&restore(slow.night),'Late crews can finish after the three-day window');
+    const invalid=N.normalize({watches:[[[0,1],[0,1]]],pending:true,best:99});
+    say(same(invalid,N.fresh())&&same(N.normalize(),N.fresh()),'Reject conflicting assignments and migrate older saves');
+  }
+
   say(SOURCES.length > 5 && SOURCES.every(x => x.length === 3 && /^https:\/\//.test(x[2])), 'sources have a name, a reason and a secure address');
   const h = document.createElement('h2'); h.textContent = R.fail.length ? `${R.fail.length} FAILED` : `All ${R.pass} tests passed`; h.className = R.fail.length ? 'no' : 'ok'; out.prepend(h);
 })();

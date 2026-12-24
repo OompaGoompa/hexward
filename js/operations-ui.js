@@ -138,6 +138,9 @@ window.OperationsUI = function (A, helpers) {
   function snapshots() {
     const s = state(), call = s.ops.call;
     const files = {};
+    files['outage.csv']=NightExport.csv(A.G.night);
+    files['recovery.py']=NightExport.python;
+    if(Night.read(A.G.night).done)files['nightfall.txt']=NightExport.report(A.G.night);
     for (const r of A.G.cold.runs) if (Cold.verified(r)) {
       files['rail-'+(r.i+1)+'.jsonl']=Cold.packet(r).data;
       files['examine_'+(r.i+1)+'.py']=ColdExport.python(r);

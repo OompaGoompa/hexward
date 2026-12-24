@@ -73,6 +73,21 @@ Correct decisions earn $55 plus $5 per field kit level. Other decisions earn $12
 
 The exported scripts read [JSON](https://docs.python.org/3/library/json.html) records. The browser evaluates a bounded Python condition in the game interpreter. The downloaded version wraps that condition in a standalone Python function.
 
+## Nightfall
+
+**Cyber Crisis** starts after containment. The player directs two recovery crews, checks service readiness and approves simulated customer updates. All organisations, vault records, staffing levels and deadlines are fictional.
+
+| Decision | Question for the debrief |
+| --- | --- |
+| Prioritise dependencies | Why might you restore sign-in before a public-facing service? The clinic, ferry and market all need it for acceptance. The museum has an independent till. Compare [CISA’s guidance on critical services and their dependencies](https://www.cisa.gov/sites/default/files/publications/CISA_MS-ISAC_Ransomware%20Guide_S508C_.pdf#page=11). |
+| Choose a restore point | What does each vault check establish? The digest compares bytes against a reference, approval records the owner’s decision and a drill tests recoverability. New paper transactions can still be missing. |
+| Reopen a service | Why keep the manual desk open after staging? A restored copy may fail the owner’s business test. Reconcile missing entries and repeat the test. See [NIST SP 800-61 Rev. 3 on recovery execution](https://nvlpubs.nist.gov/nistpubs/specialpublications/nist.sp.800-61r3.pdf#page=42). |
+| Update customers | Which claims can the crews support? Give a verified status, a fallback and a time for the next update while disruption continues. A successful test leaves questions about exposure unresolved. See [NIST on recovery communications](https://nvlpubs.nist.gov/nistpubs/specialpublications/nist.sp.800-61r3.pdf#page=43). |
+
+**Practical exercise.** Compare the [recovery time objective](https://csrc.nist.gov/glossary/term/recovery_time_objective) for each service with its observed outage duration. In the [downloaded CSV](README.md#nightfall), subtract the `offline` timestamp from the `open` timestamp for one service. Check your result with `recovery.py`. A service that opens after 36 hours against a 48-hour target has 12 hours to spare. With `--delay 12` it still meets the target. What happens with `--delay 13`?
+
+The simulation uses fixed shifts, one outage per service and a single owner acceptance event. A held or staged service has no final duration yet. The delay exercise changes completed durations independently. It does not reschedule crews or propagate delays through dependencies. Real organisations set targets, approval rules and communication intervals in their own plans.
+
 ## Cold Trace
 
 **Digital Forensics II** follows a railway notice from approval to display. Players work on a copy, preserve original timestamps, select relevant events and write a finding that another analyst can check. The sequence draws on [NIST SP 800-86](https://csrc.nist.gov/pubs/sp/800/86/final) and [RFC 3227 on handling evidence](https://www.rfc-editor.org/rfc/rfc3227.html).
