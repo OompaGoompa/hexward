@@ -10,6 +10,8 @@ You need a text editor and a small web server (see the README). There is no buil
 
 For Undercurrent changes, `python tools/check_intel.py` compares the exported Python reader with the game over 300 watches and 15 time windows. This optional check needs Python 3.8+ and Node.js on your path.
 
+For Turnstile changes, run `python tools/check_turnstile.py` in a trusted checkout with Python 3.8+ and Node.js. It checks the exported functions against the browser interpreter and runs each generated `unittest` suite, including drafts expected to fail.
+
 ## Anatomy of a mission
 
 Missions live in `missions/`. Each one is a single `mission({ ... })` call.

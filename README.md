@@ -1,8 +1,10 @@
 # Hexward
 
-[**Project roadmap**](ROADMAP.md) · Shipped through 3.5 with [graphics goals for 4.0](ROADMAP.md#graphics-goals-for-40).
+[**Project roadmap**](ROADMAP.md) · Shipped through 3.6 with [graphics goals for 4.0](ROADMAP.md#graphics-goals-for-40).
 
-**3.5 · [Undercurrent](#undercurrent)** takes you 80 metres below Port Meridian to investigate five threat reports. Open **Range → Undercurrent** or find it in **HexOS**. Follow a signal across two sources and earn the Moon jelly companion.
+**3.6 · [Turnstile](#turnstile)** puts you on the ferry booking team at festival time. Open **Range → Turnstile** or find it in **HexOS**. Repair five Python conditions, build regression tests and unlock Prism shades.
+
+**[Undercurrent](#undercurrent)** takes you 80 metres below Port Meridian to investigate five threat reports. Open **Range → Undercurrent** or find it in **HexOS**. Follow a signal across two sources and earn the Moon jelly companion.
 
 **[Cloudline](#cloudline)** opens the Skyport above Port Meridian. Open **Range → Cloudline** or find it in **HexOS**. Investigate a crew manifest exposure and restore chart deliveries in four weather flights. Earn a winged Flight suit for your operator.
 
@@ -64,6 +66,36 @@ The lessons are written in our own words and checked against public sources, inc
 **Contracts unlock as you solve them.** A chapter stays locked until you have cleared the ones it builds on, so the difficulty ramps up instead of dropping you in at the deep end. The money you earn buys **upgrades** that change how you play — faster run speeds, analysts who raise every fee, a free first hint — and **office decor** you can customise. A six-part training record (Coding, Networks, Defence, Attack, Response, Engineering) fills in as you solve the contracts in each area.
 
 **The client networks are simulated.** HexCode also lets you check files you choose on your own device. These files stay local and their contents are left out of saved games. Use the skills only on systems you own or have written permission to test.
+
+## Turnstile
+
+<p>
+  <img src="docs/screenshots/turnstile-pier.png" width="245" alt="The festival pier at sunset with a ferry, Ferris wheel and closed gates.">
+  <img src="docs/screenshots/turnstile-code.png" width="245" alt="The ticket reissue function with touch controls for editing the condition.">
+  <img src="docs/screenshots/turnstile-finale.png" width="245" alt="Fireworks over the open gates after all 64 ticket reissue checks pass.">
+</p>
+
+*Example profile at the start of the campaign, reviewing the final change and wearing the [Prism shades](docs/screenshots/turnstile-shades.png) after release.*
+
+A passenger needs a receipt and a crew member needs to check a boarding pass. How do you keep the booking private while letting both do their jobs?
+
+1. Read the change request in **Code**. Run the old version to see a failed check. Type the condition that follows `return` or build it with the field buttons. Use **What the server checks** for definitions.
+2. In **Tests**, set the switches and predict **Allow** or **Deny**. Save at least one case where the old version disagrees with the requirements. You can save eight cases per job. A new prediction for the same inputs replaces the old one.
+3. **Run** checks every combination of the supplied facts. Compare your prediction, the draft and the previous version. Change the code or correct your test, then run again. Ship when all checks and predictions agree and a test catches the old mistake.
+
+Earn one star for shipping, a second for testing both outcomes and a third for a pair where changing exactly one switch changes the decision. The five releases pay **$1,200** in first-time fees and offer **15 stars**. Completing all five unlocks **Prism shades**. Replaying the last release switches which group lost ticket reissue access. Best scores and unlocked gear persist.
+
+### Take your tests home
+
+Use **Kit** to download `test_booking.py`. From the download folder, run it with Python 3.8 or newer.
+
+```sh
+python test_booking.py
+```
+
+The file contains your editable function, your saved tests and the release requirements. Try it before and after repairing a draft. A failing test shows which inputs to investigate. HexOS Files also includes numbered copies after you run the checks.
+
+The game uses a small Python expression interpreter. The exported file runs with the standard library. All inputs represent decisions from a simulated server. No account, booking system or internet connection is needed. See [the curriculum and OWASP references](CURRICULUM.md#turnstile) for what the exercise covers.
 
 ## Undercurrent
 
@@ -182,6 +214,7 @@ Use **Goals → Track at HQ** to follow a reward. Existing campaign progress cou
 | Beacon fox | Five Beacon Station shifts |
 | Flight suit | Four Cloudline flights |
 | Moon jelly | Five Undercurrent reports |
+| Prism shades | Five Turnstile releases |
 
 **Kit** upgrades are permanent and work with any appearance. The comms pack costs $250. The signal array costs $500 after all four identity reviews. The relay core costs $850 after all six network shifts. Buy them in sequence. Each level adds $5 to correct On call responses, up to $15 extra per correct handoff. Every learning exercise is available without buying gear.
 
@@ -387,6 +420,7 @@ It then opens full screen and works without a connection.
 | Beacon Station shifts, consoles, scene and local review | `labs/station.js`, `js/station.js`, `js/station-ui.js`, `js/station-art.js`, `js/station-export.js` |
 | Cloudline flights, policy tests, rooftop scene and Python exercise | `labs/cloud.js`, `js/cloud.js`, `js/cloud-ui.js`, `js/cloud-art.js`, `js/cloud-export.js` |
 | Undercurrent bulletins, evidence, subsea scene and handoffs | `labs/intel.js`, `js/intel.js`, `js/intel-ui.js`, `js/intel-art.js`, `js/intel-export.js` |
+| Turnstile booking policies, player tests, festival pier and Python export | `labs/turnstile.js`, `js/turnstile.js`, `js/turnstile-ui.js`, `js/turnstile-art.js`, `js/turnstile-export.js` |
 | Port Meridian clients, dispatches and exercises | `labs/harbour.js`, `labs/districts.js` |
 | On-call incidents, calendar, company, files and terminal | `js/operations.js`, `js/operations-ui.js` |
 | HexOS screens, city graphics, rule execution and Python downloads | `js/hexos.js`, `js/skyline.js`, `js/harbour.js` |

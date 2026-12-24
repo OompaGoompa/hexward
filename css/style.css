@@ -586,6 +586,32 @@ pre.code.given { border-left-color: var(--line); padding-top: 8px; padding-botto
   .iam-tabs button, .op-slots button, .op-choices button { font-size:12px; }
   .op-card small { font-size:12px; }
 }
+/* Turnstile · ferry booking code review */
+.ts-launch { background:#4c2448; border-color:#ff94bf; }
+.ts-launch b, .ts-launch .hx-arrow { color:#ffbad8; }
+#ts-pier { width:calc(100% + 32px); margin-inline:-16px; }
+.ts-tabs button { min-height:44px; font-size:clamp(11px,3.45vw,14px); }
+.ts-tabs button[aria-pressed=true] { background:#573552; border-bottom:3px solid #ff9bc9; }
+.ts-panel { background:#302f50; border-left:4px solid #ff93bd; }
+.ts-list { display:grid; gap:7px; }
+.ts-list .hx-entry > span:last-child { flex:none; color:#ffdc8d; }
+.ts-panel, .ts-editor, .ts-case, .ts-guide { font-size:14px; overflow-wrap:anywhere; }
+.ts-editor, .ts-case { background:#09192b; }
+.ts-editor code, .ts-editor label { color:#8ce4ff; white-space:pre-wrap; }
+.ts-editor .ts-warn, .ts-warn { color:#ffaaa8; }
+.ts-good { color:#88f3c1; }
+.ts-keys, .ts-facts { display:flex; flex-wrap:wrap; gap:6px; }
+.ts-keys button { min-height:44px; background:#233f58; color:#f1efff; font-size:14px; padding:5px 9px; flex:auto; min-width:40px; }
+.ts-keys button:active { background:#594076; }
+#ts-line { width:100%; padding:10px; resize:vertical; font:16px/22px var(--mono); color:#a1ffd2; background:#0d2435; border:1px solid #448097; }
+.ts-two { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.ts-list [data-ts-bit] { display:flex; justify-content:space-between; align-items:center; gap:7px; background:#24304a; padding:9px; text-align:left; border-left:3px solid #71819c; }
+.ts-list [data-ts-bit][aria-pressed=true] { border-color:#88ebc2; background:#174658; }
+.ts-list [data-ts-bit] small { display:block; color:#bee2ef; }
+.ts-guide .cmd, .ts-panel .cmd { white-space:pre-wrap; overflow-wrap:anywhere; font-size:13px; }
+.ts-case { padding:12px; display:grid; gap:8px; margin-top:6px; }
+.ts-facts span { background:#432e42; color:#ffd1dc; padding:4px; font-size:12px; }
+.ts-facts .ts-on { background:#174759; color:#a2fadd; }
 /* Undercurrent · the pin tray stays visible while comparing records. */
 .uc-launch { background:#163e53; border-color:#71ffec; }
 .uc-launch b, .uc-launch .hx-arrow, .uc-good { color:#7af9e0; }

@@ -804,6 +804,53 @@
     say(!invalid.runs[0].linked&&!invalid.runs[0].signed&&I.normalize().runs.length===5,'invalid pins cannot restore a signed report and old saves load');
   }
 
+  // Turnstile · changes must satisfy the specification and player tests.
+  {
+    const T=Turnstile,g={turnstile:T.fresh(),operator:Operator.fresh(),credits:0};
+    const restore=()=>T.normalize(JSON.parse(JSON.stringify(g.turnstile)));
+    const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+    const lines=['current and signed_in','owner and session_ok','session_ok and (owner or crew and assigned)',
+      'session_ok and owner and post and csrf_ok','(owner or crew and assigned) and csrf_ok and post and session_ok'];
+    say(!T.available(g.turnstile,1)&&!T.ship(g,1)&&!Operator.equip(g,'gear',6),'Later releases and Prism shades start locked');
+    const trial=T.start(0);
+    for(const bad of ['','unknown','current()','True or signed_in()','current\npass','return True','current or 1','current; True','current and (']){
+      T.edit(trial,bad);
+      say(!!T.run(trial).error&&!TurnstileExport.python(trial),'Invalid booking expression stays out of Python exports · '+bad);
+    }
+    T.releases.forEach((c,i)=>{
+      const check=(ok,note)=>say(ok,c.title+' · '+note);
+      const r=g.turnstile.runs[i],yes=[3,3,13,15,61][i],no=[1,1,5,7,53][i];
+      const baseline=T.run(r);
+      check(!baseline.pass&&!baseline.ready&&!T.ship(g,i),'previous version needs a repair');
+      check(baseline.rows.length===[4,4,16,16,64][i]&&baseline.rows.filter(x=>x.expected).length===[1,1,5,1,5][i],'every combination of trusted facts');
+      check(!T.record(r,-1,true)&&!T.record(r,T.size(r),false)&&!T.record(r,0,1)&&!T.edit(r,'a'.repeat(181)),'bounded tests and code');
+      check(T.edit(r,lines[i])&&!r.ran&&T.run(r).pass&&!T.ship(g,i),'passing code alone needs a regression test');
+      check(T.record(r,yes,true)&&T.record(r,no,true)&&!r.ran&&T.run(r).mistakes.length===1&&!T.ship(g,i),'incorrect predictions block shipping');
+      check(T.record(r,no,false)&&r.tests.length===2&&T.select(r,no)&&same(restore(),g.turnstile),'editing a prediction preserves draft and switches');
+      const result=T.run(r);
+      check(result.ready&&result.score===3&&result.caught&&result.boundary,'player tests catch the previous mistake and isolate one fact');
+      check(T.remove(r,no)&&!T.ship(g,i)&&T.record(r,no,false)&&T.run(r).ready,'removal invalidates the last run');
+      check(T.edit(r,'True')&&!T.ship(g,i)&&!T.run(r).pass&&T.edit(r,lines[i])&&T.run(r).ready,'changed code must be checked again');
+      const script=TurnstileExport.python(r);
+      check(script.includes('return '+lines[i])&&script.includes('def test_my_case_'+no+'(')&&script.includes('unittest.TestCase'),'export includes the repair and saved tests');
+      const out=T.ship(g,i);
+      check(out?.pay===c.pay&&out.score===3&&!T.ship(g,i)&&!T.edit(r,'False')&&!T.remove(r,no)&&same(restore(),g.turnstile),'single release fee and read-only restore');
+    });
+    say(T.stars(g.turnstile)===15&&g.credits===1200&&Operator.equip(g,'gear',6),'Full pier pays $1200 and unlocks Prism shades');
+    const old=g.turnstile.runs[4].code;
+    T.replay(g.turnstile,4);
+    const finale=g.turnstile.runs[4];
+    T.edit(finale,old);T.record(finale,51,true);
+    say(T.run(finale).score===1&&T.ship(g,4)?.pay===0&&g.turnstile.best[4]===3&&Operator.option(g,'gear',6).unlocked,'alternate reissue regression and retained reward');
+    const extra=T.start(1);T.edit(extra,lines[1]);T.record(extra,0,false);T.record(extra,3,true);
+    say(T.run(extra).score===2,'two opposite decisions without a single-switch comparison');
+    const full=T.start(4);
+    for(let n=0;n<8;n++)T.record(full,n,false);
+    say(!T.record(full,8,true)&&T.record(full,0,true)&&full.tests.length===8,'eight tests with replacement');
+    const corrupt=T.normalize({best:[3],runs:[{code:'invalid()',mask:-1,ran:true,shipped:true,tests:[null]}]});
+    say(!corrupt.runs[0].shipped&&!corrupt.runs[0].ran&&T.normalize().runs.length===5,'bad drafts cannot be marked shipped on import');
+  }
+
   say(SOURCES.length > 5 && SOURCES.every(x => x.length === 3 && /^https:\/\//.test(x[2])), 'sources have a name, a reason and a secure address');
   const h = document.createElement('h2'); h.textContent = R.fail.length ? `${R.fail.length} FAILED` : `All ${R.pass} tests passed`; h.className = R.fail.length ? 'no' : 'ok'; out.prepend(h);
 })();

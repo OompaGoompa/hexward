@@ -73,6 +73,26 @@ Correct decisions earn $55 plus $5 per field kit level. Other decisions earn $12
 
 The exported scripts read [JSON](https://docs.python.org/3/library/json.html) records. The browser evaluates a bounded Python condition in the game interpreter. The downloaded version wraps that condition in a standalone Python function.
 
+## Turnstile
+
+At Gull Point the ferry booking team is preparing for a festival. Each change starts with a short Python decision function and a written requirement. Ask learners to run the opening draft, explain one incorrect decision, write a test that catches it and repair the function.
+
+| Release | Discussion prompt | Checks |
+| --- | --- | --- |
+| Closing time | A traveller previously signed in. What else must the server know before opening the account? Compare a current session with one that expired or ended at logout. | 4 |
+| Private receipt | A closed page protects privacy but prevents every legitimate receipt download. Keep the same session and change only the owner relationship. Which result should change? | 4 |
+| At the gate | Why does the crew role need a sailing assignment? Verify that the owner and crew paths both require a valid session. | 16 |
+| Change of plans | The app accepts owner cancellations via POST. What independent evidence must its framework check before allowing the change? | 16 |
+| Festival express | Ticket reissue permits both owners and assigned crew. Predict what happens if the session, method or forgery protection check fails on either route. Replay to start with the other route missing. | 64 |
+
+**Regression exercise.** Each saved test specifies inputs and an expected Boolean. The game checks predictions against the release brief independently of the draft, then checks the draft against every combination. Ask for one example the old version fails and two cases with opposite outcomes that differ by exactly one input. For example, keep a current session fixed and change receipt ownership. A player can revise predictions without losing stars.
+
+**Python practical.** In **Kit**, save a draft before and after repair. Compare the failing inputs with the player’s tests using `python test_booking.py`. The file uses [Python’s unittest](https://docs.python.org/3/library/unittest.html) to check the complete table and each saved example. Change the decision function in a local copy. Which test catches a regression first?
+
+**What the simulation assumes.** In these functions, the inputs stand for server decisions. The game does not implement sign-in, a session store, token verification, routing or a database. Real systems must derive the facts on the server and apply the checks on each request. The test table covers the listed Boolean combinations only. Integration testing is still needed to verify how these values are obtained and used.
+
+**References.** OWASP’s [Session Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html) covers server-side expiry and logout. Its [Authorization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) covers object permissions, default denial and automated tests. Its [CSRF Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html) covers framework protection, request methods and validation for state changes. The festival’s particular role assignments and POST-only policy belong to the exercise.
+
 ## Undercurrent
 
 Give the learner the bulletin and nine local records from **Kit**. Ask them to separate three questions. Did the reported value occur on the assigned device during this watch? What does another source add? Who may receive the resulting handoff?

@@ -160,6 +160,9 @@ window.PYTHON = [
 /* Where the lessons come from: [name, what it shaped, address]. Hexward explains everything in its own words
    and is not connected with, or approved by, any of them. */
 window.SOURCES = [
+  ['OWASP Session Management', 'Session expiry and logout in Turnstile.', 'https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html'],
+  ['OWASP Authorization', 'Server checks and regression tests for each booking.', 'https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html'],
+  ['OWASP CSRF Prevention', 'Protecting state changes in Turnstile.', 'https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html'],
   ['RFC 9424', 'Indicator context, false positives and expiry in Undercurrent.', 'https://www.rfc-editor.org/rfc/rfc9424.html'],
   ['FIRST TLP 2.0', 'Sharing boundaries for threat reports.', 'https://www.first.org/tlp/'],
   ['NIST SP 800-150', 'Planning threat information sharing.', 'https://csrc.nist.gov/pubs/sp/800/150/final'],

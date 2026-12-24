@@ -9,12 +9,13 @@ window.Operator = (function () {
     hair:items('Midnight','Chestnut','Copper','Silver','Ocean','Berry'),
     jacket:[...items('Hoodie','Bomber'),{name:'Long coat',price:180},{name:'Storm shell',goal:'yard'},{name:'Response suit',goal:'soc'},{name:'Flight suit',goal:'cloud'}],
     dye:[...items('Lagoon','Sunset','Iris','Cobalt'),{name:'Gold',price:120},{name:'Aurora',goal:'academy'}],
-    gear:[...items('None','Frames','Headset'),{name:'Visor',price:200},{name:'Key lens',goal:'identity'},{name:'Crown',goal:'master'}],
+    gear:[...items('None','Frames','Headset'),{name:'Visor',price:200},{name:'Key lens',goal:'identity'},{name:'Crown',goal:'master'},{name:'Prism shades',goal:'turnstile'}],
     buddy:[...items('Solo'),{name:'Bit drone',price:250},{name:'Orbit cat',goal:'works'},{name:'Echo bot',goal:'air'},{name:'Beacon fox',goal:'station'},{name:'Moon jelly',goal:'intel'}]
   };
   const names={skin:'Skin',cut:'Style',hair:'Hair dye',jacket:'Outfit',dye:'Colour',gear:'Gear',buddy:'Buddy'};
   const goals={
     identity:{label:'Access Desk reviews',max:4,read:g=>g.identity.best.filter(Boolean).length},
+    turnstile:{label:'Turnstile releases',max:5,read:g=>Turnstile.count(g.turnstile)},
     intel:{label:'Undercurrent reports',max:5,read:g=>Intel.count(g.intel)},
     cloud:{label:'Cloudline flights',max:4,read:g=>Cloud.count(g.cloud)},
     station:{label:'Beacon Station shifts',max:5,read:g=>Station.count(g.station)},

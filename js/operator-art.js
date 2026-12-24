@@ -76,6 +76,13 @@ window.OperatorArt = (function () {
     if(a===3) {r(ink,10,13,20,6);r(dark,11,14,18,4);r(glow,12,14,16,2);r(pale,14,14,4,1);r(glow,20,16,4,1);}
     if(a===4) {r(ink,21,13,10,6);r('#9b6831',22,14,8,4);r('#ffdc62',22,14,4,4);r(ink,23,15,2,2);r('#ffdc62',26,15,5,2);r(pale,22,14,1,1);}
     if(a===5) {r(ink,10,4,20,5);r('#ed9828',11,5,18,3);for(let k=0;k<3;k++){r(ink,10+k*8,1,4,6);r('#ffe577',11+k*8,2,2,5);}r(glow,19,5,2,2);}
+    if(a===6) {
+      r(ink,7,13,26,3);pair(ink,9,15,11,5);pair(ink,11,20,7,1);
+      for(let n=0;n<4;n++)pair(['#ff77ce','#c87aff','#6779ec','#4be4f7'][n],10,15+n,9,1);
+      r(ink,19,16,2,4);pair(pale,11,15,2,2);pair(pale,13,17,1,1);
+      const glint=Math.floor(time/210)%22;
+      if(glint<7)pair(pale,12+glint,15,1,1);
+    }
     if (buddy && look.buddy) {
       x.translate(0,Math.round(Math.sin(time/300)*1.5));
       const k=look.buddy;
