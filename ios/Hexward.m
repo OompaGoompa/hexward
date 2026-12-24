@@ -18,13 +18,13 @@
 - (void)scene:(UIScene *)scene willConnectToSession:(UISceneSession *)session options:(UISceneConnectionOptions *)options {
     if (![scene isKindOfClass:[UIWindowScene class]]) return;
     self.window = [[UIWindow alloc] initWithWindowScene:(UIWindowScene *)scene];
-    self.window.overrideUserInterfaceStyle = 2;
+    self.window.overrideUserInterfaceStyle = UIUserInterfaceStyleDark;
     UIViewController *root = [[UIViewController alloc] init];
     self.window.rootViewController = root;
     root.view.backgroundColor = [UIColor colorWithRed:0.047 green:0.094 blue:0.149 alpha:1.0];
     self.status = [[UILabel alloc] initWithFrame:root.view.bounds];
-    self.status.autoresizingMask = 18; // Flexible width and height
-    self.status.textAlignment = 1; // Center
+    self.status.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
+    self.status.textAlignment = NSTextAlignmentCenter;
     self.status.numberOfLines = 0;
     self.status.textColor = [UIColor colorWithRed:0.38 green:1 blue:0.79 alpha:1];
     self.status.text = @"HEXWARD  /  421\nOpening game…";
@@ -41,7 +41,7 @@
     self.game = game;
     game.autoresizingMask = 18;
     game.navigationDelegate = self;
-    game.scrollView.contentInsetAdjustmentBehavior = 2;
+    game.scrollView.contentInsetAdjustmentBehavior = UIScrollViewContentInsetAdjustmentNever;
     game.scrollView.bounces = NO;
     game.opaque = NO;
     game.backgroundColor = [UIColor colorWithRed:0.047 green:0.094 blue:0.149 alpha:1.0];
