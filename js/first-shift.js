@@ -76,18 +76,18 @@ window.FirstShiftUI = function(A, go, job) {
       num=3;
       body=`<h2>Pip unlocked!</h2>
         <canvas class="first-duo" width="128" height="60" role="img" aria-label="Preview of you and Pip above Port Meridian"></canvas>
-        <p><b>Jobs</b> are coding contracts. Start with <b>Names</b> to open three practice doors. Tap <b>Next</b> through Learn, then <b>Do → Code → Run</b>. Debrief explains the result.</p>
+        <p><b>Names</b> is your first coding lesson. Tap <b>Next</b> to read each example, then <b>Start</b> to see your task. Edit the code to open all three doors.</p>
         <p>Earn the <b>Pulse jacket</b> at one contract and <b>Afterglow</b> at three. Equip them from your portrait at HQ.</p>
         <button class="btn" data-first="equip">Equip Pip &amp; open Names</button>
         <button class="btn alt" data-first="finish">Keep my look · HQ</button>`;
     }else if(stage==='jobs'){
       num=3;next='jobs';
-      body=`<h2>Verified with Mira</h2><p>“That was me on a loaner.” A new device was a clue, not proof. You checked before locking her out.</p><p>Tap <b>Jobs</b> to meet your new buddy and choose your first contract.</p>`;
+      body=`<h2>Verified with Mira</h2><p>Mira confirms she borrowed Tablet 7. You checked the unusual sign-in by calling a number you already trusted.</p><p>Open <b>Jobs</b> to equip Pip and start Boot Camp.</p>`;
     }else if(place==='range' && stage==='verify'){
       num=2;
       body=`<h2>Is it really Mira?</h2><p>The sign-in worked, but this is the first time we’ve seen this tablet. How would you check?</p>
-        <button class="evidence" data-first="reply">Ask in the new session</button>
-        <button class="evidence" data-first="confirm">Call Mira on her staff directory number</button>
+        <button class="evidence" data-first="reply">Send a message to the tablet</button>
+        <button class="evidence" data-first="confirm">Call Mira using the number in the staff directory</button>
         <p class="first-tip" role="status"></p>`;
     }else if(place==='range'){
       num=2;
@@ -97,8 +97,8 @@ window.FirstShiftUI = function(A, go, job) {
     }else{
       next='range';
       body=`<h2>${stage==='hq'?'Welcome, '+esc(A.G.name):'Resume your investigation'}</h2>
-        <p>This is <b>HQ</b>, your company’s home. Tap your portrait to change gear or <b>Free Roam</b> to walk the city.</p>
-        <p>Check a sign-in for Mira to unlock <b>Pip</b>, the flying terminal. Tap <b>Range</b> below.</p>
+        <p><b>HQ</b> is your home base. Scroll down to change your outfit or explore the city in <b>Free Roam</b>.</p>
+        <p>Check a sign-in for Mira to unlock <b>Pip</b>, the flying terminal. Tap <b>Open Range</b> to begin.</p>
         <details><summary>What are the other tabs?</summary>
           <p><b>Jobs</b> teach coding and pay credits. Spend them in <b>Shop</b> on equipment, staff and outfits.</p>
           <p>Look up unfamiliar terms in <b>Manual</b>. Open <b>Record</b> to check your stars or copy a save backup.</p>

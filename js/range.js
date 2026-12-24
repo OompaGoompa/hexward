@@ -11,7 +11,7 @@ window.RangeUI = function (A) {
   /* ---------- the list ---------- */
   function range() {
     const S = A.G.shift, nx = next();
-    A.show('range', `${A.guide.panel('range')}<p>A pretend network with real commands. Every machine here is made up, so you cannot hurt anyone. You can still break the rules, so read the scope first.</p>
+    A.show('range', `${A.guide.panel('range')}<p>Practise on a simulated network. Choose <b>Night shift</b> to review alerts or scroll to <b>Hands-on labs</b> to type commands. Each lab lists what you have permission to do.</p>
       ${shiftBox(S)}
       <button class="hx-launch ug-launch" data-ug="base">${spr('chip')}<span><b class="px">Underground</b><small>Platform 09 · Defensive league</small></span><span class="hx-arrow">→</span></button>
       <button class="hx-launch rm-launch" data-roam="play">${spr('user')}<span><b class="px">Free Roam</b><small>Walk the streets · Collect field equipment</small></span><span class="hx-arrow">→</span></button>
@@ -28,11 +28,11 @@ window.RangeUI = function (A) {
       <section class="box"><h2>Incident Files</h2><p class="cap">Follow connected alerts and verify recovery for Fernhill Dental.</p><button type="button" class="btn alt" data-go="incidents">Open Incident Files</button></section>
       <h2 class="tier">Hands-on labs</h2>
       <div style="display:grid;gap:8px">${LABS.map(l => { const o = open(l); return `<button type="button" class="lab${l === nx ? ' next' : ''}" ${o ? `data-lab="${l.id}"` : 'disabled'} aria-label="${esc(l.name)}, ${l.side}, ${o ? stars(l.id).filter(Boolean).length + ' of 3 stars' : 'locked'}">${spr(o ? l.sprite : 'lock')}<span class="grow"><b class="px">${esc(l.name)}</b><span class="sub">${l.side}. ${esc(l.client)}</span></span><span class="end"><span class="s stars">${starHTML(l.id)}</span><span class="coin">$${pay(l)}</span></span></button>`; }).join('')}</div>
-      <p class="cap">Three stars each: finish it, finish it without being shown a command, and get the report right.</p>`, 'The Range');
+      <p class="cap">Earn one star for finishing the lab, one for finishing without using Show me and one for a perfect report. You can use Hint without losing a star.</p>`, 'The Range');
     A.guide.paint();
   }
   function shiftBox(S) {
-    return `<section class="box"><div class="row" style="gap:14px;align-items:flex-start">${spr('cafe')}<div class="grow"><h2>Night shift</h2><p class="cap">${S.n ? `Level ${S.lvl}. ${S.n} shift${S.n > 1 ? 's' : ''} worked, best ${S.best} of 10.` : 'Ten alarms. Some are attacks and some are nothing. You decide.'}</p></div></div><div class="row"><button type="button" class="btn" data-shift="calm">Calm shift</button><button type="button" class="btn alt" data-shift="rush">Rush, double pay</button></div></section>`;
+    return `<section class="box"><div class="row" style="gap:14px;align-items:flex-start">${spr('cafe')}<div class="grow"><h2>Night shift</h2><p class="cap">${S.n ? `Level ${S.lvl}. ${S.n} shift${S.n > 1 ? 's' : ''} worked, best ${S.best} of 10.` : 'Review 10 alerts. Calm has no timer. Rush gives you less time and pays more for each correct answer.'}</p></div></div><div class="row"><button type="button" class="btn" data-shift="calm">Calm · Untimed</button><button type="button" class="btn alt" data-shift="rush">Rush · Timed</button></div></section>`;
   }
 
   /* ---------- a lab ---------- */
@@ -77,16 +77,16 @@ window.RangeUI = function (A) {
 
     function start() {
       run = new LabRun(l, dice()); home = run.sh.s.h; tips = 0; shown = false; over = false; hist = -1; term.innerHTML = ''; ci.value = ''; scene.set(Object.assign(layout(run, home), { bot: { x: 14, y: 14 } }), 4); map(); goal(); keys();
-      put('dim', 'Practice shell. Type help for the commands you need here.'); down();
+      put('dim', 'Type help and tap Run to list commands.' + (tap ? ' Tap Done to hide the keyboard and see the map.' : '')); down();
     }
-    const brief = first => { const s = sheet('', `<h2>${first ? esc(l.name) : 'Scope'}</h2>${first ? `<p>${mark(l.story)}</p>` : ''}<div class="hint"><b>What you may touch.</b> ${esc(run.scope)}</div><button type="button" class="btn" data-x>${first ? 'Connect' : 'Back to work'}</button>`); s.querySelector('[data-x]').addEventListener('click', () => { if (!tap) ci.focus(); }); };
+    const brief = first => { const s = sheet('', `<h2>${first ? esc(l.name) : 'Scope'}</h2>${first ? `<p>${mark(l.story)}</p>` : ''}<div class="hint"><b>Scope · What you can do</b><br>${esc(run.scope)}</div><button type="button" class="btn" data-x>${first ? 'Start lab' : 'Return to lab'}</button>`); s.querySelector('[data-x]').addEventListener('click', () => { if (!tap) ci.focus(); }); };
 
     /* command line */
     const ins = s => { const p = ci.selectionStart === null ? ci.value.length : ci.selectionStart, before = ci.value.slice(0, p), gap = before && !/[\s/=:@"'|>$-]$/.test(before) && !/^[\s|/.,"'*=:-]/.test(s) ? ' ' : ''; ci.setRangeText(gap + s, p, ci.selectionEnd === null ? p : ci.selectionEnd, 'end'); if (!tap) ci.focus(); ci.scrollLeft = ci.scrollWidth; };
     const recall = d => { const H = run.sh.hist; if (!H.length) return; hist = Math.max(-1, Math.min(H.length - 1, hist + d)); ci.value = hist < 0 ? '' : H[H.length - 1 - hist]; ci.setSelectionRange(ci.value.length, ci.value.length); };
     const tab = () => { if (run.sh.ask) return; const [v, c] = run.sh.complete(ci.value); ci.value = v; ci.setSelectionRange(v.length, v.length); if (c.length) { put('out', c.slice(0, 40).map(tk).join('  ')); down(); } };
     function keys() {
-      const K = [['tab', 'T', 'Finish the word'], ['\u2191', 'P', 'Last command']].map(k => [k[0], k[1], k[2], '']).concat(l.cmds.map(c => [c, 'c:' + c, '', 't']), ['|', '-', '/', '.', '"', "'", '*', '>', '~', '$', ':', '@', '&&'].map(c => [c, 'c:' + (c === '|' || c === '&&' || c === '>' ? ` ${c} ` : c), '', '']), [['\u2193', 'N', 'Next command', ''], ['clear', 'C', 'Clear the line', '']]); if (tap) K.unshift(['\u2193kb', 'H', 'Hide keyboard', '']);
+      const K = [['tab', 'T', 'Finish the word'], ['\u2191', 'P', 'Last command']].map(k => [k[0], k[1], k[2], '']).concat(l.cmds.map(c => [c, 'c:' + c, '', 't']), ['|', '-', '/', '.', '"', "'", '*', '>', '~', '$', ':', '@', '&&'].map(c => [c, 'c:' + (c === '|' || c === '&&' || c === '>' ? ` ${c} ` : c), '', '']), [['\u2193', 'N', 'Next command', ''], ['clear', 'C', 'Clear the line', '']]); if (tap) K.unshift(['Done', 'H', 'Done typing', '']);
       $('#keys').innerHTML = K.map(k => `<button type="button" class="${k[3]}" data-k="${esc(k[1])}"${k[2] ? ` aria-label="${k[2]}"` : ''}>${esc(k[0])}</button>`).join('');
     }
     $('#keys').addEventListener('mousedown', e => e.preventDefault()); $('#keys').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return; const k = b.dataset.k; beep('tap'); if (k === 'H') ci.blur(); else if (k === 'T') tab(); else if (k === 'P') recall(1); else if (k === 'N') recall(-1); else if (k === 'C') { ci.value = ''; hist = -1; } else { const s = k.slice(2); ins(l.cmds.includes(s) ? s + ' ' : s); } });
@@ -107,14 +107,14 @@ window.RangeUI = function (A) {
     }
     async function animate(ids, fresh, moved) { const me = ++busy, nap = ms => new Promise(r => setTimeout(r, still() ? 0 : ms)); for (const i of fresh) { if (me !== busy) return; scene.play({ t: 'zap', id: i, c: 'mint' }); scene.play({ t: 'say', id: i, text: 'FOUND', c: 'mint' }); await nap(90); } for (const i of ids) { if (me !== busy) return; scene.play({ t: 'zap', id: i, c: 'yellow' }); await nap(110); } const now = scene.get(key(hostNow())), who = run.sh.s.u.toUpperCase(); if (moved && me === busy && now && now.label !== who) scene.play({ t: 'say', id: key(hostNow()), text: who, c: 'yellow' }); }
 
-    $('#tip').onclick = () => { const s = l.steps[run.step]; if (!s) return; beep('tap'); if (!tips) { tips = 1; say('tipp', `<b>Hint.</b> ${mark(s.tip)}`); } else { shown = true; const C = run.cmd(); say('tipp', `<b>One way to do it.</b> Tap to use it, then press Run.${C.map(c => `<br><span class="tk" data-full data-tk="${esc(c)}">${esc(c)}</span>`).join('')}`); } goal(); down(); };
+    $('#tip').onclick = () => { const s = l.steps[run.step]; if (!s) return; beep('tap'); if (!tips) { tips = 1; say('tipp', `<b>Hint.</b> ${mark(s.tip)}`); } else { shown = true; const C = run.cmd(); say('tipp', `<b>Example command</b> Tap a command to copy it into the input field. Then tap Run.${C.map(c => `<br><span class="tk" data-full data-tk="${esc(c)}">${esc(c)}</span>`).join('')}`); } goal(); down(); };
     $('#scope').onclick = () => brief(false);
     $('#sc').addEventListener('click', e => { const r = e.currentTarget.getBoundingClientRect(), k = Math.min(r.width / Eng.W, r.height / Eng.H), h = scene.hit((e.clientX - r.left - (r.width - Eng.W * k) / 2) / k, (e.clientY - r.top - (r.height - Eng.H * k) / 2) / k), b = $('#info'); if (!h || !h.info) { b.hidden = true; scene.sel = null; return; } scene.sel = h.id; b.hidden = false; b.innerHTML = Object.keys(h.info).map(q => `<div><span>${esc(q.replace(/_/g, ' '))}:</span> ${esc(h.info[q])}</div>`).join(''); beep('tap'); });
     $('#info').onclick = () => { $('#info').hidden = true; scene.sel = null; };
 
     function win() {
       const d = A.G.labs[l.id] = Object.assign({ a: false, b: false, c: false, first: null, when: '' }, A.G.labs[l.id]); let earn = 0; if (!d.a) { earn += pay(l); d.when = today(); } if (!shown && !d.b) { d.b = true; earn += 40; } d.a = true; A.G.credits += earn; A.save(); beep('good');
-      const s = sheet('good', `<h2>Lab complete</h2><div class="stars" aria-label="${stars(l.id).filter(Boolean).length} of 3 stars">${starHTML(l.id)}</div><p>${mark(l.win)}</p>${shown ? '<p class="cap">You were shown a command. Finish it again without that for the second star.</p>' : ''}${earn ? `<div class="coin">+$${earn}</div>` : ''}<div class="row"><button type="button" class="btn" id="rep">Write the report</button><button type="button" class="btn alt" data-x>Look around</button></div>`); s.querySelector('#rep').onclick = () => report(l); s.querySelector('[data-x]').addEventListener('click', () => { over = false; $('#t').textContent = 'All done. Look around, or open the report.'; const b = $('#tip'); b.hidden = false; b.textContent = 'Report'; b.onclick = () => report(l); });
+      const s = sheet('good', `<h2>Lab complete</h2><div class="stars" aria-label="${stars(l.id).filter(Boolean).length} of 3 stars">${starHTML(l.id)}</div><p>${mark(l.win)}</p>${shown ? '<p class="cap">You used Show me. To earn the second star, replay the lab using only Hint.</p>' : ''}${earn ? `<div class="coin">+$${earn}</div>` : ''}<div class="row"><button type="button" class="btn" id="rep">Write the report</button><button type="button" class="btn alt" data-x>Look around</button></div>`); s.querySelector('#rep').onclick = () => report(l); s.querySelector('[data-x]').addEventListener('click', () => { over = false; $('#t').textContent = 'All done. Look around, or open the report.'; const b = $('#tip'); b.hidden = false; b.textContent = 'Report'; b.onclick = () => report(l); });
     }
     A.leave(() => { busy = -1; }); start(); brief(true);
   }
@@ -123,7 +123,7 @@ window.RangeUI = function (A) {
   function report(l) {
     A.begin(); const nx = next(); app.innerHTML = `<header class="bar"><button type="button" class="back" data-go="range" aria-label="Back to the Range">\u2190</button><div class="grow"><h1 style="font-size:16px;line-height:20px">Report: ${esc(l.name)}</h1><div class="sub">${esc(l.client)}</div></div></header><main class="scroll"><section class="box" id="quiz"></section><section class="box"><h2>In the real world</h2><p>${mark(l.real)}</p><p class="cap">Look up: ${esc(l.ref)}</p></section></main><div class="foot">${nx && nx !== l ? `<button type="button" class="btn" style="flex:1" data-lab="${nx.id}">Next: ${esc(nx.name)}</button>` : '<button type="button" class="btn" style="flex:1" data-go="range">Back to the Range</button>'}</div>`;
     A.quiz($('#quiz'), l.report, 'Question', ok => {
-      const d = A.G.labs[l.id], all = ok === l.report.length; let e = 0; if (d.first === null) d.first = ok; if (all && !d.c) { d.c = true; e = 40; A.G.credits += e; beep('good'); } A.save(); return `<h2>${ok} of ${l.report.length} right</h2><div class="stars">${starHTML(l.id)}</div><p>${all ? 'A clear report. The client can act on it.' : 'Have another go. You need them all for the star.'}</p>${e ? `<div class="coin">+$${e}</div>` : ''}`;
+      const d = A.G.labs[l.id], all = ok === l.report.length; let e = 0; if (d.first === null) d.first = ok; if (all && !d.c) { d.c = true; e = 40; A.G.credits += e; beep('good'); } A.save(); return `<h2>${ok} of ${l.report.length} right</h2><div class="stars">${starHTML(l.id)}</div><p>${all ? 'A clear report. The client can act on it.' : 'Tap Try again. Answer every question correctly to earn the report star.'}</p>${e ? `<div class="coin">+$${e}</div>` : ''}`;
     });
     if (l.id === 'R2') $('main').insertAdjacentHTML('beforeend', '<section class="box"><h2>Fernhill Dental called back</h2><p>Two staff sign-ins were flagged before reception opens. They want you on the case.</p><button type="button" class="btn" data-go="incidents">Open Incident Files</button></section>');
   }
@@ -133,11 +133,11 @@ window.RangeUI = function (A) {
     A.begin(); const S = A.G.shift, lvl = S.lvl, rush = mode === 'rush', Q = makeShift(dice(), lvl, 10), secs = [30, 26, 23, 20][lvl - 1], res = []; let i = 0, streak = 0, earn = 0, left = secs, tick = null, locked = false;
     app.innerHTML = `<header class="bar"><button type="button" class="back" data-go="range" aria-label="Leave the shift">\u2190</button><div class="grow"><h1 style="font-size:16px;line-height:20px">Night shift, level ${lvl}</h1><div class="sub" id="cnt"></div></div><div class="coin" id="pot">+$0</div></header>${rush ? '<div class="meter fuse" role="img" aria-label="Time left"><i id="fuse"></i></div>' : ''}<main class="scroll" id="body"></main><div class="foot" id="foot"></div>`;
     const stop = () => { clearInterval(tick); tick = null; }; A.leave(stop);
-    const NICE = { hit: 'Caught it', part: 'Right alarm, wrong clue', miss: 'You closed a real attack', false: 'False alarm', clear: 'Right, it is harmless', late: 'Too slow' };
+    const NICE = { hit: 'Caught it', part: 'You spotted the attack. Check the highlighted clue.', miss: 'Missed attack', false: 'False alarm', clear: 'Correct. This alert is harmless.', late: 'Time ran out' };
     function ask() {
       const a = Q[i]; locked = false; left = secs; $('#cnt').textContent = `Alert ${i + 1} of ${Q.length}${streak > 1 ? `, ${streak} in a row` : ''}`;
-      $('#body').innerHTML = `<section class="alert"><div class="row" style="gap:12px">${spr(a.sprite)}<h2>${esc(a.name)}</h2></div><div class="rows">${a.rows.map((r, k) => `<button type="button" class="arow" data-r="${k}"><span>${esc(r.k)}</span><b>${esc(r.v)}</b></button>`).join('')}</div></section><p class="cap" id="ask">Is it an attack? Tap the line that gives it away. If nothing is wrong, close it.</p><div id="why" role="status"></div>`; A.sprites($('#body')); $('#body').scrollTop = 0;
-      $('#foot').innerHTML = '<button type="button" class="btn alt" style="flex:1" id="ok">Harmless, close it</button>'; $('#ok').onclick = () => judge(-1); $('#body').querySelectorAll('[data-r]').forEach(b => { b.onclick = () => judge(+b.dataset.r); });
+      $('#body').innerHTML = `<section class="alert"><div class="row" style="gap:12px">${spr(a.sprite)}<h2>${esc(a.name)}</h2></div><div class="rows">${a.rows.map((r, k) => `<button type="button" class="arow" data-r="${k}"><span>${esc(r.k)}</span><b>${esc(r.v)}</b></button>`).join('')}</div></section><p class="cap" id="ask">Tap the row that shows evidence of an attack. If all rows look normal, tap Harmless.</p><div id="why" role="status"></div>`; A.sprites($('#body')); $('#body').scrollTop = 0;
+      $('#foot').innerHTML = '<button type="button" class="btn alt" style="flex:1" id="ok">Harmless</button>'; $('#ok').onclick = () => judge(-1); $('#body').querySelectorAll('[data-r]').forEach(b => { b.onclick = () => judge(+b.dataset.r); });
       if (rush) { const f = $('#fuse'), t0 = performance.now(); f.style.width = '100%'; stop(); tick = setInterval(() => { left = secs - (performance.now() - t0) / 1000; f.style.width = Math.max(0, left / secs * 100) + '%'; f.style.background = left < 6 ? 'var(--coral)' : ''; if (left <= 0) judge(null); }, 100); }
     }
     function judge(k) {

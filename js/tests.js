@@ -58,6 +58,16 @@
   const sorted = TERMS.map(t => t[0].toLowerCase()); say(TERMS.every(t => MISSIONS.some(m => m.id === t[2])) && new Set(sorted).size === sorted.length, 'manual terms point at real contracts, with no doubles');
   /* lesson examples: sample data must make them run */
   { const no = MISSIONS.flatMap(m => m.learn.map((c, i) => [m, c, i])).filter(([m, c]) => c.pre && (r => r.error || !r.show)(Eng.example(m, c))); say(!no.length, 'every lesson example with sample data runs and shows a result', no.map(([m, , i]) => m.id + ' card ' + i).join(', ')); }
+    const drills = MISSIONS.filter(m => m.ch === 8);
+  say(drills.map(m => m.id).join(',') === '1,2,3,4,5,6', 'Boot Camp presents six drills in sequence');
+  for (const m of drills) {
+    const examples = m.learn.filter(card => card.code);
+    say(examples.length > 0 && examples.every(card => {
+      const r = Eng.example(m, card);
+      return !r.error && r.show;
+    }), 'Boot Camp ' + m.id + ' examples run with a visible result');
+  }
+
   /* blocks: at most nine pieces, and in the right order they must solve the contract */
   { const P = Practice({ esc: x => x, beep: () => { }, paint: x => x }), no = MISSIONS.filter(m => { const b = P.cut(m.solution, 9); return b.length > 9 || b.length < 2 || !P.check(m, b).ok; }); say(!no.length, 'blocks builder works for every contract', no.map(m => m.id).join(', ')); }
   /* labs: playable from start to finish on many clients, and never solved before the player starts */

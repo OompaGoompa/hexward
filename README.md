@@ -1,6 +1,10 @@
 # Hexward
 
-[**Project roadmap**](ROADMAP.md) · Shipped through 4.2.2, First Shift.
+[**Project roadmap**](ROADMAP.md) · Shipped through 4.2.3.
+
+**4.2.3 · Boot Camp** guides you through six coding drills. Open **Jobs → 1**. Use **Next** to read the lesson and **Run** to try an example. Tap **Start** on the last card to see the task. You can also tap **Do** at any time to jump to it.
+
+In **Task**, read the steps and check the goals. Open **Code** to edit the starter program or choose **Use blocks** to arrange lines. Tap **Run** to test your work. If a goal is still open, **Hints** will help you decide what to change. After a successful run, tap **Debrief** for the quiz and the next drill.
 
 **4.2.2 · First Shift** lets you create an operator before opening your security company. Pick a skin tone, haircut, hair dye, jacket, colour and gear, or shuffle the free options. Follow Pip from HQ to the Range. Compare three sign-ins and decide how to check a new device with Mira. Open Jobs to equip Pip and start **Names**, the first coding lesson.
 

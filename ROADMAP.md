@@ -1,6 +1,6 @@
 # Hexward roadmap
 
-**Playable now · [4.2.2 First Shift](README.md)** · **Current focus · Playtesting**
+**Playable now · [4.2.3 Boot Camp](README.md)** · **Current focus · Playtesting**
 
 **The goal for 5.0** is to make Port Meridian feel like one city. A rule you tune below the tram tracks should affect which call wakes your crew. An upgrade you earn should give you a new way to help. When you leave a case, you should be able to explain what happened and reproduce the key finding with a real tool.
 
@@ -9,6 +9,8 @@
 [Getting started](README.md#run-it-on-your-computer) · [Curriculum and sources](CURRICULUM.md) · [Contributing](CONTRIBUTING.md)
 
 ## Playtest 4.2
+
+**Boot Camp · 4.2.3** gives each drill numbered instructions, examples you can edit and a direct path to the next lesson. Try the first drill on a small phone. Can you tell which lines to keep, where to type the new ones and how to check the doors?
 
 **First Shift · 4.2.2** adds character creation, a guided sign-in investigation and three early rewards. New players start at the creator. Returning players can start the tutorial from HQ or Manual without resetting progress. Can you tell which device needs a check, explain how you verified it and find your first coding contract?
 

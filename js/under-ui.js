@@ -34,9 +34,9 @@ window.UnderUI=function(A,helpers){
       ${scores(points)}<small>Story endings · ${[1,2,4,8].filter(v=>s.endings&v).length}/4</small>
       ${button('again','Next season') }<small>Keep your best reputation, equipment and decor. The current standings reset.</small>`:
       c?`<span class="ug-label">Round ${n+1}/3 · ${c.site}</span><h2>${c.title}</h2>
-        <p>${!n?'Take the service lift below the tram tracks. Kestrel and Lantern are waiting for a three-round detection contest.':c.intro}</p>
+        <p>${!n?'Compete against Kestrel and Lantern over three rounds. Build a rule that spots real incidents while keeping false alarms low.':c.intro}</p>
         ${button('match',s.desk.locked?'Resume replay':!n?'Enter the league':'Build your rule')}
-        <small>Two computer rivals. Same records. No time limit.</small>`:
+        <small>All three teams use the same records. Take as long as you need.</small>`:
       `<h2>${n===1?'A private invitation':'One last decision'}</h2>
         <p>${n===1?'Two captains offer to take you on their next job. Each has a different lead.':crew.captain+' has a clean summary ready. Share it with the league or take the last train alone?'}</p>
         ${button('match','Choose your path')}`;
@@ -58,9 +58,9 @@ window.UnderUI=function(A,helpers){
   function league(){
     const s=state();
     render('league',`<section class="box ug-panel"><h2>Season ${s.season} · ${s.results.length}/3</h2>${scores(U.board(s))}
-      <p>Start each heat with 100. Lose 15 per missed incident and 10 per false alarm. Each trace needs one decision. Only whether it fires affects the race.</p>
+      <p>Each round starts at 100 points. Miss a real incident and lose 15 points. Raise a false alarm and lose 10. Only the decision to alert counts toward your score.</p>
       <small>Best rep by round · ${s.best.join(' / ')}</small>
-      <p>+10 for the replay, +10 for scoring 80 or more, +10 for beating both rivals. Keep your best per round across seasons. Each first clear pays $400.</p>
+      <p>Earn 10 reputation points for finishing a round, 10 more for scoring at least 80, and 10 more for beating both rivals. Your best result for each round carries over to the next season. The first time you finish each round, you earn $400.</p>
       ${button('match','Play')}</section>
       ${U.teams.map(t=>`<section class="box ug-card"><h2 style="color:${t.colour}">${t.name} · ${t.captain}</h2>
         <p>“${t.line}”</p><small>${t.style} Both rivals follow all other settings in the brief.</small></section>`).join('')}
@@ -103,7 +103,7 @@ window.UnderUI=function(A,helpers){
     }).join('');
   }
   const kit=(n=-1)=>`<section class="box ug-card" data-ug-kit="${n}"><h2>Run it locally</h2>
-      <p>Save both files together. Run Python 3.8+ to compare your rule with the brief. The heat appears only after lock-in.</p>
+      <p>Save both files in one folder. In a terminal, open that folder and run the command below with Python 3.8 or later. The file includes practice data. Lock in your rule to include the competition data.</p>
       ${button('data','Save heat.json',true)}${button('python','Save league.py',true)}
       <code>python league.py heat.json</code>
       <small>Fictional logs. Rule order is grouping, unique IDs, window index (2, 5, 10), threshold minus two and live only. Options start at zero.</small></section>`;

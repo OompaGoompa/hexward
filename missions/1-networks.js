@@ -101,11 +101,11 @@
       { h: 'What if the answer is a lie?', p: 'If an attacker plants a false record in the cache, everyone who asks is sent to the wrong place. The address bar still shows the right name. This is **DNS poisoning** or **spoofing**.', art: [['laptop', 'BANK?'], ['>', ''], ['sign', 'POISONED', 'coral'], ['>', '', 'coral'], ['bug', 'FAKE SITE', 'coral']] },
       { h: 'Variables remember things', p: 'Store a result in a **variable** so you can use it again. `!=` means "is not equal to".', code: 'seen = resolve("bank.example")\nreal = trusted("bank.example")\nif seen != real:\n    print("poisoned!")' }
     ],
-    task: 'For each name in `names`, compare what the office resolver says with the trusted answer. If they differ, `fix()` the record with the real address.',
+    task: 'The starter loop already gets the office address for each name.\n1. In the loop, get the trusted address with `trusted(name)`.\n2. Compare it with `seen`, the address returned by the office.\n3. If they differ, use `fix(name, ip)` with the trusted address. Leave matching records unchanged.',
     vars: [['names', 'the website names staff use']],
     tools: {
       resolve: { sig: 'resolve(name)', doc: 'Asks the office resolver. Gives back an IP address.', fn: (w, n) => { S(n, 'resolve'); if (!w.get(n)) return null; w.go(n); w.d.asked[n] = 1; w.say(n, w.d.cache[n], 'yellow'); return w.d.cache[n]; } },
-      trusted: { sig: 'trusted(name)', doc: 'Asks the authoritative server directly. Always right.', fn: (w, n) => { S(n, 'trusted'); if (!w.get(n)) return null; w.zap(n, 'mint'); w.d.real2[n] = 1; return w.d.real[n]; } },
+      trusted: { sig: 'trusted(name)', doc: 'Returns the reference address for this simulation.', fn: (w, n) => { S(n, 'trusted'); if (!w.get(n)) return null; w.zap(n, 'mint'); w.d.real2[n] = 1; return w.d.real[n]; } },
       fix: { sig: 'fix(name, ip)', doc: 'Replaces the resolver\'s record with the address you give.', fn: (w, n, ip) => { S(n, 'fix'); S(ip, 'fix'); if (!w.get(n)) return null; w.d.fixed[n] = ip; if (w.d.real[n] !== ip) { w.badge(n, 'no'); w.lose(`You pointed ${n} at ${ip}, which is not its real address. Check the order: fix(name, ip).`); } else if (w.d.cache[n] === ip) { w.d.waste++; w.badge(n, 'warn'); } else { w.badge(n, 'ok'); w.say(n, 'FIXED', 'mint'); w.d.good[n] = 1; } return null; } }
     },
     setup: w => {
@@ -114,7 +114,7 @@
       w.grid(nm.map(n => ({ id: n, sprite: 'sign', label: n.split('.')[0], info: { name: n } })), 5, { hub: 1 }); w.hub({ sprite: 'router', info: { device: 'Office resolver' } });
     },
     starter: 'for name in names:\n    seen = resolve(name)\n    print(name, seen)\n',
-    hints: ['Get the second opinion the same way: real = trusted(name)', 'Compare them: if seen != real:', 'fix() needs two values with a comma between them: fix(name, real)'],
+    hints: ['Inside the loop, store the trusted address with `real = trusted(name)`.', 'Check whether the two addresses differ with `if seen != real:`.', 'Indent `fix(name, real)` under the comparison. The name comes first and the trusted address comes second.'],
     solution: 'for name in names:\n    seen = resolve(name)\n    real = trusted(name)\n    if seen != real:\n        fix(name, real)',
     goals: w => [['Check every name', w.vars.names.every(n => w.d.asked[n] && w.d.real2[n])], ['Fix every poisoned record', w.d.bad.every(n => w.d.good[n])], ['Leave good records alone', w.d.waste === 0, 'Some records you "fixed" were already right.']],
     win: 'Three poisoned records, all corrected. Staff reach the real login page again, and the bank resets the passwords typed into the fake one.',
@@ -135,7 +135,7 @@
       { h: 'Build the mask in code', p: '`<<` slides bits to the left. Start with 32 ones (`0xFFFFFFFF`), slide them left by the size of the device part, then keep 32 bits.', code: 'mask = (0xFFFFFFFF << (32 - prefix)) & 0xFFFFFFFF' },
       { h: 'Do not trust your eyes', p: '`10.20.5.9` looks like it is outside `10.20.4.0/23`. It is inside: a /23 covers both `.4.x` and `.5.x`. Comparing text gets this wrong. Comparing bits gets it right.' }
     ],
-    task: 'Staff devices belong in `network` with the given `prefix`. Work out the mask, then `quarantine()` every device in `devices` that is outside the staff subnet.',
+    task: 'The starter code calculates the network mask and saves the staff network as `staff`.\n1. For each address in `devices`, use the same mask to find its network.\n2. If that network differs from `staff`, call `quarantine(ip)`. Leave staff devices connected.',
     vars: [['devices', 'addresses found on the staff network'], ['network', 'the start of the staff subnet'], ['prefix', 'how many bits are the network part']],
     tools: {
       to_int: { sig: 'to_int(ip)', doc: 'Turns "10.20.4.1" into one 32-bit number.', fn: (w, ip) => { S(ip, 'to_int'); if (w.get(ip)) { w.go(ip); w.d.seen[ip] = 1; } return toInt(ip); } },
@@ -148,9 +148,9 @@
       const L = w.shuffle(list); w.vars = { devices: L, network: toIp(base), prefix }; w.grid(L.map(ip => ({ id: ip, sprite: w.pick(['pc', 'laptop', 'phone', 'printer']), label: ip.split('.').slice(2).join('.'), info: { ip } })), 4, { hub: 1 }); w.hub({ info: { device: 'Staff network switch', subnet: toIp(base) + '/' + prefix } });
     },
     starter: 'print(network, prefix)\n\nmask = (0xFFFFFFFF << (32 - prefix)) & 0xFFFFFFFF\nstaff = to_int(network) & mask\n\nfor ip in devices:\n    # does this device land in the same network?\n    pass\n',
-    hints: ['Do the same to each device as you did to network: to_int(ip) & mask', 'If the result is not equal to staff, the device is outside.', 'if to_int(ip) & mask != staff: and then quarantine(ip) on the next line. You can delete pass.'],
+    hints: ['Inside the loop, use `to_int(ip) & mask` to find the network part of the address.', 'If the result is not equal to staff, the device is outside.', 'if to_int(ip) & mask != staff: and then quarantine(ip) on the next line. You can delete pass.'],
     solution: 'mask = (0xFFFFFFFF << (32 - prefix)) & 0xFFFFFFFF\nstaff = to_int(network) & mask\nfor ip in devices:\n    if to_int(ip) & mask != staff:\n        quarantine(ip)',
-    goals: w => [['Check every device', w.vars.devices.every(ip => w.d.seen[ip])], ['Move out every outsider', w.d.out.every(ip => w.d.q[ip])]],
+    goals: w => [['Check every device', w.vars.devices.every(ip => w.d.seen[ip])], ['Quarantine every device outside the staff network', w.d.out.every(ip => w.d.q[ip])]],
     win: 'The staff network now holds staff devices only. If a guest phone picks up malware, it has a wall to get through first.',
     real: { cmd: 'python3 -c "import ipaddress as i; print(i.ip_address(\'10.20.5.9\') in i.ip_network(\'10.20.4.0/23\'))"', p: 'Python\'s built-in `ipaddress` module does this for you. Now you know what it does inside.', flip: 'Subnets usually pair with **VLANs**, which split one physical switch into several separate ones. An address range alone is a label. The firewall rule at the edge is what enforces it.', ref: 'RFC 4632 (CIDR); CIS Control 12' },
     quiz: [

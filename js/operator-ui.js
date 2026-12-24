@@ -39,10 +39,10 @@ window.OperatorUI = function(A) {
       }).join('')}</div>
       ${!o.unlocked?`<div class="box"><h2>Unlock ${o.name}</h2>${progress(o.goal)}</div>`:
         `<button class="btn" id="op-equip" ${active||o.cost>game().credits?'disabled':''}>${active?'Equipped':o.cost?'Buy and equip · $'+o.cost:'Equip '+o.name}</button>`}
-      <p class="cap">Preview any look. Owned pieces can be equipped again for free. Credits come from gameplay.</p>`;
+      <p class="cap">Tap an item to preview it. Tap Equip to keep it. If you see a price, you only pay once.</p>`;
   }
   function upgrades() {
-    return `<p>Each kit level adds $5 to correct On call decisions. You keep this bonus with any outfit.</p>
+    return `<p>Each kit upgrade earns you an extra $5 for every correct decision in On call. Changing outfits keeps the bonus.</p>
       ${O.upgrades.map((item,n)=>`<section class="box op-reward"><h2>${n+1} · ${item.name}</h2>
         <p>+$${5*(n+1)} total per correct call</p>
         ${gear().level>n?'<p class="hint yes">Installed</p>':`${item.goal?progress(item.goal):''}

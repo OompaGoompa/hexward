@@ -12,8 +12,8 @@
 
   lab({
     id: 'R1', name: 'First shell', side: 'Basics', pay: 80, client: 'Your own office', sprite: 'pc',
-    story: 'It is your first morning. The last person in this chair locked the office safe and left the code somewhere on the work computer. There is no mouse. There is only a black screen and a blinking cursor.',
-    scope: 'Your own machine. Poke at anything: you cannot break it.', cmds: ['pwd', 'ls', 'cd', 'cat', 'man', 'help', 'submit'],
+    story: 'Find the four-digit code for your office safe. Use the terminal to explore folders and read files. Type each command in the field at the bottom, then tap **Run**.',
+    scope: 'Use only the simulated office computer in this lab.', cmds: ['pwd', 'ls', 'cd', 'cat', 'man', 'help', 'submit'],
     setup: w => {
       const net = new Net(), code = String(w.int(1000, 9999)), dir = w.pick(['notes', 'desk', 'papers']), h = me(net, 1, {
         '/home/hex/README.txt': `Hello, whoever sits here next.\n\nThe safe code is in the ${dir} folder.\nI hid it. Names that start with a dot do not show up in a normal ls.\n`,
@@ -21,14 +21,14 @@
       }); return { net, host: h, user: 'hex', v: { code, dir } };
     },
     steps: [
-      { t: 'Ask the computer which folder you are in.', tip: 'The command is short for "print working directory".', cmd: () => 'pwd', ok: s => s.ran('pwd'), say: 'That is your home folder. Every command you run starts from the folder you are standing in.' },
-      { t: 'List the files here.', tip: 'Two letters, short for "list".', cmd: () => 'ls', ok: s => s.ran('ls'), say: 'Tap any name on the screen to drop it into your command. It saves typing.' },
-      { t: 'Read README.txt.', tip: 'cat prints a file. Give it the file name, with the same capital letters.', cmd: () => 'cat README.txt', ok: s => s.ran('cat', a => /README/.test(a)), say: 'Linux cares about capitals: README.txt and readme.txt are two different files.' },
-      { t: 'Walk into the folder the note mentions.', tip: 'cd means "change directory". Put the folder name after it.', cmd: v => 'cd ' + v.dir, ok: (s, v) => s.s.cwd.endsWith('/' + v.dir) || s.saw(v.code), say: 'Your prompt changed. It always shows who you are, which machine you are on, and where.' },
-      { t: 'List everything here, including hidden files.', tip: 'Add a flag to ls. -a means "all".', cmd: () => 'ls -a', ok: s => s.ran('ls', (a, out) => out.includes('.safe-code')), say: 'Hidden is not secret. Attackers use dot names too, so defenders always look with -a.' },
-      { t: 'Read the hidden file, then submit the code.', tip: 'Use cat on the file, then type submit and the four digits.', cmd: v => `cat .safe-code && submit ${v.code}`, ok: (s, v) => said(s, v.code), say: 'The safe clicks open.' }],
+      { t: 'Type pwd and tap Run to see your current folder.', tip: 'A directory is a folder. `pwd` means “print working directory”.', cmd: () => 'pwd', ok: s => s.ran('pwd'), say: 'The result is the path to your home folder. This is where you start.' },
+      { t: 'List the files here.', tip: 'Type `ls` with a lowercase L, then tap Run.', cmd: () => 'ls', ok: s => s.ran('ls'), say: 'Look for README.txt in the list. You can tap a highlighted name to insert it.' },
+      { t: 'Read README.txt.', tip: 'Type `cat README.txt`. Leave a space after `cat` and match the capital letters.', cmd: () => 'cat README.txt', ok: s => s.ran('cat', a => /README/.test(a)), say: 'Linux cares about capitals: README.txt and readme.txt are two different files.' },
+      { t: 'Open the folder named in README.txt.', tip: 'Type `cd`, a space and the folder name from the note. Then tap Run.', cmd: v => 'cd ' + v.dir, ok: (s, v) => s.s.cwd.endsWith('/' + v.dir) || s.saw(v.code), say: 'Check the text beside the input field. It now shows your new folder.' },
+      { t: 'List everything here, including hidden files.', tip: 'Type `ls -a`. The `-a` option includes names that begin with a dot.', cmd: () => 'ls -a', ok: s => s.ran('ls', (a, out) => out.includes('.safe-code')), say: 'Look for .safe-code in the list. The dot hides it from a normal listing, but it does not prevent anyone from reading it.' },
+      { t: 'Read the hidden file, then submit the code.', tip: 'Run `cat .safe-code`. Then type `submit`, a space and the four digits you found. Tap Run again.', cmd: v => `cat .safe-code && submit ${v.code}`, ok: (s, v) => said(s, v.code), say: 'The safe clicks open.' }],
     report: [{ q: 'A file name starts with a dot. What does that do?', a: ['Encrypts it', 'Leaves it out of a normal ls, and nothing else', 'Stops other users reading it'], c: 1, why: 'It is only a naming habit. Permissions and encryption are what protect a file.' }],
-    win: 'You just used the same six commands a security analyst uses every day.', real: 'Most servers in the world have no screen or mouse. People reach them through a shell very much like this one.', ref: 'MITRE ATT&CK T1564.001 Hidden Files and Directories'
+    win: 'You found a hidden file, read its contents and submitted the correct safe code.', real: 'You can use `pwd`, `ls`, `cd` and `cat` in a Linux terminal. The `submit` command belongs to this game.', ref: 'MITRE ATT&CK T1564.001 Hidden Files and Directories'
   });
 
   lab({

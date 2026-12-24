@@ -22,7 +22,7 @@ window.RoamUI=function(A,helpers){
       <div><button data-roam="map">Map</button><button data-roam="pack">Pack ${R.count(s)}/4</button></div></div></div></div>
       <section class="box rm-stops"><h2>Walk to</h2>
         <div>${points.map(p=>`<button data-stop="${p.id}">${p.label}</button>`).join('')}</div>
-        <small>Tap a place to walk there. Use the pad or WASD to move and E to interact.</small>
+        <small>Tap a destination to walk there. The strip below the map takes you to your next objective. On a keyboard, use WASD to move and E to interact.</small>
         ${button('file','Patrol notes',true)}
       </section>`,'Free Roam',location(s)+' · Patrol '+(a.round+1));
     const cv=$('#rm-city'),draw=RoamArt.scene(cv,A.G),act=$('#rm-act'),msg=$('#rm-msg');
