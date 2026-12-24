@@ -1023,6 +1023,54 @@
     say(H.capacity(g).review===3&&H.capacity(g).route===3,'Career progress increases both budgets');
   }
 
+  // Free Roam · use the same routes as the on-screen controls
+  {
+    const H=Roam,s=H.fresh(),g={roam:s,operator:Operator.fresh(),credits:0};
+    const go=id=>{
+      const path=H.route(s,H.points(s).find(p=>p.id===id));
+      return path&&path.every(d=>H.move(s,d))&&H.near(s,id);
+    };
+    const restored=()=>JSON.stringify(s)===JSON.stringify(H.normalize(JSON.parse(JSON.stringify(s))));
+    say(!H.travel(s,2)&&!H.enter(s,'records')&&!H.loot(s)&&!H.collect(s,'talk'),'Street interactions need proximity');
+    say(!Operator.equip(g,'jacket',8)&&!H.resolve(g,H.packet(s).kind),'No reward before investigation');
+    for(let round=0;round<2;round++){
+      const kinds=new Set();
+      for(const i of [0,3,1,2]){
+        if(s.area!==i)say(go('tram')&&H.travel(s,i),'Reach station '+i);
+        if(round)say(H.replay(s)&&!H.replay(s),'One replay at a time');
+        const p=H.packet(s);kinds.add(p.kind);
+        say(go('talk')&&restored(),'Walk to a contact and save position');
+        H.dispatch(s);
+        say(H.collect(s,'talk')&&!H.link(s,p.match),'Staff cannot approve their own loan');
+        for(const room of ['shop','records']){
+          say(go(room)&&H.enter(s,room)&&go('desk')&&H.collect(s,'desk')&&restored(),'Enter '+room+' and inspect equipment');
+          say(go('exit')&&H.enter(s,'exit')&&restored(),'Walk back to the street');
+        }
+        const evidence=JSON.parse(RoamExport.evidence(s));
+        const row=evidence.rows.find(r=>r.serial===evidence.tag);
+        const finding=!row?3:p.observed>=row.end?1:row.area!==p.site?2:0;
+        say(finding===p.kind&&!H.link(s,'bad')&&H.link(s,row?row.id:'none')&&restored(),'Select the serial before judging scope');
+        say(!H.resolve(g,(finding+1)%4)&&H.resolve(g,finding)&&!H.resolve(g,finding),'Justified decision closes once');
+        say(go('crate')&&H.loot(s)===!round&&!H.loot(s)&&restored(),'Locker contents are unique');
+      }
+      say(kinds.size===4&&g.credits===1200&&H.count(s)===4,'Four distinct findings and one payout per area');
+    }
+    say(H.travel(s,0)&&Operator.equip(g,'jacket',8)&&Operator.normalize(g.operator,g).look.jacket===8,'Tram pass and Courier rig');
+    for(const i of [0,1,2,3]){
+      if(i)H.travel(s,i);
+      say(H.local(s).call===1&&!H.answer(g,2,0)&&!H.answer(g,1,1)&&H.answer(g,1,0)&&restored(),'Independent verification before action');
+      say(H.answer(g,2,0)&&!H.answer(g,2,0)&&restored(),'Each street call pays only once');
+    }
+    say(g.credits===1500&&H.calls(s)===4,'All patrol and street call earnings');
+    const broken=H.normalize({area:9,x:4,y:8,room:8,runs:[{steps:-3,gear:true,linked:true,closed:true}]});
+    say(!H.total(broken)&&!H.count(broken)&&H.open(broken,broken.x,broken.y),'Broken imported patrol recovers safely');
+    for(let i=0;i<4;i++)for(let room=0;room<3;room++){
+      const m=H.fresh();m.area=i;m.room=room;
+      const reachable=H.points(m).every(p=>H.route(m,p)!==null);
+      say(reachable&&H.props(m).every(([x,y])=>!H.open(m,x,y)),'Reachable landmarks and solid props '+i+'/'+room);
+    }
+  }
+
   say(SOURCES.length > 5 && SOURCES.every(x => x.length === 3 && /^https:\/\//.test(x[2])), 'sources have a name, a reason and a secure address');
   const h = document.createElement('h2'); h.textContent = R.fail.length ? `${R.fail.length} FAILED` : `All ${R.pass} tests passed`; h.className = R.fail.length ? 'no' : 'ok'; out.prepend(h);
 })();

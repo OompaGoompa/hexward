@@ -20,6 +20,8 @@ For Highrise changes, run `python tools/check_highrise.py` in a trusted checkout
 
 For Crosscurrent changes, run `python tools/check_cross.py` in a trusted checkout with Python 3.8+ and Node.js. It compares 1,536 proposals with the exported audit across all districts, both request types, every coverage and handoff combination, and all four control switches. It also removes the matching gateway record from each case to test incomplete evidence.
 
+For Free Roam changes, run `python tools/check_roam.py` in a trusted checkout with Python 3.8+ and Node.js. It compares 1,600 cases with the local reader and exercises duplicate serials and both loan boundaries. In the browser, try a patrol in a different order, switch districts mid-case and check the controls with an incoming call at 320 × 568.
+
 ## Anatomy of a mission
 
 Missions live in `missions/`. Each one is a single `mission({ ... })` call.

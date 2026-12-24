@@ -51,7 +51,7 @@ window.OperatorUI = function(A) {
         <button class="btn alt" data-desk="shift">Open On call</button>`;
   }
   function rewards() {
-    const destinations={identity:'data-iam="case"',cross:'data-cc="home"',highrise:'data-hr="home"',director:'data-hr="home"',night:'data-nf="home"',cold:'data-ct="home"',turnstile:'data-ts="home"',intel:'data-uc="home"',cloud:'data-cl="home"',station:'data-bs="home"',yard:'data-yd="home"',works:'data-works="desk"',
+    const destinations={identity:'data-iam="case"',roam:'data-roam="play"',cross:'data-cc="home"',highrise:'data-hr="home"',director:'data-hr="home"',night:'data-nf="home"',cold:'data-ct="home"',turnstile:'data-ts="home"',intel:'data-uc="home"',cloud:'data-cl="home"',station:'data-bs="home"',yard:'data-yd="home"',works:'data-works="desk"',
       soc:'data-soc="watch" data-wave="0"',air:'data-air="board"',academy:'data-academy',master:'data-iam="case"'};
     return Object.keys(O.goals).map(key=>{
       const k=Object.keys(O.slots).find(k=>O.slots[k].some(item=>item.goal===key));

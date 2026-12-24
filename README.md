@@ -1,6 +1,10 @@
 # Hexward
 
-[**Project roadmap**](ROADMAP.md) · Shipped through 4.0, The Open Cyber World.
+[**Project roadmap**](ROADMAP.md) · Shipped through 4.1, Cyber City.
+
+**4.1 · [Free Roam](#free-roam)** opens Port Meridian on foot. From **HQ → Free Roam**, talk to Mira by the ferry terminal, follow the trail of a borrowed ticket reader and take a call about a suspicious fare sign. Ride the tram to three more districts and earn the Courier rig.
+
+<p><img src="docs/screenshots/roam-street.png" width="245" alt="Free Roam on the Waterfront with the ferry terminal, loan office and tram stop"> <img src="docs/screenshots/roam-chat.png" width="245" alt="Mira explains how the second boarding lane opened"> <img src="docs/screenshots/roam-call.png" width="245" alt="Choosing an independent source to check a fare change"></p>
 
 **4.0 · [Crosscurrent](#crosscurrent)** connects four districts during a storm. Open **HQ → City**. Decide where your team can prevent trouble, follow the evidence when the storm hits and send help ahead to your next stop.
 
@@ -76,6 +80,37 @@ The lessons are written in our own words and checked against public sources, inc
 **Contracts unlock as you solve them.** A chapter stays locked until you have cleared the ones it builds on, so the difficulty ramps up instead of dropping you in at the deep end. The money you earn buys **upgrades** that change how you play — faster run speeds, analysts who raise every fee, a free first hint — and **office decor** you can customise. A six-part training record (Coding, Networks, Defence, Attack, Response, Engineering) fills in as you solve the contracts in each area.
 
 **The client networks are simulated.** HexCode also lets you check files you choose on your own device. These files stay local and their contents are left out of saved games. Use the skills only on systems you own or have written permission to test.
+
+## Free Roam
+
+**Walk.** Open **HQ → Free Roam**, the Range or the HexOS shortcut. Tap the pavement, a person or a doorway. The operator walks around obstacles and interacts on arrival. You can also hold the direction pad, use the arrow keys or WASD, and press E to interact. Tap the strip under the scene to follow the current objective. The **Walk to** buttons offer the same destinations without aiming at the map.
+
+**Investigate.** Ask the local contact what happened, inspect the device at the workplace and check the register in Loans. You can do these in any order. Match the full serial in **Patrol notes**, then check the site and time. A ticket documents a request. The register shows what was approved. A loan ending at 10:00 has expired by 10:00.
+
+**Answer calls.** An optional street call arrives as you walk in each district. Choose an independent source, listen to the reply and act on what it confirms. You can put a call aside and return later. Each first patrol pays $300 and each street call pays $75, up to $1,500 across the city.
+
+**Collect equipment.** Open the gold locker after closing a patrol. All tools work together. Walk to the **T** sign to ride the tram. The map shows your progress and the city remembers unfinished cases.
+
+| Stop | Person and workplace | Tool | Benefit |
+| --- | --- | --- | --- |
+| Waterfront | Mira at the ferry gate | Wayfinder | A dotted path marks your next stop. |
+| Heights | Sol in the moon gallery | Tram pass | Ride from anywhere using Map. |
+| Foundry | Jae in the sorting bay | Dash boots | Walk faster, including indoors. |
+| Exchange | Paz in Studio B | Pocket radio | Call a local contact from Pack. |
+
+<p><img src="docs/screenshots/roam-exchange.png" width="245" alt="Arriving in Exchange by tram"> <img src="docs/screenshots/roam-pack.png" width="245" alt="All four field tools collected"> <img src="docs/screenshots/roam-rig.png" width="245" alt="Operator wearing the Courier rig with orange sleeves and a satchel"></p>
+
+Collect all four tools to unlock the **Courier rig** under **Operator → Outfit**. Replay a completed patrol from its notes after collecting the tool. Replays change the evidence and keep your equipment. Each district pays once. Patrols share your operator and Crosscurrent weather and leave the other campaigns’ clocks alone.
+
+### Check a loan with Python
+
+Once all three clues are in **Patrol notes**, save `patrol.json` and `patrol.py` together. From that folder run the following with Python 3.8 or later.
+
+```sh
+python patrol.py patrol.json
+```
+
+Compare `row` and `finding` with your decision. In a **copy** of a valid case, set `observed` to the matching row’s `end`. Run the reader on that copy. What changed? The exercise uses fictional records from a single day in UTC. It works locally without network access.
 
 ## Crosscurrent
 
@@ -336,6 +371,7 @@ Use **Goals → Track at HQ** to follow a reward. Existing campaign progress cou
 | Solar gold colour | Two Highrise promotions |
 | Director coat | All four Highrise promotions |
 | Tide visor | Restore all four Crosscurrent districts |
+| Courier rig | Collect all four Free Roam tools |
 
 **Kit** upgrades are permanent and work with any appearance. The comms pack costs $250. The signal array costs $500 after all four identity reviews. The relay core costs $850 after all six network shifts. Buy them in sequence. Each level adds $5 to correct On call responses, up to $15 extra per correct handoff. Every learning exercise is available without buying gear.
 
@@ -546,6 +582,7 @@ It then opens full screen and works without a connection.
 | Nightfall recovery plan, crew orders, city view and downtime analysis | `labs/night.js`, `js/night.js`, `js/night-ui.js`, `js/night-art.js`, `js/night-export.js` |
 | Highrise recruitment, promotions, SQL practicals, tower and SQLite export | `labs/highrise.js`, `js/highrise.js`, `js/highrise-ui.js`, `js/highrise-art.js`, `js/highrise-export.js` |
 | Crosscurrent transfers, site visits, city and office artwork, Python audit | `labs/crosscurrent.js`, `js/crosscurrent.js`, `js/cross-ui.js`, `js/meridian-art.js`, `js/cross-export.js` |
+| Free Roam streets, interiors, staff, calls, rewards and Python reader | `labs/roam.js`, `labs/street-calls.js`, `js/roam.js`, `js/roam-art.js`, `js/roam-ui.js`, `js/roam-export.js` |
 | Port Meridian clients, dispatches and exercises | `labs/harbour.js`, `labs/districts.js` |
 | On-call incidents, calendar, company, files and terminal | `js/operations.js`, `js/operations-ui.js` |
 | HexOS screens, city graphics, rule execution and Python downloads | `js/hexos.js`, `js/skyline.js`, `js/harbour.js` |

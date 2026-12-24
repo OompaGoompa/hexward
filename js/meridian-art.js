@@ -253,5 +253,5 @@ window.MeridianArt=(function(){
       if(shop.fast){r(trim,86,117,5,12);r(ink,87,119,3,5);}
     });
   }
-  return {site,office,view,person};
+  return {site,office,view,person,backdrop,street,paint};
 })();

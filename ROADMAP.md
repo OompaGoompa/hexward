@@ -1,10 +1,10 @@
 # Hexward roadmap
 
-**Playable now · [4.0 The Open Cyber World](README.md#crosscurrent)**
+**Playable now · [4.1 Cyber City · Free Roam](README.md#free-roam)**
 
-Open **HQ → City**. A dispatcher has changed jobs. Two weeks later a storm cuts the ferry terminal’s main link and the SOC asks about a crew manifest. Where did you send your reviewer and your backup link?
+Open **HQ → Free Roam** and walk to Mira by the ferry terminal. Someone borrowed a ticket reader for the morning rush. Find its tag, check the loan office and decide whether it can stay in service.
 
-Finish four visits for the [Tide visor](docs/screenshots/cross-visor.png). Tap your character in **HQ** or **Shop** to [customise your operator](README.md#your-operator), set a reward goal and upgrade the field kit.
+Open the four district lockers to earn the [Courier rig](docs/screenshots/roam-rig.png). Tap your character in **HQ** or **Shop** to [customise your operator](README.md#your-operator), set a reward goal and upgrade the field kit.
 
 [Getting started](README.md#run-it-on-your-computer) · [Curriculum and sources](CURRICULUM.md) · [Contributing](CONTRIBUTING.md)
 
@@ -12,6 +12,7 @@ Finish four visits for the [Tide visor](docs/screenshots/cross-visor.png). Tap y
 
 | Milestone | What you can play |
 | --- | --- |
+| **4.1 · [Free Roam](CURRICULUM.md#free-roam)** | Explore four neighbourhoods and eight interiors. Check borrowed equipment, answer unexpected calls and collect four tools. Run a Python asset review with the same data. |
 | **4.0 · [Crosscurrent](CURRICULUM.md#crosscurrent)** | Plan coverage across four districts, investigate staff transfers, test repairs and send relief ahead. Review the same synthetic evidence with Python. |
 | **3.9 · [Highrise](CURRICULUM.md#highrise)** | Recruit three colleagues, specialise and earn four promotions through hands-on SQL reviews. Run your queries with Python and SQLite and save your career record. |
 | **3.8 · [Nightfall](CURRICULUM.md#nightfall)** | Coordinate the recovery of five services, reconcile missing transactions and publish simulated updates. Analyse downtime in Python and unlock the Ember owl. |
@@ -30,6 +31,15 @@ Finish four visits for the [Tide visor](docs/screenshots/cross-visor.png). Tap y
 | **2.5 · [HexOS and Incident Files](CURRICULUM.md#incident-files-and-detection-workshop)** | Investigate three linked incidents, verify recovery and test detection rules against a different shift. |
 
 The core game also includes **76 coding contracts**, **12 terminal labs** and night-shift alert triage. Client systems and incidents are simulated. Players can run the exported Python exercises locally and inspect the synthetic captures with real tools.
+
+## Inside 4.1
+
+- **Explore.** Walk through the [Waterfront](docs/screenshots/roam-street.png) and inspect the [boarding gate](docs/screenshots/roam-desk.png). Visit Heights, Foundry and Exchange by tram. Your outfit, companion and the city’s storm conditions travel into Free Roam.
+- **Investigate.** Follow a serial through a staff report, a tag and a register. Each district saves its own progress. Revisit for a different finding. Compare the [Python reader](README.md#check-a-loan-with-python) with your decision.
+- **Take calls.** A [street call in Foundry](docs/screenshots/roam-foundry.png) can arrive while you are following up on a loan. Check the report through an independent channel before you decide what to do.
+- **Gear up.** The [field pack](docs/screenshots/roam-pack.png) holds a wayfinder, tram pass, dash boots and pocket radio. All four work together.
+
+**4.1 checks.** 1,601 automated game checks passed. The Python reader agreed on 1,600 patrols. Browser playthroughs covered keyboard and touch controls, reduced motion, phone and desktop layouts, interrupted calls, alternate clue order, indoor saves and all four rewards. Physical iPhone testing remains open.
 
 ## Inside 4.0
 

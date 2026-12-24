@@ -23,8 +23,14 @@ window.OperatorArt = (function () {
     const pair=(c,l,t,w,h)=>{r(c,l,t,w,h);r(c,40-l-w,t,w,h);};
     const eyesClosed=time%4100<130;
     // Work boots and trouser pockets.
-    pair(ink,10,34,10,12);pair(ink,8,42,11,5);pair(boot,11,35,7,7);
-    pair(trim,11,36,3,4);pair(boot,9,43,9,3);pair(glow,10,44,4,1);pair(ink,10,41,9,1);
+    for(const side of [-1,1]){
+      const lift=action==='walk'?Math.max(0,Math.round(4*side*Math.sin(time/60))):0;
+      x.save();if(side>0){x.translate(40,0);x.scale(-1,1);}
+      x.translate(-lift/2,-lift);
+      r(ink,10,34,10,12);r(ink,8,42,11,5);r(boot,11,35,7,7);
+      r(trim,11,36,3,4);r(boot,9,43,9,3);r(glow,10,44,4,1);r(ink,10,41,9,1);
+      x.restore();
+    }
     x.save();x.translate(0,Math.round(Math.sin(time/540)*.65));
     if (level) {
       r(ink,4,21,8,14);r(trim,5,22,6,10);r(ink,6,18,2,7);
@@ -71,7 +77,13 @@ window.OperatorArt = (function () {
       pair(brass,15,32,2,2);pair(brass,15,36,2,2);
       r(ink,19,27,2,9);r(brass,19,27,2,3);
     }
-    r(ink,23,29,4,5);r(pale,24,30,2,3);r(glow,24,31,2,1);
+    if(j===8){
+      pair('#ff8c49',6,26,6,5);pair(pale,6,29,6,2);
+      for(let k=0;k<14;k++)r(ink,12+k,24+Math.floor(.72*k),2,4);
+      r(ink,22,31,12,11);r('#bb4435',23,32,10,8);r('#ffad56',23,32,10,4);
+      r(pale,26,34,4,3);r(glow,11,33,6,2);
+    }
+    if(j!==8){r(ink,23,29,4,5);r(pale,24,30,2,3);r(glow,24,31,2,1);}
     for(let k=0;k<level;k++) r(glow,8,28+k*2,3,1);
     // Head silhouette and face.
     if(look.cut===4) {pair(ink,7,10,7,21);pair(root,8,12,5,18);pair(base,9,15,2,11);}

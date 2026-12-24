@@ -73,6 +73,16 @@ Correct decisions earn $55 plus $5 per field kit level. Other decisions earn $12
 
 The exported scripts read [JSON](https://docs.python.org/3/library/json.html) records. The browser evaluates a bounded Python condition in the game interpreter. The downloaded version wraps that condition in a standalone Python function.
 
+## Free Roam
+
+The four patrols teach asset reconciliation and the limits of an observation. [CIS Control 1](https://www.cisecurity.org/controls/inventory-and-control-of-enterprise-assets) covers inventory and correction of unmanaged assets. Port Meridian’s single-day loans, physical tags, rewards and return deadlines are exercise rules.
+
+1. Interview the worker. Distinguish a reported request from an approval.
+2. Compare the observed device with the loan register by serial. Evaluate the approved site and the time window. Each case has at most one matching row. The [Python exercise](README.md#check-a-loan-with-python) stops for review if two rows share the observed serial.
+3. Decide whether to keep the device in use, check a transfer, request renewal or flag a missing record. Explain what the owner would have to confirm before work continues. A missing record alone cannot establish intent.
+
+The street calls test whether a player can find an independent verification channel and act on the reply. The ferry fare sign follows [FTC guidance on QR code substitution](https://consumer.ftc.gov/consumer-alerts/2023/12/scammers-hide-harmful-links-qr-codes-steal-your-information). The gallery invoice, failed delivery and studio reset draw on [FTC guidance on recognising phishing](https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams). Discuss why a genuine delivery delay can coexist with a false fee request.
+
 ## Crosscurrent
 
 The player reviews four staff transfers during a storm. The exercise separates three questions. Did a person sign in? Was there a network path? Did the application permit the requested action?

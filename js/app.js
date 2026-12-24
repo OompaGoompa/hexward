@@ -7,7 +7,7 @@
   const mark = s => esc(s).split(/(`[^`]+`)/).map(p => p[0] === '`' && p.length > 1 ? `<code>${p.slice(1, -1)}</code>` : p.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*([^*\s][^*]*?)\*/g, '<em>$1</em>')).join('').replace(/\n/g, '<br>');
 
   /* ---------- progress ---------- */
-  const fresh = () => ({ v: 1, name: '', company: '', credits: 0, done: {}, code: {}, tries: {}, hints: {}, shop: {}, labs: {}, blocks: {}, shift: { n: 0, lvl: 1, best: 0, seen: 0, right: 0, miss: 0, false: 0 }, incidents: Incident.fresh(), harbour: Harbour.fresh(), air: Forensics.fresh(), soc: SOC.fresh(), academy: Academy.fresh(), works: Works.fresh(), yard: Yard.fresh(), identity: Identity.fresh(), station: Station.fresh(), cloud: Cloud.fresh(), intel: Intel.fresh(), turnstile: Turnstile.fresh(), cold: Cold.fresh(), night: Night.fresh(), highrise: Highrise.fresh(), cross: Crosscurrent.fresh(), operator: Operator.fresh(), sound: true, all: false });
+  const fresh = () => ({ v: 1, name: '', company: '', credits: 0, done: {}, code: {}, tries: {}, hints: {}, shop: {}, labs: {}, blocks: {}, shift: { n: 0, lvl: 1, best: 0, seen: 0, right: 0, miss: 0, false: 0 }, incidents: Incident.fresh(), harbour: Harbour.fresh(), air: Forensics.fresh(), soc: SOC.fresh(), academy: Academy.fresh(), works: Works.fresh(), yard: Yard.fresh(), identity: Identity.fresh(), station: Station.fresh(), cloud: Cloud.fresh(), intel: Intel.fresh(), turnstile: Turnstile.fresh(), cold: Cold.fresh(), night: Night.fresh(), highrise: Highrise.fresh(), cross: Crosscurrent.fresh(), roam: Roam.fresh(), operator: Operator.fresh(), sound: true, all: false });
   let G = fresh();
   function valid(d) {
     const g = fresh(); if (!d || typeof d !== 'object' || d.v !== 1) return null; const str = (x, n) => typeof x === 'string' ? x.slice(0, n) : '', num = x => Number.isFinite(x) && x >= 0 ? Math.floor(x) : 0;
@@ -30,6 +30,7 @@
     g.night = Night.normalize(d.night);
     g.highrise = Highrise.normalize(d.highrise);
     g.cross = Crosscurrent.normalize(d.cross);
+    g.roam = Roam.normalize(d.roam);
     g.operator = Operator.normalize(d.operator,g);
     SHOP.forEach(s => { const n = num((d.shop || {})[s.id]); if (n) g.shop[s.id] = Math.min(n, s.price.length); }); return g;
   }
@@ -99,7 +100,7 @@
     const n = nextM(), d = count(), T = total(), az = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(solved), azd = az.filter(Boolean).length;
     const office=Operations.offices[G.harbour.ops.office].name,area=Crosscurrent.sites[G.cross.area].area;
     show('hq', `<div class="cc-hq"><canvas class="pix" id="oc" width="240" height="144" role="img" aria-label="${office}. ${azd} of 26 lights on the A to Z wall are lit."></canvas>
-      <button data-cc="home"><span>${office} · ${area}</span><b>${G.cross.active?'Resume SOC':'City'} →</b></button></div>
+      <button data-cc="home"><span>${office} · ${area}</span><b>${G.cross.active?'Resume SOC':'City'} →</b></button><button class="rm-start" data-roam="play">Free Roam →</button></div>
       ${profile.card()}
       ${OS.card()}
       ${n ? `<section class="box"><div class="row" style="gap:14px"><div class="big-l">${n.id}</div><div><div class="sub">${d ? 'Next contract' : 'First contract'}: ${esc(n.client)}</div><h2 style="font-size:24px;line-height:28px">${esc(n.name)}</h2><div class="coin">$${pay(n)}</div></div></div><p>${mark(n.story)}</p><button type="button" class="btn" data-job="${n.id}">Take the contract</button>${d < 3 && !solved('1') ? '<button type="button" class="btn alt" data-job="1">New to code? Boot camp first</button>' : ''}</section>`

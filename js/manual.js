@@ -160,6 +160,7 @@ window.PYTHON = [
 /* Where the lessons come from: [name, what it shaped, address]. Hexward explains everything in its own words
    and is not connected with, or approved by, any of them. */
 window.SOURCES = [
+  ['CIS Control 1', 'Free Roam asset tracking and reconciliation.', 'https://www.cisecurity.org/controls/inventory-and-control-of-enterprise-assets'],
   ['CIS Control 6', 'Crosscurrent role changes and access checks.', 'https://www.cisecurity.org/controls/access-control-management'],
   ['CIS Control 8', 'Reviewing application and network records together.', 'https://www.cisecurity.org/controls/audit-log-management'],
   ['NIST NICE Framework', 'Practical tasks and skills for Highrise.', 'https://csrc.nist.gov/pubs/sp/800/181/r1/final'],
