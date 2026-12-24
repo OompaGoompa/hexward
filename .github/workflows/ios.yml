@@ -1,0 +1,21 @@
+name: Hexward iPhone
+on:
+  push:
+    branches: [ios/hexward-422]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash ios/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Hexward-4.2.2
+          path: build/Hexward-4.2.2-Unsigned.ipa
+          if-no-files-found: error
+          retention-days: 14
