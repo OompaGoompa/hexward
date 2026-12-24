@@ -73,6 +73,28 @@ Correct decisions earn $55 plus $5 per field kit level. Other decisions earn $12
 
 The exported scripts read [JSON](https://docs.python.org/3/library/json.html) records. The browser evaluates a bounded Python condition in the game interpreter. The downloaded version wraps that condition in a standalone Python function.
 
+## The Hacker Underground
+
+The league practises reviewing event records, tuning alerts and explaining the cost of a missed incident or an unnecessary page. [CIS Control 8](https://www.cisecurity.org/controls/audit-log-management) informs the emphasis on log review and alerting. The [OWASP Logging Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html) discusses event attributes, correlation and testing. The [NIST incident response recommendations](https://csrc.nist.gov/pubs/sp/800/61/r3/final) provide broader context for detection and response.
+
+Each trace is a separate exercise in one simulated hour. The event type is constant within a round. The city’s rules assume that repeated deliveries of the same event keep their original ID and timestamp. In real data, confirm the source’s identifier semantics before deduplicating. The thresholds, grouping, points and costs are fictional.
+
+### Reading the rule
+
+The [local Python reader](README.md#run-the-league-reader) uses the same five positions for the city policy and player rule.
+
+| Index | Setting | Values |
+| --- | --- | --- |
+| 0 | Grouping | 0 groups by unit, 1 by the larger service group |
+| 1 | Duplicate handling | 0 counts deliveries, 1 counts unique event IDs |
+| 2 | Rolling interval | 0 means 2 minutes, 1 means 5, 2 means 10 |
+| 3 | Minimum count | 0 means 2 events, 1 means 3, 2 means 4 |
+| 4 | Scope | 0 includes drills, 1 accepts live records only |
+
+For example, at 00:12 a five-minute window includes 00:07 and excludes 00:06. First select the relevant rows. Count each group separately as the window advances. Record the earliest minute the threshold is reached. The heat scores whether a trace generated an alert. The deciding replay checks timing separately.
+
+**Debrief.** Ask how two rules could score equally while one wakes the crew earlier. Compare a single change under **Table → Review round**, then use a copy of the exported JSON to change two settings. Explain why the combined effect might differ from the sum of both individual changes.
+
 ## Free Roam
 
 The four patrols teach asset reconciliation and the limits of an observation. [CIS Control 1](https://www.cisecurity.org/controls/inventory-and-control-of-enterprise-assets) covers inventory and correction of unmanaged assets. Port Meridian’s single-day loans, physical tags, rewards and return deadlines are exercise rules.

@@ -1071,6 +1071,37 @@
     }
   }
 
+  // Underground · locked rules, rival scoring and four story branches
+  {
+    const U=Underground,s=U.fresh(),g={under:s,operator:Operator.fresh(),credits:0};
+    const restore=()=>JSON.stringify(s)===JSON.stringify(U.normalize(JSON.parse(JSON.stringify(s))));
+    say(!U.style(s,0,2)&&!Operator.equip(g,'buddy',7)&&!U.choose(s,0),'No reputation rewards or early branch');
+    for(let season=0;season<4;season++){
+      if(season)say(U.again(s)&&!U.again(s)&&restore(),'A new season keeps earned rewards');
+      for(let j=0;j<3;j++){
+        if(j)say(!U.active(s)&&U.choose(s,j===1?season>>1:season%2)&&!U.choose(s,0)&&restore(),'Choose each fork once');
+        const i=U.stage(s),c=U.rounds[i],rule=U.policy(c),t=U.build(i,s.season,1);
+        say(!U.lock(s)&&U.test(s)&&U.tune(s,4,1)&&!U.lock(s),'Edits invalidate the practice result');
+        say(U.tune(s,4,0)&&!U.tune(s,3,9)&&!U.tune(s,-1,0),'Rule controls have fixed bounds');
+        rule.forEach((n,k)=>U.tune(s,k,n));
+        say(U.test(s)&&!JSON.parse(UnderExport.evidence(s)).heat.length&&restore(),'Practice hides the scored data');
+        say(U.lock(s)&&!U.tune(s,1,0)&&!U.lock(s)&&restore(),'The committed rule survives reload');
+        const [player,fast,quiet]=U.race(i,s.season,rule).entries;
+        say(t.length===8&&player.points===100&&fast.extra===1&&fast.points===90&&quiet.missed>0&&quiet.points<90,'Rivals use the same evidence with different thresholds');
+        const proof=U.build(i,s.season,2)[0].rows;
+        const when=U.alarm(proof,rule);
+        say(Number.isInteger(when)&&!U.finish(g,when-1)&&!!U.finish(g,when)&&!U.finish(g,when)&&restore(),'Only the first valid page closes the heat');
+      }
+      say(U.board(s)[0]===300&&U.rep(s)===90&&g.credits===1200,'Best reputation and one-time payouts');
+      say(U.style(s,0,2)&&U.style(s,1,2)&&U.style(s,2,2)&&restore(),'All three advanced furnishings persist');
+    }
+    say(s.endings===15&&Operator.equip(g,'buddy',7)&&Operator.normalize(g.operator,g).look.buddy===7,'Four endings and the Vesper companion');
+    const bad=U.normalize({season:1,best:[30,30,30],room:[2,2,2],results:[[0,0,0,0,4]],desk:{rule:[0,1,1,1,1],tested:false,locked:true}});
+    say(!U.rep(bad)&&!bad.desk.locked&&bad.room.every(n=>n===0),'Invalid imported awards and locks are dropped');
+    const loss=U.race(0,2,[0,0,0,0,0]);
+    say(!loss.win&&loss.gain<30,'A weak rule can lose the heat');
+  }
+
   say(SOURCES.length > 5 && SOURCES.every(x => x.length === 3 && /^https:\/\//.test(x[2])), 'sources have a name, a reason and a secure address');
   const h = document.createElement('h2'); h.textContent = R.fail.length ? `${R.fail.length} FAILED` : `All ${R.pass} tests passed`; h.className = R.fail.length ? 'no' : 'ok'; out.prepend(h);
 })();

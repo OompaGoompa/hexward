@@ -22,6 +22,8 @@ For Crosscurrent changes, run `python tools/check_cross.py` in a trusted checkou
 
 For Free Roam changes, run `python tools/check_roam.py` in a trusted checkout with Python 3.8+ and Node.js. It compares 1,600 cases with the local reader and exercises duplicate serials and both loan boundaries. In the browser, try a patrol in a different order, switch districts mid-case and check the controls with an incoming call at 320 × 568.
 
+For Underground changes, run `python tools/check_underground.py` in a trusted checkout with Python 3.8+ and Node.js. It compares all 72 settings combinations across five scenarios and three seasons, including the first alert minute and score. It also checks that saved round exports reproduce the locked data without changing the active season.
+
 ## Anatomy of a mission
 
 Missions live in `missions/`. Each one is a single `mission({ ... })` call.

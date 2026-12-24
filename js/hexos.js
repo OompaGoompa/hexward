@@ -42,6 +42,7 @@ window.HexOS = function (A) {
   const cold = ColdUI(A, { toolbar, download });
   const night = NightUI(A, { toolbar, download });
   const highrise = HighriseUI(A, { toolbar, download });
+  const under = UnderUI(A, { toolbar, download });
   const roam = RoamUI(A, { toolbar, download });
   const cross = CrossUI(A, { toolbar, download });
   const map = () => `<div class="seg hx-areas">${O.districts.map((name, i) =>
@@ -117,9 +118,9 @@ window.HexOS = function (A) {
     const launch = next || byId(state().news[0]) || jobs[0];
     const prefs = A.G.works;
     // Keep the original saved pin indices while featuring the newest apps first.
-    const shortcuts = [works.banner(),academy.banner(),soc.banner(),air.banner(),yard.banner(),identity.banner(),station.banner(),cloud.banner(),intel.banner(),turnstile.banner(),cold.banner(),night.banner(),highrise.banner(),cross.banner(),roam.banner()];
+    const shortcuts = [works.banner(),academy.banner(),soc.banner(),air.banner(),yard.banner(),identity.banner(),station.banner(),cloud.banner(),intel.banner(),turnstile.banner(),cold.banner(),night.banner(),highrise.banner(),cross.banner(),roam.banner(),under.banner()];
     const pinned = shortcuts[prefs.pin];
-    const launches = [14,13,12,11,10,9,8,7,6,5,4,0,1,2,3].filter(n=>n!==prefs.pin).map(n=>shortcuts[n]);
+    const launches = [15,14,13,12,11,10,9,8,7,6,5,4,0,1,2,3].filter(n=>n!==prefs.pin).map(n=>shortcuts[n]);
     show('hq', `<section class="hx-desktop cw-color-${prefs.palette}${prefs.compact?' cw-compact':''}">
       <div class="hx-bar"><div><h2>Port Meridian</h2><span>${rank()}</span></div><button id="cw-custom">Edit desk</button></div>
       ${map()}
@@ -511,7 +512,7 @@ python ${name}.py ${name}.jsonl</pre>
   function training() {
     return HARBOUR.filter(c => active(c) || signed(c)).map(c =>
       `${c.name} · ${H.trust(state(), c)}/${c.shifts.length * 3} stars · ${active(c) ? c.title + ' deployed' : 'No active rule'}`)
-      .concat(state().ops.turn ? [`${state().ops.turn} on-call handoffs · ${O.offices[state().ops.office].name}`] : [], air.training(), soc.training(), academy.training(), Works.training(A.G.works), Yard.training(A.G.yard), Identity.training(A.G.identity), Station.training(A.G.station), Cloud.training(A.G.cloud), Intel.training(A.G.intel), Turnstile.training(A.G.turnstile), Cold.training(A.G.cold), Night.training(A.G.night), Highrise.training(A.G.highrise), Crosscurrent.training(A.G.cross), Roam.training(A.G.roam));
+      .concat(state().ops.turn ? [`${state().ops.turn} on-call handoffs · ${O.offices[state().ops.office].name}`] : [], air.training(), soc.training(), academy.training(), Works.training(A.G.works), Yard.training(A.G.yard), Identity.training(A.G.identity), Station.training(A.G.station), Cloud.training(A.G.cloud), Intel.training(A.G.intel), Turnstile.training(A.G.turnstile), Cold.training(A.G.cold), Night.training(A.G.night), Highrise.training(A.G.highrise), Crosscurrent.training(A.G.cross), Roam.training(A.G.roam), Underground.training(A.G.under));
   }
   function fromLesson(lesson) {
     const client = HARBOUR.find(c => c.lesson === lesson);
@@ -522,5 +523,5 @@ python ${name}.py ${name}.jsonl</pre>
     return `<section class="box"><h2>Apply this in HexOS</h2><p>${client.name} · ${client.policy}</p>
       ${action('code', 'Build a Python check', task, true)}</section>`;
   }
-  return { card, training, fromLesson, cross };
+  return { card, training, fromLesson, cross, under };
 };

@@ -1,6 +1,6 @@
 /* Offline support: try the network first, fall back to the saved copy.
    Raise the number when you publish a new version. */
-const CACHE = 'hexward-23';
+const CACHE = 'hexward-24';
 const FILES = ['./', 'index.html', 'css/style.css', 'font/hexward.ttf', 'js/py.js', 'js/engine.js', 'js/pixel.js', 'js/widgets.js', 'js/manual.js', 'js/app.js', 'missions/chapters.js', 'missions/0-bootcamp.js', 'missions/1-networks.js', 'missions/2-defence.js', 'missions/3-red-team.js', 'missions/4-response.js', 'missions/5-wire.js', 'missions/6-breachlab.js', 'missions/7-hunting.js', 'missions/8-architect.js', 'missions/9-final.js', 'missions/10-people.js', 'missions/11-software.js', 'js/shell.js', 'js/practice.js', 'js/range.js', 'labs/labs.js', 'labs/alerts.js', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 FILES.push('labs/incidents.js', 'js/incidents.js', 'js/incident-ui.js');
 FILES.push('labs/harbour.js', 'js/harbour.js', 'js/skyline.js', 'js/hexos.js');
@@ -21,6 +21,7 @@ FILES.push('labs/night.js', 'js/night.js', 'js/night-art.js', 'js/night-export.j
 FILES.push('labs/highrise.js', 'js/highrise.js', 'js/highrise-art.js', 'js/highrise-export.js', 'js/highrise-ui.js');
 FILES.push('labs/crosscurrent.js', 'js/crosscurrent.js', 'js/meridian-art.js', 'js/cross-export.js', 'js/cross-ui.js');
 FILES.push('labs/roam.js', 'labs/street-calls.js', 'js/roam.js', 'js/roam-art.js', 'js/roam-export.js', 'js/roam-ui.js');
+FILES.push('labs/underground.js', 'js/underground.js', 'js/under-art.js', 'js/under-export.js', 'js/under-ui.js');
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('hexward-') && x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {

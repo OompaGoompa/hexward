@@ -139,6 +139,21 @@ window.OperatorArt = (function () {
       if(k===1) {r(ink,34,21,3,4);r(glow,34,20,3,2);r(ink,50,21,3,4);r(glow,50,20,3,2);}
       if(k===3) {r(ink,43,14,1,5);r(glow,42,13,3,2);r('#b09bff',40,17,7,2);}
       r(glow,40,21,2,2);r(glow,45,21,2,2);r(glow,41,28,5,1);
+      if(k===7){
+        const flap=Math.round(4*Math.sin(time/135));
+        for(const d of [-1,1]){
+          for(let j=0;j<10;j++){
+            const u=44+d*(6+j),v=19+Math.round((flap-3)*j/9);
+            r(ink,u,v,1,11-Math.floor(j/2));r('#9555df',u,v+1,1,7-Math.floor(j/2));
+            r('#edafff',u,v+1,1,1);
+          }
+          const u=43+d*5;
+          r(ink,u-1,11,4,9);r('#fe86ce',u,13,2,6);
+        }
+        r(ink,36,16,16,12);r('#462c81',38,17,12,10);r(ink,38,19,12,6);
+        for(const u of [39,46]){r('#61ffff',u,20,3,2);r(pale,u+1,24,1,2);}
+        r(ink,40,27,8,4);r('#ffba57',43,27,2,3);
+      }
       if(k===6){
         const ember='#ff7144', amber='#ffce67',up=Math.sin(time/165)>0;
         r(ink,36,15,16,13);r(ink,38,13,12,17);

@@ -162,7 +162,7 @@ window.PYTHON = [
 window.SOURCES = [
   ['CIS Control 1', 'Free Roam asset tracking and reconciliation.', 'https://www.cisecurity.org/controls/inventory-and-control-of-enterprise-assets'],
   ['CIS Control 6', 'Crosscurrent role changes and access checks.', 'https://www.cisecurity.org/controls/access-control-management'],
-  ['CIS Control 8', 'Reviewing application and network records together.', 'https://www.cisecurity.org/controls/audit-log-management'],
+  ['CIS Control 8', 'Reviewing logs in Crosscurrent and testing alerts in the Underground.', 'https://www.cisecurity.org/controls/audit-log-management'],
   ['NIST NICE Framework', 'Practical tasks and skills for Highrise.', 'https://csrc.nist.gov/pubs/sp/800/181/r1/final'],
   ['SQLite SELECT', 'Joins, missing records and row filters.', 'https://www.sqlite.org/lang_select.html'],
   ['NIST SP 800-61 Rev. 3', 'Incident recovery priorities, validation and public updates.', 'https://csrc.nist.gov/pubs/sp/800/61/r3/final'],

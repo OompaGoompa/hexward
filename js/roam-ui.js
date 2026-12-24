@@ -209,7 +209,7 @@ window.RoamUI=function(A,helpers){
       <p>Each district keeps your evidence until you return.</p>
       ${R.sites.map((c,i)=>`<button class="rm-choice" data-station="${i}" ${!can||s.area===i?'disabled':''}>
         <b>${c.area}${s.area===i?' · Here':''}</b><br>${c.name} · ${R.has(s,i)?'✓ ':''}${c.gear}</button>`).join('')}</section>
-      ${!can?button('station',s.room?'Exit to street':'Walk to tram'):''}${button('play','Back to patrol',true)}`);
+      ${can?'<button class="btn ug-lift" data-ug="base">↓ Platform 09 · Underground</button>':button('station',s.room?'Exit to street':'Walk to tram')}${button('play','Back to patrol',true)}`);
   }
   app.addEventListener('click',e=>{
     const b=e.target.closest('[data-roam],[data-station],[data-respond],[data-link-row],[data-call-choice]');

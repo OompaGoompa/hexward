@@ -1,6 +1,10 @@
 # Hexward
 
-[**Project roadmap**](ROADMAP.md) · Shipped through 4.1, Cyber City.
+[**Project roadmap**](ROADMAP.md) · Shipped through 4.2, The Hacker Underground.
+
+**4.2 · [The Hacker Underground](#the-hacker-underground)** opens Platform 09 beneath the tram tracks. Take on two rival crews in a three-round defensive league. Can you catch a real outage in the exercise logs without waking the whole city?
+
+<p><img src="docs/screenshots/underground-base.png" width="245" alt="Platform 09 with the rival captains and a passing tram"> <img src="docs/screenshots/underground-practice.png" width="245" alt="A duplicate report produces a false alarm during practice"> <img src="docs/screenshots/underground-race.png" width="245" alt="League results and a timed sequence of sensor reports"></p>
 
 **4.1 · [Free Roam](#free-roam)** opens Port Meridian on foot. From **HQ → Free Roam**, talk to Mira by the ferry terminal, follow the trail of a borrowed ticket reader and take a call about a suspicious fare sign. Ride the tram to three more districts and earn the Courier rig.
 
@@ -80,6 +84,37 @@ The lessons are written in our own words and checked against public sources, inc
 **Contracts unlock as you solve them.** A chapter stays locked until you have cleared the ones it builds on, so the difficulty ramps up instead of dropping you in at the deep end. The money you earn buys **upgrades** that change how you play — faster run speeds, analysts who raise every fee, a free first hint — and **office decor** you can customise. A six-part training record (Coding, Networks, Defence, Attack, Response, Engineering) fills in as you solve the contracts in each area.
 
 **The client networks are simulated.** HexCode also lets you check files you choose on your own device. These files stay local and their contents are left out of saved games. Use the skills only on systems you own or have written permission to test.
+
+## The Hacker Underground
+
+In **Free Roam**, walk to the **T** sign and take the service lift to **Platform 09**. You can also enter through **Range → Underground** or HexOS. Your first round adds a shortcut to HQ.
+
+**Ghost train.** An empty train has triggered a warning. The same event ID appears twice. Do you count two failures or one? Tune the grouping, duplicate handling, rolling window, threshold and live traffic filter. Test your rule on four practice traces and open a result to see the reports. Changing a setting requires another test.
+
+**Race the crews.** Lock the rule for eight fresh traces. Kestrel counts every delivery. Lantern waits for one extra event. Both are local computer rivals. The competition rewards accuracy and has no time limit. Everyone starts each round at 100, loses 15 for a miss and 10 for a false alarm. In a separate replay, identify the first minute that meets the brief to close the round. You can retry the replay without changing the heat score.
+
+**Pick your story.** Follow Rin to the ferry pier or join Noor in the museum vaults. Then share counts with the city radio team or cover the last trains independently. Five scenarios lead to four endings across repeat seasons. The highest three-round total wins. Under **Table**, [review a round](docs/screenshots/underground-review.png) to compare individual changes against the rule you used.
+
+**Build your hideout.** Earn 10 reputation for closing a round, 10 more for reaching 80 points and another 10 for beating both crews. The game keeps your best reputation for each round, up to 90. Each first clear pays $400, up to $1,200. Starting a new season clears the current table and round reviews. Your reputation, decor, endings and rewards carry over.
+
+| Reputation | Unlock |
+| --- | --- |
+| 0 | Mix two lighting schemes, two desks and two backdrops in Decor |
+| 20 | Ultraviolet neon |
+| 40 | Hologram desk |
+| 60 | Constellation wall and the Vesper bat companion |
+
+<p><img src="docs/screenshots/underground-amber.png" width="245" alt="Sunset lights, waveform desk and a skyline mural"> <img src="docs/screenshots/underground-final.png" width="245" alt="Champions on the ultraviolet platform with a hologram desk"> <img src="docs/screenshots/underground-bat.png" width="245" alt="Vesper equipped beside the operator"></p>
+
+### Run the league reader
+
+From **Play** or a saved round under **Table**, save both files together. Run the following with Python 3.8 or later.
+
+```sh
+python league.py heat.json
+```
+
+The script compares each first page minute (`got`) with the brief (`want`). A `null` means the rule stayed quiet. Practice is available before lock-in. The eight competition traces appear after you lock your rule. To study a false alarm, copy the file, change one element in `rule` and run the reader on that copy. Keep `policy` unchanged for a fair comparison. The [curriculum](CURRICULUM.md#the-hacker-underground) explains the fields. The reader uses fictional records locally.
 
 ## Free Roam
 
@@ -372,6 +407,7 @@ Use **Goals → Track at HQ** to follow a reward. Existing campaign progress cou
 | Director coat | All four Highrise promotions |
 | Tide visor | Restore all four Crosscurrent districts |
 | Courier rig | Collect all four Free Roam tools |
+| Vesper bat | Earn 60 Underground reputation |
 
 **Kit** upgrades are permanent and work with any appearance. The comms pack costs $250. The signal array costs $500 after all four identity reviews. The relay core costs $850 after all six network shifts. Buy them in sequence. Each level adds $5 to correct On call responses, up to $15 extra per correct handoff. Every learning exercise is available without buying gear.
 
@@ -583,6 +619,7 @@ It then opens full screen and works without a connection.
 | Highrise recruitment, promotions, SQL practicals, tower and SQLite export | `labs/highrise.js`, `js/highrise.js`, `js/highrise-ui.js`, `js/highrise-art.js`, `js/highrise-export.js` |
 | Crosscurrent transfers, site visits, city and office artwork, Python audit | `labs/crosscurrent.js`, `js/crosscurrent.js`, `js/cross-ui.js`, `js/meridian-art.js`, `js/cross-export.js` |
 | Free Roam streets, interiors, staff, calls, rewards and Python reader | `labs/roam.js`, `labs/street-calls.js`, `js/roam.js`, `js/roam-art.js`, `js/roam-ui.js`, `js/roam-export.js` |
+| Underground league, alert scoring, Platform 09 and Python comparison | `labs/underground.js`, `js/underground.js`, `js/under-art.js`, `js/under-ui.js`, `js/under-export.js` |
 | Port Meridian clients, dispatches and exercises | `labs/harbour.js`, `labs/districts.js` |
 | On-call incidents, calendar, company, files and terminal | `js/operations.js`, `js/operations-ui.js` |
 | HexOS screens, city graphics, rule execution and Python downloads | `js/hexos.js`, `js/skyline.js`, `js/harbour.js` |

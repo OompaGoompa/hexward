@@ -1,10 +1,10 @@
 # Hexward roadmap
 
-**Playable now · [4.1 Cyber City · Free Roam](README.md#free-roam)**
+**Playable now · [4.2 The Hacker Underground](README.md#the-hacker-underground)**
 
-Open **HQ → Free Roam** and walk to Mira by the ferry terminal. Someone borrowed a ticket reader for the morning rush. Find its tag, check the loan office and decide whether it can stay in service.
+Open **Range → Underground** or walk to the tram in **Free Roam** and choose **Platform 09**. Rin and Noor are running a three-round detection league below Port Meridian. An empty train just triggered an alarm. Can you prove when an engineer should have been called?
 
-Open the four district lockers to earn the [Courier rig](docs/screenshots/roam-rig.png). Tap your character in **HQ** or **Shop** to [customise your operator](README.md#your-operator), set a reward goal and upgrade the field kit.
+Earn 60 reputation for the [Vesper bat](docs/screenshots/underground-bat.png). Tap your character in **HQ** or **Shop** to [customise your operator](README.md#your-operator), set a reward goal and upgrade the field kit.
 
 [Getting started](README.md#run-it-on-your-computer) · [Curriculum and sources](CURRICULUM.md) · [Contributing](CONTRIBUTING.md)
 
@@ -12,6 +12,7 @@ Open the four district lockers to earn the [Courier rig](docs/screenshots/roam-r
 
 | Milestone | What you can play |
 | --- | --- |
+| **4.2 · [The Hacker Underground](CURRICULUM.md#the-hacker-underground)** | Tune alert rules against two simulated teams, choose a partner and a finale, review each round with Python and customise the hidden Platform 09 base. |
 | **4.1 · [Free Roam](CURRICULUM.md#free-roam)** | Explore four neighbourhoods and eight interiors. Check borrowed equipment, answer unexpected calls and collect four tools. Run a Python asset review with the same data. |
 | **4.0 · [Crosscurrent](CURRICULUM.md#crosscurrent)** | Plan coverage across four districts, investigate staff transfers, test repairs and send relief ahead. Review the same synthetic evidence with Python. |
 | **3.9 · [Highrise](CURRICULUM.md#highrise)** | Recruit three colleagues, specialise and earn four promotions through hands-on SQL reviews. Run your queries with Python and SQLite and save your career record. |
@@ -31,6 +32,15 @@ Open the four district lockers to earn the [Courier rig](docs/screenshots/roam-r
 | **2.5 · [HexOS and Incident Files](CURRICULUM.md#incident-files-and-detection-workshop)** | Investigate three linked incidents, verify recovery and test detection rules against a different shift. |
 
 The core game also includes **76 coding contracts**, **12 terminal labs** and night-shift alert triage. Client systems and incidents are simulated. Players can run the exported Python exercises locally and inspect the synthetic captures with real tools.
+
+## Inside 4.2
+
+- **Rivals.** Kestrel and Lantern use two different rules on the same eight competition traces. Compare their [results](docs/screenshots/underground-race.png) with your own. In a separate replay, pin down the first minute that meets the brief.
+- **Five scenarios, four endings.** Follow one of two captains after the depot qualifier, then choose the joint broadcast or the independent night watch. Each combination has an ending. Repeat seasons keep your best reputation for each round.
+- **Platform 09.** Mix three lighting schemes, three workstations and three backdrops. Compare the [original platform](docs/screenshots/underground-base.png), [sunset skyline](docs/screenshots/underground-amber.png) and [constellation wall](docs/screenshots/underground-final.png).
+- **Review.** Use the [round review](docs/screenshots/underground-review.png) to measure how a single change affects the score. Download that round’s [Python exercise](README.md#run-the-league-reader) before starting another season.
+
+**4.2 checks.** 1,696 automated game checks passed. The local reader matched 12,960 trace results. Browser playthroughs covered both captains and finales, a lost heat, a championship, the tram entrance, saved rules, cosmetics, reduced motion, phone layouts and desktop. Physical iPhone testing remains outstanding.
 
 ## Inside 4.1
 

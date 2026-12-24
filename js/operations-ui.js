@@ -144,6 +144,10 @@ window.OperationsUI = function (A, helpers) {
       files['review_'+(i+1)+'.py']=HighriseExport.python(i,r);
       files['query_'+(i+1)+'.sql']=Highrise.sql(r);
     });
+    if(Underground.active(A.G.under)&&A.G.under.desk.tested){
+      files['heat.json']=UnderExport.evidence(A.G.under);
+      files['league.py']=UnderExport.python;
+    }
     if(Roam.local(A.G.roam).clues===7){
       files['patrol.json']=RoamExport.evidence(A.G.roam);
       files['patrol.py']=RoamExport.python;
