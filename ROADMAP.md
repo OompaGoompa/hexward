@@ -1,12 +1,63 @@
 # Hexward roadmap
 
-**Playable now · [4.2 The Hacker Underground](README.md#the-hacker-underground)**
+**Playable now · [4.2 The Hacker Underground](README.md#the-hacker-underground)** · **Current focus · Playtesting**
 
-Open **Range → Underground** or walk to the tram in **Free Roam** and choose **Platform 09**. Rin and Noor are running a three-round detection league below Port Meridian. An empty train just triggered an alarm. Can you prove when an engineer should have been called?
+**The goal for 5.0** is to make Port Meridian feel like one city. A rule you tune below the tram tracks should affect which call wakes your crew. An upgrade you earn should give you a new way to help. When you leave a case, you should be able to explain what happened and reproduce the key finding with a real tool.
 
-Earn 60 reputation for the [Vesper bat](docs/screenshots/underground-bat.png). Tap your character in **HQ** or **Shop** to [customise your operator](README.md#your-operator), set a reward goal and upgrade the field kit.
+[Playtest 4.2](#playtest-42) · [Blackout Protocol](#43--blackout-protocol) · [Road to 5.0](#road-to-50) · [Shipped milestones](#shipped-milestones)
 
 [Getting started](README.md#run-it-on-your-computer) · [Curriculum and sources](CURRICULUM.md) · [Contributing](CONTRIBUTING.md)
+
+## Playtest 4.2
+
+Start at **HQ → Free Roam**. Walk to the **T** sign, find **Platform 09** and take on Rin and Noor. **Range → Underground** is the shortcut. If you want a copy of your progress, use **Record → Copy backup code**.
+
+### Three things to watch for
+
+- **Getting around.** Where did you hesitate or tap something that looked interactive? On a phone, can you still move comfortably when a street call arrives?
+- **Learning.** After the first heat, open **Table → Review round**. Can you explain one missed incident or false alarm and predict which setting would help?
+- **Coming back.** Leave a case halfway through, then return. Is the next step clear? Which reward would make you play another round?
+
+A useful playtest note can be one line. *“On my phone I finished the ferry job, tapped the locker and expected the new tool to appear on my belt.”* Include the device and a screenshot if the problem is visual.
+
+**Proposed 4.2.x polish pass.** Fix lost progress, blocked objectives and unreadable controls first. Then use the playtest to decide whether the next priority is navigation, clearer feedback or more variety. Check touch controls, offline relaunch and save recovery on a physical iPhone.
+
+## 4.3 · Blackout Protocol
+
+**First proposed build · One evening, two districts, one available crew.**
+
+At 18:10 the Waterfront departure board freezes. Across town, Harbour Radio is still broadcasting the old timetable. A third alert looks urgent, but its event ID matches one you already saw. The last commuter ferry leaves in twenty minutes. Where do you send the crew?
+
+1. **Investigate on foot.** Talk to Mira at the gate and Paz in the studio. Compare what each saw with the timestamps in HexOS. Decide whether the faults share a cause.
+2. **Commit a shift.** Send the crew to restore the feed or arrange a verified manual announcement first. Show the consequence in the queue, the street signs and the next call. Advance time when the player acts so there is room to read.
+3. **Put earlier work to use.** Offer a saved Underground rule alongside a starter rule. A Crosscurrent backup link can keep one feed current. Give fresh saves a complete route through the incident.
+4. **Prove recovery.** Check a new departure at both ends. Export the fictional event log and use Python to calculate how long each audience saw stale information. Replay the same evening with a different first decision.
+
+[Nightfall](README.md#nightfall) already covers recovery planning from the response tower. Blackout starts on the street while the cause is uncertain. **Expand to all four districts only when** two different response plans produce visible, explainable outcomes and the Python timeline agrees with the game.
+
+## Road to 5.0
+
+These are proposals in priority order. Version numbers help organise the ideas. Dates and scope stay open until playtesting.
+
+| Version | What you would play | What would make it worth shipping |
+| --- | --- | --- |
+| **4.4 · Field Kit** | Choose two tools before a shift. A portable display compares feeds on site. A battery pack keeps a monitor recording during a power cut. Show equipped gear on the operator and display earned trophies at HQ. | Two loadouts open different ways through the same case. A starter kit can still finish it. |
+| **4.5 · The Workshop** | Move from guided controls to editing a short Python check or SQL query. Run it on a local training file, then try an unseen shift with duplicate or missing records. | A player can explain a failed test, fix it and reproduce the result outside Hexward. |
+| **4.6 · After Hours** | Follow a recurring cast through night markets, storm closures and a festival. A promise made to a client changes who calls next and what help they offer. | Revisit a street and recognise the effect of a previous choice through dialogue, artwork and accessible text. |
+| **4.7 · Crew Command** | Pair Highrise recruits with mentors, assign work by specialty and write a handoff for the next shift. Give each colleague a personal case and an earned outfit. | The next crew can act on the evidence you left. An incomplete handoff causes a recoverable delay. |
+| **4.8 · Rival Seasons** | Rematch Kestrel and Lantern on fresh cases. Race a recording of your personal best or share a challenge code that generates the same fictional shift for a friend. | Both players can compare decisions offline without sharing a save, real logs or account details. |
+| **4.9 · Citywide Rehearsal** | Play a full linked case with beginner guidance, then replay with fewer prompts. Refine pixel art, movement, readable clues and the route back into a saved case. | Existing saves survive the upgrade. Test the complete route on desktop and physical phones, offline and with reduced motion. |
+| **5.0 · Port Meridian** | Run a company through a citywide season. Prepare staff and equipment, investigate a live incident, restore services and face the residents at a public debrief. | A newcomer can reach an ending. An experienced player can defend every major choice with evidence and export a private portfolio of their work. |
+
+### Ideas to try before committing
+
+- **The quiet shift.** Every alert has a legitimate explanation. Earn the best result by protecting service and documenting why escalation was unnecessary.
+- **One case, two desks.** Play a shift as the analyst, then take over as the engineer with only the notes you wrote.
+- **A city that remembers.** Hang a photo in HQ after a major recovery. Select it to revisit the street, your original decision and the outcome you never saw.
+
+### Keep through every release
+
+Keep practice local with synthetic records, explain the limits of each simulation and link lessons to primary sources in the [curriculum](CURRICULUM.md). Give every important visual clue a text equivalent. Keep accessibility features available from the start. Preserve offline play, backups and earned appearances.
 
 ## Shipped milestones
 
