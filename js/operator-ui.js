@@ -6,7 +6,7 @@ window.OperatorUI = function(A) {
   function card() {
     const key=gear().goal, goal=O.goals[key], count=goal.read(game());
     const reward=Object.values(O.slots).flat().find(x=>x.goal===key);
-    return `<button class="op-card" data-op-open><canvas width="40" height="52" aria-hidden="true"></canvas>
+    return `<button class="op-card" data-op-open><canvas width="${gear().look.buddy?68:40}" height="52" aria-hidden="true"></canvas>
       <span><b class="px">${esc(A.G.name)}</b><small>Customise · Field kit ${gear().level}/3</small>
       ${game().highrise.focus>=0?'<small>'+Highrise.title(game().highrise)+'</small>':''}
       <small class="op-goal">${reward.name} · ${count>=goal.max?'Unlocked':count+'/'+goal.max}</small>
@@ -52,6 +52,7 @@ window.OperatorUI = function(A) {
   }
   function rewards() {
     const destinations={identity:'data-iam="case"',under:'data-ug="base"',roam:'data-roam="play"',cross:'data-cc="home"',highrise:'data-hr="home"',director:'data-hr="home"',night:'data-nf="home"',cold:'data-ct="home"',turnstile:'data-ts="home"',intel:'data-uc="home"',cloud:'data-cl="home"',station:'data-bs="home"',yard:'data-yd="home"',works:'data-works="desk"',
+      intro:'data-first="start"',debut:'data-go="jobs"',trio:'data-go="jobs"',
       soc:'data-soc="watch" data-wave="0"',air:'data-air="board"',academy:'data-academy',master:'data-iam="case"'};
     return Object.keys(O.goals).map(key=>{
       const k=Object.keys(O.slots).find(k=>O.slots[k].some(item=>item.goal===key));

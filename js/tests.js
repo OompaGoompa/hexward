@@ -1102,6 +1102,24 @@
     say(!loss.win&&loss.gain<30,'A weak rule can lose the heat');
   }
 
+  {
+    const O=Operator,g={credits:0,done:{},operator:O.fresh(),induction:O.induction()};
+    say(!g.induction.step&&!g.induction.earned,'Legacy saves stay out of the tutorial');
+    say(!O.induction({step:'jobs',earned:1}).step&&!O.induction({step:'bad'}).step,'Invalid tutorial progress is ignored');
+    say(O.induction({step:'verify'}).step==='verify','The verification prompt resumes');
+    say(O.slots.skin.every((_,i)=>O.option(g,'skin',i).cost===0&&O.option(g,'skin',i).unlocked),'All skin tones are free');
+    say(!O.equip(g,'buddy',8)&&!O.equip(g,'jacket',9)&&!O.equip(g,'dye',7),'First shift gear starts locked');
+    g.induction=O.induction({step:'jobs',earned:true});
+    say(O.equip(g,'buddy',8)&&O.normalize(g.operator,g).look.buddy===8,'Pip persists after verification');
+    g.done['1']={a:true};g.done['2']={a:false};
+    say(O.equip(g,'jacket',9)&&!O.equip(g,'dye',7),'One contract earns the jacket');
+    g.done['2'].a=true;g.done['3']={a:true};
+    say(O.equip(g,'dye',7)&&O.normalize(g.operator,g).look.dye===7&&g.credits===0,'Three distinct solves earn Afterglow');
+    g.done={};g.induction=O.induction();
+    const look=O.normalize(g.operator,g).look;
+    say(!look.buddy&&!look.jacket&&!look.dye,'Restoring a save removes unearned pieces');
+  }
+
   say(SOURCES.length > 5 && SOURCES.every(x => x.length === 3 && /^https:\/\//.test(x[2])), 'sources have a name, a reason and a secure address');
   const h = document.createElement('h2'); h.textContent = R.fail.length ? `${R.fail.length} FAILED` : `All ${R.pass} tests passed`; h.className = R.fail.length ? 'no' : 'ok'; out.prepend(h);
 })();

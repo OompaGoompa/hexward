@@ -4,7 +4,7 @@ window.Operator = (function () {
   'use strict';
   const items=(...names)=>names.map(name=>({name}));
   const slots={
-    skin:items('Umber','Walnut','Amber','Honey','Rose','Sand'),
+    skin:items('Umber','Walnut','Amber','Honey','Rose','Sand','Ebony','Ivory'),
     cut:items('Sweep','Coils','Top knot','Buzz','Long','Locs'),
     hair:items('Midnight','Chestnut','Copper','Silver','Ocean','Berry'),
     jacket:[...items('Hoodie','Bomber'),{name:'Long coat',price:180},{name:'Storm shell',goal:'yard'},{name:'Response suit',goal:'soc'},{name:'Flight suit',goal:'cloud'},{name:'Glacier parka',goal:'cold'},{name:'Director coat',goal:'director'},{name:'Courier rig',goal:'roam'}],
@@ -12,8 +12,16 @@ window.Operator = (function () {
     gear:[...items('None','Frames','Headset'),{name:'Visor',price:200},{name:'Key lens',goal:'identity'},{name:'Crown',goal:'master'},{name:'Prism shades',goal:'turnstile'},{name:'Tide visor',goal:'cross'}],
     buddy:[...items('Solo'),{name:'Bit drone',price:250},{name:'Orbit cat',goal:'works'},{name:'Echo bot',goal:'air'},{name:'Beacon fox',goal:'station'},{name:'Moon jelly',goal:'intel'},{name:'Ember owl',goal:'night'},{name:'Vesper bat',goal:'under'}]
   };
+  // Append new pieces so existing save indices keep their meaning.
+  slots.buddy.push({name:'Pip',goal:'intro'});
+  slots.jacket.push({name:'Pulse jacket',goal:'debut'});
+  slots.dye.push({name:'Afterglow',goal:'trio'});
   const names={skin:'Skin',cut:'Style',hair:'Hair dye',jacket:'Outfit',dye:'Colour',gear:'Gear',buddy:'Buddy'};
+  const wins=g=>Object.values(g.done||{}).filter(d=>d.a).length;
   const goals={
+    intro:{label:'First shift tutorial',max:1,read:g=>g.induction?.earned?1:0},
+    debut:{label:'Contracts solved',max:1,read:g=>Math.min(1,wins(g))},
+    trio:{label:'Contracts solved',max:3,read:g=>Math.min(3,wins(g))},
     identity:{label:'Access Desk reviews',max:4,read:g=>g.identity.best.filter(Boolean).length},
     under:{label:'Underground reputation',max:60,read:g=>Math.min(60,Underground.rep(g.under))},
     roam:{label:'Free Roam tools',max:4,read:g=>Roam.count(g.roam)},
@@ -78,6 +86,11 @@ window.Operator = (function () {
     }
     return o;
   }
+  function induction(raw) {
+    const earned=raw?.earned===true;
+    const valid=['hq','verify'].includes(raw?.step)||(raw?.step==='jobs'&&earned);
+    return {step:valid?raw.step:'',earned};
+  }
   const bonus=g=>5*(g.operator?.level||0);
-  return {slots,names,goals,upgrades,fresh,normalize,option,equip,upgrade,earned,bonus};
+  return {slots,names,goals,upgrades,fresh,normalize,option,equip,upgrade,earned,bonus,induction};
 })();

@@ -7,7 +7,7 @@
   const mark = s => esc(s).split(/(`[^`]+`)/).map(p => p[0] === '`' && p.length > 1 ? `<code>${p.slice(1, -1)}</code>` : p.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*([^*\s][^*]*?)\*/g, '<em>$1</em>')).join('').replace(/\n/g, '<br>');
 
   /* ---------- progress ---------- */
-  const fresh = () => ({ v: 1, name: '', company: '', credits: 0, done: {}, code: {}, tries: {}, hints: {}, shop: {}, labs: {}, blocks: {}, shift: { n: 0, lvl: 1, best: 0, seen: 0, right: 0, miss: 0, false: 0 }, incidents: Incident.fresh(), harbour: Harbour.fresh(), air: Forensics.fresh(), soc: SOC.fresh(), academy: Academy.fresh(), works: Works.fresh(), yard: Yard.fresh(), identity: Identity.fresh(), station: Station.fresh(), cloud: Cloud.fresh(), intel: Intel.fresh(), turnstile: Turnstile.fresh(), cold: Cold.fresh(), night: Night.fresh(), highrise: Highrise.fresh(), cross: Crosscurrent.fresh(), roam: Roam.fresh(), under: Underground.fresh(), operator: Operator.fresh(), sound: true, all: false });
+  const fresh = () => ({ v: 1, name: '', company: '', credits: 0, done: {}, code: {}, tries: {}, hints: {}, shop: {}, labs: {}, blocks: {}, shift: { n: 0, lvl: 1, best: 0, seen: 0, right: 0, miss: 0, false: 0 }, incidents: Incident.fresh(), harbour: Harbour.fresh(), air: Forensics.fresh(), soc: SOC.fresh(), academy: Academy.fresh(), works: Works.fresh(), yard: Yard.fresh(), identity: Identity.fresh(), station: Station.fresh(), cloud: Cloud.fresh(), intel: Intel.fresh(), turnstile: Turnstile.fresh(), cold: Cold.fresh(), night: Night.fresh(), highrise: Highrise.fresh(), cross: Crosscurrent.fresh(), roam: Roam.fresh(), under: Underground.fresh(), operator: Operator.fresh(), induction: Operator.induction(), sound: true, all: false });
   let G = fresh();
   function valid(d) {
     const g = fresh(); if (!d || typeof d !== 'object' || d.v !== 1) return null; const str = (x, n) => typeof x === 'string' ? x.slice(0, n) : '', num = x => Number.isFinite(x) && x >= 0 ? Math.floor(x) : 0;
@@ -32,6 +32,7 @@
     g.cross = Crosscurrent.normalize(d.cross);
     g.roam = Roam.normalize(d.roam);
     g.under = Underground.normalize(d.under);
+    g.induction = Operator.induction(d.induction);
     g.operator = Operator.normalize(d.operator,g);
     SHOP.forEach(s => { const n = num((d.shop || {})[s.id]); if (n) g.shop[s.id] = Math.min(n, s.price.length); }); return g;
   }
@@ -89,28 +90,23 @@
   function sheet(cls, html) { closeSheet(); const s = el('section', { class: 'sheet ' + cls, role: 'dialog', 'aria-label': 'Message' }); s.innerHTML = html; app.append(s); s.addEventListener('click', e => { if (e.target.closest('[data-x]')) closeSheet(); }); const f = s.querySelector('.btn'); if (f) f.focus({ preventScroll: true }); return s; }
   const GO = { hq, jobs, range: () => R.range(), incidents: () => I.board(), detection: () => I.workshop(), manual, shop, record };
 
-  function title() {
-    app.className = ''; app.innerHTML = `<main class="scroll title"><canvas class="pix" id="tc" width="240" height="144" role="img" aria-label="Port Meridian at sunset"></canvas><div class="logo">Hexward</div><p style="text-align:center">Run a security company. Write real code. Learn cyber security from A to Z.</p>
-      <form id="start" class="box"><div><label class="cap" for="nm">Your name</label><input class="field" id="nm" maxlength="40" autocomplete="off" required></div><div><label class="cap" for="co">Your company's name</label><input class="field" id="co" maxlength="40" autocomplete="off" required></div><button class="btn" type="submit">Open for business</button></form>
-      <p class="cap" style="text-align:center">Never written code? Good. You start with one line.</p></main>`;
-    const cv = $('#tc'); loops.push({cv,fn:MeridianArt.site(cv,G,0)});
-    $('#start').addEventListener('submit', e => { e.preventDefault(); G.name = $('#nm').value.trim() || 'Trainee'; G.company = $('#co').value.trim() || 'My company'; save(); beep('good'); hq(); });
-  }
+  function title() { guide.create(); }
 
   function hq() {
     const n = nextM(), d = count(), T = total(), az = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(solved), azd = az.filter(Boolean).length;
     const office=Operations.offices[G.harbour.ops.office].name,area=Crosscurrent.sites[G.cross.area].area;
-    show('hq', `<div class="cc-hq"><canvas class="pix" id="oc" width="240" height="144" role="img" aria-label="${office}. ${azd} of 26 lights on the A to Z wall are lit."></canvas>
+    show('hq', `${guide.panel('hq')}<div class="cc-hq"><canvas class="pix" id="oc" width="240" height="144" role="img" aria-label="${office}. ${azd} of 26 lights on the A to Z wall are lit."></canvas>
       <button data-cc="home"><span>${office} · ${area}</span><b>${G.cross.active?'Resume SOC':'City'} →</b></button><button class="rm-start" data-roam="play">Free Roam →</button></div>
       ${Underground.rep(G.under)?OS.under.banner():''}
       ${profile.card()}
+      ${G.induction.step ? '' : guide.replay()}
       ${OS.card()}
       ${n ? `<section class="box"><div class="row" style="gap:14px"><div class="big-l">${n.id}</div><div><div class="sub">${d ? 'Next contract' : 'First contract'}: ${esc(n.client)}</div><h2 style="font-size:24px;line-height:28px">${esc(n.name)}</h2><div class="coin">$${pay(n)}</div></div></div><p>${mark(n.story)}</p><button type="button" class="btn" data-job="${n.id}">Take the contract</button>${d < 3 && !solved('1') ? '<button type="button" class="btn alt" data-job="1">New to code? Boot camp first</button>' : ''}</section>`
         : `<section class="box"><h2 style="font-size:24px;line-height:28px">Every contract cleared</h2><p>All ${T} contracts are complete, from the boot camp to the Magpie. Go back for missing stars, or open your record for your certificate.</p><button type="button" class="btn" data-go="record">See certificate</button></section>`}
       <section class="box"><div class="row" style="gap:14px;align-items:flex-start">${spr('router')}<div class="grow"><h2>${R.next() ? 'Range: ' + esc(R.next().name) : 'The Range'}</h2><p class="cap">${R.next() ? 'Hands on, in a real-style terminal. ' + esc(R.next().client) + ' needs you.' : 'Every lab is done. The night shift never ends, though.'}</p></div></div><div class="row">${R.next() ? `<button type="button" class="btn alt" data-lab="${R.next().id}">Open the terminal</button>` : ''}<button type="button" class="btn alt" data-shift="calm">Night shift</button></div></section>
       ${I.card()}
       <section class="box"><h2>${d} of ${T} contracts</h2><div class="meter" role="img" aria-label="${d} of ${T} done"><i style="width:${d / T * 100}%"></i></div><p class="cap">Three stars each: solve it, make your code work for other clients too, and pass the quiz. Contracts get harder and unlock as you go.</p><button type="button" class="btn alt" data-go="jobs">See all contracts</button></section>`);
-    profile.paintCard();
+    guide.paint();profile.paintCard();
     const cv = $('#oc');
     loops.push({cv,fn:MeridianArt.office(cv,G,az)});
   }
@@ -123,11 +119,12 @@
       body += `<section style="display:grid;gap:10px"><div class="row" style="gap:10px;align-items:center">${c.foe ? spr(c.foe) : ''}<div class="grow"><h3>${esc(c.name)} <span class="cap">${done}/${ms.length}</span></h3><p class="cap">${esc(openCh ? c.blurb : 'Locked. First solve: ' + (c.needs || []).join(', '))}</p></div></div>
         <div class="letters">${ms.map(m => { const o = open(m), cl = solved(m.id) ? 'done' : m === nx ? 'next' : o ? '' : 'locked'; return `<button type="button" class="tile ${cl}" ${o ? `data-job="${m.id}"` : 'disabled'} aria-label="${m.id}, ${esc(m.name)}, ${o ? stars(m.id).filter(Boolean).length + ' of 3 stars' : 'locked'}"><span class="l">${m.id}</span><span class="s">${starHTML(m.id)}</span></button>`; }).join('')}</div></section>`;
     });
-    show('jobs', body, 'Contracts');
+    show('jobs', G.induction.step==='jobs' ? guide.panel('jobs')+body : body, 'Contracts');
+    guide.paint();
   }
 
   function manual() {
-    show('manual', `<div><label class="cap" for="find">Search ${TERMS.length} terms</label><input class="field" id="find" type="search" autocomplete="off" autocapitalize="off" spellcheck="false"></div><div class="seg" role="tablist"><button type="button" role="tab" data-mt="t" aria-selected="true">Terms</button><button type="button" role="tab" data-mt="p" aria-selected="false">Python</button><button type="button" role="tab" data-mt="s" aria-selected="false">Sources</button></div><div id="mbody"></div>`, 'Field manual'); let tab = 't';
+    show('manual', `${guide.replay()}<div><label class="cap" for="find">Search ${TERMS.length} terms</label><input class="field" id="find" type="search" autocomplete="off" autocapitalize="off" spellcheck="false"></div><div class="seg" role="tablist"><button type="button" role="tab" data-mt="t" aria-selected="true">Terms</button><button type="button" role="tab" data-mt="p" aria-selected="false">Python</button><button type="button" role="tab" data-mt="s" aria-selected="false">Sources</button></div><div id="mbody"></div>`, 'Field manual'); let tab = 't';
     const draw = () => { const q = $('#find').value.trim().toLowerCase(), hit = a => a.some(x => x.toLowerCase().includes(q)); const b = $('#mbody'); if (tab === 't') { const L = TERMS.filter(t => hit([t[0], t[1]])); b.innerHTML = L.length ? `<dl>${L.map(t => { const m = MISSIONS.find(x => x.id === t[2]); return `<div><dt>${esc(t[0])}${open(m) ? `<button type="button" data-job="${t[2]}" aria-label="Open contract ${t[2]}">${t[2]}</button>` : ''}</dt><dd>${esc(t[1])}</dd></div>`; }).join('')}</dl>` : `<p>Nothing matches "${esc(q)}". Try a shorter word.</p>`; } else if (tab === 's') { const L = SOURCES.filter(x => hit([x[0], x[1]])); b.innerHTML = `<p class="cap" style="margin:14px 0">The lessons are checked against these. They are free, and worth reading. Hexward is not connected with, or approved by, any of them.</p>` + (L.length ? `<dl>${L.map(x => `<div><dt><a href="${esc(x[2])}" target="_blank" rel="noopener noreferrer">${esc(x[0])}</a></dt><dd>${esc(x[1])}</dd></div>`).join('')}</dl>` : `<p>Nothing matches "${esc(q)}".</p>`); } else { const L = PYTHON.filter(hit); b.innerHTML = L.length ? L.map(p => `<h3 style="margin:14px 0 6px">${esc(p[0])}</h3><pre class="code">${paint(p[1])}</pre>`).join('') : `<p>Nothing matches "${esc(q)}".</p>`; } };
     $('#find').addEventListener('input', draw); app.querySelectorAll('[data-mt]').forEach(x => x.addEventListener('click', () => { tab = x.dataset.mt; app.querySelectorAll('[data-mt]').forEach(y => y.setAttribute('aria-selected', y === x)); draw(); })); draw();
   }
@@ -295,9 +292,10 @@
     function win(src) {
       let bad = null; if (!m.fixed) for (let i = 1; i <= 6 && !bad; i++) { const r = Eng.headless(m, seed + i * 7919, src); if (!r.pass) bad = r.error ? `Python stopped with: ${r.error.message}.` : r.fail || r.goals.filter(x => !x.done).map(x => x.text + (x.note ? '. ' + x.note : '')).join('. '); }
       const d = G.done[m.id] = G.done[m.id] || { a: false, b: false, c: false, first: null, when: '' }, first = !d.a, bonus = !bad && !d.b; let earn = 0; if (first) { earn += pay(m); d.when = new Date().toISOString().slice(0, 10); } if (bonus) earn += 40; d.a = true; if (!bad) d.b = true; G.credits += earn; save(); beep('good'); msg.textContent = 'Contract complete.';
+      const unlock=first && count()===1?'Pulse jacket':first && count()===3?'Afterglow colour':'';
       const chapWon = chDone(m.ch), chp = CHAPTERS[m.ch], fin = m.id === 'ZZ';
       const banner = fin ? `<div class="hint" style="border-color:var(--yolk)"><b>Campaign complete.</b> You stopped the Magpie. Head back to HQ for HexOS and the Range.</div>` : chapWon ? `<div class="hint"><b>${esc(chp.name)} cleared.</b> A new set of contracts is unlocked.</div>` : '';
-      const s = sheet('good', `<h2>${fin ? 'The last contract' : 'Contract complete'}</h2><div class="stars" aria-label="${stars(m.id).filter(Boolean).length} of 3 stars">${starHTML(m.id)}</div><p>${mark(m.win)}</p>${banner}${bad ? `<div class="hint"><b>Second star missed.</b> Your code worked here, then failed for another client: ${esc(bad)}</div>` : m.fixed ? '' : '<p class="cap">Your code also passed on six other clients.</p>'}${earn ? `<div class="coin">+$${earn}</div>` : ''}<div class="row"><button type="button" class="btn" data-d>Debrief</button><button type="button" class="btn alt" data-x>Stay here</button></div>`); s.querySelector('[data-d]').onclick = () => debrief(m); const b = app.querySelector('[data-stage="2"]'); if (b) { b.disabled = false; b.style.opacity = 1; }
+      const s = sheet('good', `<h2>${fin ? 'The last contract' : 'Contract complete'}</h2><div class="stars" aria-label="${stars(m.id).filter(Boolean).length} of 3 stars">${starHTML(m.id)}</div><p>${mark(m.win)}</p>${banner}${unlock?`<p class="hint yes">${unlock} unlocked! Tap your portrait at HQ to equip it.</p>`:''}${bad ? `<div class="hint"><b>Second star missed.</b> Your code worked here, then failed for another client: ${esc(bad)}</div>` : m.fixed ? '' : '<p class="cap">Your code also passed on six other clients.</p>'}${earn ? `<div class="coin">+$${earn}</div>` : ''}<div class="row"><button type="button" class="btn" data-d>Debrief</button><button type="button" class="btn alt" data-x>Stay here</button></div>`); s.querySelector('[data-d]').onclick = () => debrief(m); const b = app.querySelector('[data-stage="2"]'); if (b) { b.disabled = false; b.style.opacity = 1; }
     }
     leave = () => { stop = true; clearTimeout(ft); }; load(); task(); keys(); pick(G.code[m.id] !== undefined && !solved(m.id) ? 'code' : 'task');
   }
@@ -328,6 +326,7 @@
   /* the parts that live in their own files */
   const shared = { $, app, esc, mark, beep, spr, sprites, still, paint, save, show, sheet, closeSheet, quiz, own, get G() { return G; }, loop: l => loops.push(l), leave: f => { leave = f; }, begin: () => { if (leave) { leave(); leave = null; } app.className = ''; } }, P = Practice(shared), R = RangeUI(shared), I = IncidentUI(shared);
   const OS = HexOS(shared), profile = OperatorUI(shared);
+  const guide = shared.guide = FirstShiftUI(shared, GO, job);
 
   /* keep the layout above the phone keyboard */
   const vv = window.visualViewport, fit = () => { document.documentElement.style.setProperty('--h', (vv ? Math.round(vv.height) : window.innerHeight) + 'px'); if (vv) app.style.transform = vv.offsetTop > 1 ? `translateY(${vv.offsetTop}px)` : ''; }; if (vv) { vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); } window.addEventListener('resize', fit); fit();

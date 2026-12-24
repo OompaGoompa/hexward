@@ -1,6 +1,10 @@
 # Hexward
 
-[**Project roadmap**](ROADMAP.md) · Shipped through 4.2, The Hacker Underground.
+[**Project roadmap**](ROADMAP.md) · Shipped through 4.2.2, First Shift.
+
+**4.2.2 · First Shift** lets you create an operator before opening your security company. Pick a skin tone, haircut, hair dye, jacket, colour and gear, or shuffle the free options. Follow Pip from HQ to the Range. Compare three sign-ins and decide how to check a new device with Mira. Open Jobs to equip Pip and start **Names**, the first coding lesson.
+
+Skip the tutorial anytime and restart from **HQ** or **Manual**. Existing operators keep their saves. Solve one contract for the **Pulse jacket** and three different contracts for **Afterglow**. Past solves count. Tap your portrait at HQ and open **Goals** to preview rewards or track one.
 
 **4.2 · [The Hacker Underground](#the-hacker-underground)** opens Platform 09 beneath the tram tracks. Take on two rival crews in a three-round defensive league. Can you catch a real outage in the exercise logs without waking the whole city?
 

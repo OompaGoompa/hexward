@@ -4,7 +4,8 @@ window.OperatorArt = (function () {
   'use strict';
   const skin=[
     ['#633b37','#8a4f42','#ae6450'],['#884d36','#b16748','#cb805e'],['#af6742','#da8958','#f4ac72'],
-    ['#c47b52','#f3a96c','#ffd494'],['#d98975','#ffb69a','#ffd5b6'],['#dda184','#ffcdac','#ffead3']
+    ['#c47b52','#f3a96c','#ffd494'],['#d98975','#ffb69a','#ffd5b6'],['#dda184','#ffcdac','#ffead3'],
+    ['#3a2330','#613731','#924f40'],['#e1ac98','#ffdfca','#fff1df']
   ];
   const hair=[
     ['#1b1c37','#303253','#545786'],['#462839','#794038','#ac6452'],['#883a2f','#d16038','#ff9e54'],
@@ -13,7 +14,7 @@ window.OperatorArt = (function () {
   const suits=[
     ['#104957','#168784','#64f7cd'],['#892e43','#dc4843','#ffa855'],['#452f75','#8456cd','#e1abff'],
     ['#1d3d87','#347adb','#84dfff'],['#9f5629','#ec982d','#fff087'],['#35618c','#b26ee2','#75ffda'],
-    ['#842c48','#f58749','#fff691']
+    ['#842c48','#f58749','#fff691'],['#542472','#d74694','#ffdb86']
   ];
   const ink='#090f23', boot='#202c47', trim='#465a78', pale='#f0f7ff';
   function sprite(x,look,level,time,buddy=true,action='') {
@@ -83,7 +84,13 @@ window.OperatorArt = (function () {
       r(ink,22,31,12,11);r('#bb4435',23,32,10,8);r('#ffad56',23,32,10,4);
       r(pale,26,34,4,3);r(glow,11,33,6,2);
     }
-    if(j!==8){r(ink,23,29,4,5);r(pale,24,30,2,3);r(glow,24,31,2,1);}
+    if(j===9){
+      r(boot,11,26,18,9);pair(dark,8,23,7,5);pair(glow,8,24,6,2);
+      pair(ink,7,28,5,4);pair(glow,7,29,4,1);
+      for(let i=0;i<6;i++)pair(i===Math.floor(time/170)%6?pale:glow,12+i,27+i,3,2);
+      r(cloth,18,32,4,3);
+    }
+    if(j!==8&&j!==9){r(ink,23,29,4,5);r(pale,24,30,2,3);r(glow,24,31,2,1);}
     for(let k=0;k<level;k++) r(glow,8,28+k*2,3,1);
     // Head silhouette and face.
     if(look.cut===4) {pair(ink,7,10,7,21);pair(root,8,12,5,18);pair(base,9,15,2,11);}
@@ -139,6 +146,19 @@ window.OperatorArt = (function () {
       if(k===1) {r(ink,34,21,3,4);r(glow,34,20,3,2);r(ink,50,21,3,4);r(glow,50,20,3,2);}
       if(k===3) {r(ink,43,14,1,5);r(glow,42,13,3,2);r('#b09bff',40,17,7,2);}
       r(glow,40,21,2,2);r(glow,45,21,2,2);r(glow,41,28,5,1);
+      if(k===8){
+        // Pip carries a miniature terminal with a blinking cursor.
+        const mint='#6fffe5',gold='#ffcd62',flap=Math.round(Math.sin(time/145)*2);
+        for(const s of [-1,1]){
+          const u=s<0?33:49;
+          r(ink,u,17+flap,6,8);r(gold,u+1,18+flap,4,4);r(pale,u+1,18+flap,3,1);
+        }
+        r(ink,35,16,17,12);r(ink,37,14,13,16);r(mint,36,17,15,10);r(mint,38,15,11,14);
+        r('#196779',38,26,11,2);r(ink,37,18,13,8);r(pale,38,16,5,1);
+        for(let i=0;i<5;i++)r(mint,39+2-Math.abs(2-i),19+i,2,1);
+        if(time%1000<650)r(gold,44,23,4,1);
+        r(ink,42,11,3,5);r(gold,42,11,3,3);
+      }
       if(k===7){
         const flap=Math.round(4*Math.sin(time/135));
         for(const d of [-1,1]){
@@ -205,13 +225,13 @@ window.OperatorArt = (function () {
       for(let j=0;j<8;j++) r(['#101e3b','#132546','#14284c','#1f3459','#274067','#334b74','#465784','#5c6590'][j],0,4+j*5,w,5);
       for(let j=0;j<25;j++) r(j%3?glow:pale,j*43%w,2+(j*j*3)%26,1,1);
       r('#ffe4ab',83,8,7,7);r('#ffe4ab',82,9,9,5);r('#132546',81,7,7,6);
-      for(let j=0;j<17;j++) {
+      for(let j=0;j<Math.ceil(w/7);j++) {
         const top=17+j*17%22;
         r('#0c1b32',7*j,top,8,45-top);
         for(let m=0;m<6;m++) if((j+m)%3)r(m%2?'#346a86':'#e5a667',7*j+1+3*(m%2),top+2+Math.floor(m/2)*3,2,1);
       }
       r('#0b1930',0,44,w,18);
-      for(let j=0;j<12;j++)r('#1c364a',j*10,44,1,18);
+      for(let j=0;j<w/10;j++)r('#1c364a',j*10,44,1,18);
       [45,49,55].forEach(y=>r('#1c364a',0,y,w,1));
       r('#162f49',center-24,51,48,5);r(glow,center-20,56,40,1);r(glow,center-23,52,46,1);
       r('#050e22',center-13,51,26,3);

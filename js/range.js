@@ -11,7 +11,7 @@ window.RangeUI = function (A) {
   /* ---------- the list ---------- */
   function range() {
     const S = A.G.shift, nx = next();
-    A.show('range', `<p>A pretend network with real commands. Every machine here is made up, so you cannot hurt anyone. You can still break the rules, so read the scope first.</p>
+    A.show('range', `${A.guide.panel('range')}<p>A pretend network with real commands. Every machine here is made up, so you cannot hurt anyone. You can still break the rules, so read the scope first.</p>
       ${shiftBox(S)}
       <button class="hx-launch ug-launch" data-ug="base">${spr('chip')}<span><b class="px">Underground</b><small>Platform 09 · Defensive league</small></span><span class="hx-arrow">→</span></button>
       <button class="hx-launch rm-launch" data-roam="play">${spr('user')}<span><b class="px">Free Roam</b><small>Walk the streets · Collect field equipment</small></span><span class="hx-arrow">→</span></button>
@@ -29,6 +29,7 @@ window.RangeUI = function (A) {
       <h2 class="tier">Hands-on labs</h2>
       <div style="display:grid;gap:8px">${LABS.map(l => { const o = open(l); return `<button type="button" class="lab${l === nx ? ' next' : ''}" ${o ? `data-lab="${l.id}"` : 'disabled'} aria-label="${esc(l.name)}, ${l.side}, ${o ? stars(l.id).filter(Boolean).length + ' of 3 stars' : 'locked'}">${spr(o ? l.sprite : 'lock')}<span class="grow"><b class="px">${esc(l.name)}</b><span class="sub">${l.side}. ${esc(l.client)}</span></span><span class="end"><span class="s stars">${starHTML(l.id)}</span><span class="coin">$${pay(l)}</span></span></button>`; }).join('')}</div>
       <p class="cap">Three stars each: finish it, finish it without being shown a command, and get the report right.</p>`, 'The Range');
+    A.guide.paint();
   }
   function shiftBox(S) {
     return `<section class="box"><div class="row" style="gap:14px;align-items:flex-start">${spr('cafe')}<div class="grow"><h2>Night shift</h2><p class="cap">${S.n ? `Level ${S.lvl}. ${S.n} shift${S.n > 1 ? 's' : ''} worked, best ${S.best} of 10.` : 'Ten alarms. Some are attacks and some are nothing. You decide.'}</p></div></div><div class="row"><button type="button" class="btn" data-shift="calm">Calm shift</button><button type="button" class="btn alt" data-shift="rush">Rush, double pay</button></div></section>`;

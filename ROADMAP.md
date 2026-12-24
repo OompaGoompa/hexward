@@ -1,6 +1,6 @@
 # Hexward roadmap
 
-**Playable now · [4.2 The Hacker Underground](README.md#the-hacker-underground)** · **Current focus · Playtesting**
+**Playable now · [4.2.2 First Shift](README.md)** · **Current focus · Playtesting**
 
 **The goal for 5.0** is to make Port Meridian feel like one city. A rule you tune below the tram tracks should affect which call wakes your crew. An upgrade you earn should give you a new way to help. When you leave a case, you should be able to explain what happened and reproduce the key finding with a real tool.
 
@@ -9,6 +9,8 @@
 [Getting started](README.md#run-it-on-your-computer) · [Curriculum and sources](CURRICULUM.md) · [Contributing](CONTRIBUTING.md)
 
 ## Playtest 4.2
+
+**First Shift · 4.2.2** adds character creation, a guided sign-in investigation and three early rewards. New players start at the creator. Returning players can start the tutorial from HQ or Manual without resetting progress. Can you tell which device needs a check, explain how you verified it and find your first coding contract?
 
 Start at **HQ → Free Roam**. Walk to the **T** sign, find **Platform 09** and take on Rin and Noor. **Range → Underground** is the shortcut. If you want a copy of your progress, use **Record → Copy backup code**.
 
