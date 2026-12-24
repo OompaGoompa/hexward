@@ -1,10 +1,10 @@
 # Hexward roadmap
 
-**Playable now · [3.6 Web Application Security](README.md#turnstile)**
+**Playable now · [3.7 Digital Forensics II](README.md#cold-trace)**
 
-**Next proposed milestone · 3.7 Digital Forensics II**
+**Next proposed milestone · 3.8 Cyber Crisis**
 
-Open **Range → Turnstile**. Festival passengers are waiting at Gull Point. Can you fix ticket reissue for assigned crew while keeping private receipts in the hands of their owners?
+Open **Range → Cold Trace**. A passenger saw an old departure notice at Summit Rail. Can you follow the transfer across three clocks and establish which version the board logged?
 
 Tap your character in **HQ** or **Shop** to [customise your operator](README.md#your-operator), set a reward goal and upgrade the field kit. The wardrobe brings the first career rewards into the game ahead of the proposed Career Mode expansion.
 
@@ -14,6 +14,7 @@ Tap your character in **HQ** or **Shop** to [customise your operator](README.md#
 
 | Milestone | What you can play |
 | --- | --- |
+| **3.7 · [Cold Trace](CURRICULUM.md#cold-trace)** | Verify copies, follow a Linux file through a rename and reconstruct a railway timeline with Python and SQLite. File four cases to earn the Glacier parka. |
 | **3.6 · [Turnstile](CURRICULUM.md#turnstile)** | Repair five ferry booking decisions, write regression tests, and run your code locally with Python. Open the festival gates and unlock Prism shades. |
 | **3.5 · [Undercurrent](CURRICULUM.md#undercurrent)** | Investigate five threat reports from the subsea observatory. Link local records, decide who needs to know, export a handoff and compare time windows with Python. Unlock the Moon jelly. |
 | **3.4 · [Cloudline](CURRICULUM.md#cloudline)** | Investigate four weather flights, change role and bucket policies and test 18 requests per flight in the game or with Python. Unlock the winged Flight suit. |
@@ -29,22 +30,21 @@ Tap your character in **HQ** or **Shop** to [customise your operator](README.md#
 
 The core game also includes **76 coding contracts**, **12 terminal labs** and night-shift alert triage. Client systems and incidents are simulated. Players can run the exported Python exercises locally and inspect the synthetic captures with real tools.
 
-**3.6 verification** includes 1,070 automated checks, phone and desktop browser playthroughs, backup restoration and offline reloads. Python and the game agreed on 840 decisions across 30 exported test files. Physical iPhone testing remains unverified.
+**3.7 verification** includes 1,113 automated checks, phone-size and desktop browser playthroughs, backup restoration and offline reloads. Forty Python readers agreed with the game on 250 events and rejected 80 altered inputs. Physical iPhone testing remains unverified.
 
-## Proposed milestones after 3.6
+## Proposed milestones after 3.7
 
 The order and scope may change. No release dates are set.
 
 | Milestone | Proposed player experience |
 | --- | --- |
-| **3.7 · Digital Forensics II** | Preserve evidence, examine filesystem records and reconstruct events across multiple devices. |
 | **3.8 · Cyber Crisis** | Manage a multi-day emergency, prioritise critical services and keep customers informed during recovery. |
 | **3.9 · Career Mode** | Recruit staff, specialise, earn promotions and complete advanced practical assessments. |
 | **4.0 · The Open Cyber World** | Run a persistent organisation where staffing, network and security decisions shape future incidents. See the effects in the city, at HQ and on the job. |
 
 ## Graphics goals for 4.0
 
-Use [Beacon Station in the storm](docs/screenshots/station-storm.png), [Cloudline at departure](docs/screenshots/cloud-flight.png), [the subsea observatory](docs/screenshots/intel-station.png) and [the festival finale](docs/screenshots/turnstile-finale.png) as the starting point for a game-wide pixel art pass.
+Use [Beacon Station in the storm](docs/screenshots/station-storm.png), [Cloudline at departure](docs/screenshots/cloud-flight.png), [the subsea observatory](docs/screenshots/intel-station.png), [the festival finale](docs/screenshots/turnstile-finale.png) and [Summit Rail in the snow](docs/screenshots/cold-station.png) as the starting point for a game-wide pixel art pass.
 
 - **Port Meridian.** Give each district a recognisable skyline and street life. Layer moving ferries, traffic, weather and window lights behind the action. Let the city reflect the time of day and which clients have recovered.
 - **Your crew.** Carry the player’s outfit, field kit and companion into each workplace. Add short animations for inspecting equipment, helping a teammate and celebrating a hard-earned promotion.

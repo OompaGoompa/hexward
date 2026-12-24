@@ -7,7 +7,7 @@
   const mark = s => esc(s).split(/(`[^`]+`)/).map(p => p[0] === '`' && p.length > 1 ? `<code>${p.slice(1, -1)}</code>` : p.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*([^*\s][^*]*?)\*/g, '<em>$1</em>')).join('').replace(/\n/g, '<br>');
 
   /* ---------- progress ---------- */
-  const fresh = () => ({ v: 1, name: '', company: '', credits: 0, done: {}, code: {}, tries: {}, hints: {}, shop: {}, labs: {}, blocks: {}, shift: { n: 0, lvl: 1, best: 0, seen: 0, right: 0, miss: 0, false: 0 }, incidents: Incident.fresh(), harbour: Harbour.fresh(), air: Forensics.fresh(), soc: SOC.fresh(), academy: Academy.fresh(), works: Works.fresh(), yard: Yard.fresh(), identity: Identity.fresh(), station: Station.fresh(), cloud: Cloud.fresh(), intel: Intel.fresh(), turnstile: Turnstile.fresh(), operator: Operator.fresh(), sound: true, all: false });
+  const fresh = () => ({ v: 1, name: '', company: '', credits: 0, done: {}, code: {}, tries: {}, hints: {}, shop: {}, labs: {}, blocks: {}, shift: { n: 0, lvl: 1, best: 0, seen: 0, right: 0, miss: 0, false: 0 }, incidents: Incident.fresh(), harbour: Harbour.fresh(), air: Forensics.fresh(), soc: SOC.fresh(), academy: Academy.fresh(), works: Works.fresh(), yard: Yard.fresh(), identity: Identity.fresh(), station: Station.fresh(), cloud: Cloud.fresh(), intel: Intel.fresh(), turnstile: Turnstile.fresh(), cold: Cold.fresh(), operator: Operator.fresh(), sound: true, all: false });
   let G = fresh();
   function valid(d) {
     const g = fresh(); if (!d || typeof d !== 'object' || d.v !== 1) return null; const str = (x, n) => typeof x === 'string' ? x.slice(0, n) : '', num = x => Number.isFinite(x) && x >= 0 ? Math.floor(x) : 0;
@@ -26,6 +26,7 @@
     g.cloud = Cloud.normalize(d.cloud);
     g.intel = Intel.normalize(d.intel);
     g.turnstile = Turnstile.normalize(d.turnstile);
+    g.cold = Cold.normalize(d.cold);
     g.operator = Operator.normalize(d.operator,g);
     SHOP.forEach(s => { const n = num((d.shop || {})[s.id]); if (n) g.shop[s.id] = Math.min(n, s.price.length); }); return g;
   }

@@ -73,6 +73,21 @@ Correct decisions earn $55 plus $5 per field kit level. Other decisions earn $12
 
 The exported scripts read [JSON](https://docs.python.org/3/library/json.html) records. The browser evaluates a bounded Python condition in the game interpreter. The downloaded version wraps that condition in a standalone Python function.
 
+## Cold Trace
+
+**Digital Forensics II** follows a railway notice from approval to display. Players work on a copy, preserve original timestamps, select relevant events and write a finding that another analyst can check. The sequence draws on [NIST SP 800-86](https://csrc.nist.gov/pubs/sp/800/86/final) and [RFC 3227 on handling evidence](https://www.rfc-editor.org/rfc/rfc3227.html).
+
+| Case | What to explain |
+| --- | --- |
+| Two departures | Why do two readable transfers have different checksums? A missing final newline changes the bytes. The intake digest covers the entire capture. Each record also has a separate digest for the notice itself. |
+| The moving file | What connects two paths? Follow the recorded rename on one filesystem within a single allocation. Another disk can reuse the same inode number. A mode change updates `ctime` while `mtime` can stay put. Linux `ctime` records status changes. See [inode(7)](https://man7.org/linux/man-pages/man7/inode.7.html). |
+| A minute fast | Why does the board seem to display a notice before receipt? Apply the timestamp’s [UTC offset](https://www.rfc-editor.org/rfc/rfc3339.html#section-4.2), then subtract the station’s measured 60-second error. Keep the original reading alongside the correction. |
+| Last train | Which revision did the board log? Group by transfer, order by corrected time and compare approval with display. A mismatch warrants review. The records alone cannot establish intent or tell us what a passenger saw. Replay to compare both outcomes. |
+
+**Practical exercise.** The [downloadable reader](README.md#cold-trace) checks the raw capture using Python’s [hashlib](https://docs.python.org/3/library/hashlib.html) before decoding JSON Lines. It uses [sqlite3](https://docs.python.org/3/library/sqlite3.html) to sort all records. Ask learners to identify the first event where the digest differs from approval, or explain why there is no such event within the assigned transfer.
+
+**Limits.** The game supplies fictional records, a trusted archive checksum and a known constant clock error. In an investigation, document how you obtained the reference and measured clock error, including uncertainty. A digest comparison alone cannot authenticate the source or prove authorship. The practice report records the handoff and analysis. A real chain of custody also needs a history of who handled the evidence, when, where and why.
+
 ## Turnstile
 
 At Gull Point the ferry booking team is preparing for a festival. Each change starts with a short Python decision function and a written requirement. Ask learners to run the opening draft, explain one incorrect decision, write a test that catches it and repair the function.

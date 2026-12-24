@@ -138,6 +138,11 @@ window.OperationsUI = function (A, helpers) {
   function snapshots() {
     const s = state(), call = s.ops.call;
     const files = {};
+    for (const r of A.G.cold.runs) if (Cold.verified(r)) {
+      files['rail-'+(r.i+1)+'.jsonl']=Cold.packet(r).data;
+      files['examine_'+(r.i+1)+'.py']=ColdExport.python(r);
+      if (r.filed) files['rail-case-'+(r.i+1)+'.txt']=ColdExport.report(r);
+    }
     for (const r of A.G.turnstile.runs) if (r.ran) {
       files['test_booking_'+(r.i+1)+'.py']=TurnstileExport.python(r);
     }

@@ -586,6 +586,32 @@ pre.code.given { border-left-color: var(--line); padding-top: 8px; padding-botto
   .iam-tabs button, .op-slots button, .op-choices button { font-size:12px; }
   .op-card small { font-size:12px; }
 }
+/* Cold Trace · working copies and a pinned timeline */
+.ct-launch { background:#25385d; border-color:#8ddaff; }
+.ct-launch b, .ct-launch .hx-arrow { color:#b1eaff; }
+#ct-pass { width:calc(100% + 32px); margin-inline:-16px; }
+.ct-tabs button { min-height:44px; font-size:clamp(11px,3.45vw,14px); }
+.ct-tabs button[aria-pressed=true] { background:#234c6b; border-bottom:3px solid #93ddff; }
+.ct-panel { background:#233b57; border-left:4px solid #9de3ff; }
+.ct-stack { display:grid; gap:10px; }
+.ct-stack .hx-entry > span:last-child { flex:none; color:#ffdc8d; }
+.ct-panel, .ct-item, .ct-tray { font-size:14px; overflow-wrap:anywhere; }
+.ct-item { background:#0b1931; gap:7px; }
+.ct-item small { color:#bad9fa; font-size:13px; display:block; }
+.ct-row { border-top:1px solid #395b81; padding-top:9px; }
+.ct-hash summary { cursor:pointer; color:#ffe1a0; min-height:44px; padding:11px 0; font-size:13px; }
+.ct-hash code, .ct-item code, .ct-panel code { display:block; font:13px/18px var(--mono); overflow-wrap:anywhere; }
+.ct-tray { display:flex; align-items:center; justify-content:space-between; gap:10px; position:sticky; top:0; padding:6px 10px; background:#19263e; box-shadow:0 3px 0 #81adc9; z-index:1; }
+.ct-tray .btn { flex:none; font-size:13px; padding-inline:11px; }
+.ct-tray span { color:#bef4ff; font-size:13px; }
+.ct-choice, .ct-item [data-ct-pin] { background:#214664; min-height:44px; padding:10px; }
+.ct-choice { text-align:left; background:#10263d; border-left:3px solid #7298cb; }
+.ct-item [data-ct-pin][aria-pressed=true] { color:#0c233f; background:#a5f4ee; }
+.ct-item [data-ct-pin]:disabled { cursor:default; }
+.ct-ok { color:#95f4d2; }
+.ct-warn { color:#ffc49a; }
+.ct-panel .cmd { white-space:pre-wrap; overflow-wrap:anywhere; }
+#ct-verify { width:100%; min-height:44px; font-size:13px; }
 /* Turnstile · ferry booking code review */
 .ts-launch { background:#4c2448; border-color:#ff94bf; }
 .ts-launch b, .ts-launch .hx-arrow { color:#ffbad8; }

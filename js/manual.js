@@ -160,6 +160,9 @@ window.PYTHON = [
 /* Where the lessons come from: [name, what it shaped, address]. Hexward explains everything in its own words
    and is not connected with, or approved by, any of them. */
 window.SOURCES = [
+  ['NIST SP 800-86', 'Integrating forensic techniques into incident response.', 'https://csrc.nist.gov/pubs/sp/800/86/final'],
+  ['RFC 3227', 'Evidence handling, clock error and custody records.', 'https://www.rfc-editor.org/rfc/rfc3227.html'],
+  ['Linux inode manual', 'File identity, modification and status change times.', 'https://man7.org/linux/man-pages/man7/inode.7.html'],
   ['OWASP Session Management', 'Session expiry and logout in Turnstile.', 'https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html'],
   ['OWASP Authorization', 'Server checks and regression tests for each booking.', 'https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html'],
   ['OWASP CSRF Prevention', 'Protecting state changes in Turnstile.', 'https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html'],

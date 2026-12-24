@@ -12,6 +12,8 @@ For Undercurrent changes, `python tools/check_intel.py` compares the exported Py
 
 For Turnstile changes, run `python tools/check_turnstile.py` in a trusted checkout with Python 3.8+ and Node.js. It checks the exported functions against the browser interpreter and runs each generated `unittest` suite, including drafts expected to fail.
 
+For Cold Trace changes, run `python tools/check_cold.py` in a trusted checkout with Python 3.8+ and Node.js. It runs 40 exported readers, compares their SQLite timelines with the game and checks that altered bytes fail before decoding.
+
 ## Anatomy of a mission
 
 Missions live in `missions/`. Each one is a single `mission({ ... })` call.

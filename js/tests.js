@@ -851,6 +851,44 @@
     say(!corrupt.runs[0].shipped&&!corrupt.runs[0].ran&&T.normalize().runs.length===5,'bad drafts cannot be marked shipped on import');
   }
 
+  // Cold Trace · preserve the capture and rebuild the timeline
+  {
+    const C=Cold,X=ColdExport,g={cold:C.fresh(),credits:0,operator:Operator.fresh()};
+    const restore=()=>C.normalize(JSON.parse(JSON.stringify(g.cold)));
+    const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+    C.cases.forEach((c,i)=>{
+      const r=g.cold.runs[i],p=C.packet(r),k=p.hashes.indexOf(p.master),rows=C.relevant(r);
+      const check=(ok,label)=>say(ok,'Cold Trace '+(i+1)+' · '+label);
+      check(C.available(g.cold,i)&&!C.available(g.cold,i+1)&&!C.replay(g.cold,i),'sequential intake');
+      check(!C.accept(r,k)&&!C.pin(r,rows[0].id)&&!X.python(r)&&!X.report(r),'unverified evidence stays isolated');
+      check(C.compare(r)&&!C.accept(r,1-k)&&p.copies[1-k]+'\n'===p.data&&C.accept(r,k)&&C.verified(r),'final LF changes the digest');
+      check(X.python(r).includes(p.master)&&!C.accept(r,k)&&same(restore(),g.cold),'verified transfer and reference survive restore');
+      check(same(p,C.packet(C.start(i,r.seed)))&&new Set(p.records.map(e=>e.id)).size===p.records.length,'stable capture with distinct record IDs');
+      if(i===1)check(p.records.some(e=>e.inode===p.inode&&e.volume==='LAB')&&rows.every(e=>e.volume==='RAIL'&&e.mtime===rows[0].mtime)&&rows[2].ctime>rows[1].ctime,'same number on spare volume and later status change');
+      if(i===2)check(Date.parse(rows[1].recorded)>Date.parse(rows[2].recorded)&&C.utc(rows[1])<C.utc(rows[2])&&Date.parse(rows[1].recorded)-Date.parse(C.utc(rows[1]))===60000,'clock error distinct from offset');
+      check(rows.length===(i===3?4:3)&&!C.pin(r,'missing')&&rows.every(e=>C.pin(r,e.id)&&same(restore(),g.cold)),'resume each selection');
+      check(!C.file(g,i,C.target(r))&&C.check(r)==='linked'&&!C.pin(r,rows[0].id)&&!X.report(r),'lock verified sequence before filing');
+      const out=C.file(g,i,C.target(r)),report=X.report(r);
+      check(out?.pay===c.pay&&out.score===3&&!C.file(g,i,C.target(r))&&same(restore(),g.cold),'pay once and restore filed case');
+      check(p.hashes.every(h=>report.includes(h))&&rows.every(e=>report.includes(e.recorded)&&report.includes(C.utc(e))),'receipt retains both hashes and both times');
+    });
+    say(g.credits===1150&&C.stars(g.cold)===12&&Operator.equip(g,'jacket',6),'Summit Rail unlocks Glacier parka');
+    const first=C.target(g.cold.runs[3]);
+    C.replay(g.cold,3);
+    const r=g.cold.runs[3],p=C.packet(r),rows=C.relevant(r);
+    C.compare(r);C.accept(r,p.hashes.indexOf(p.master));
+    const other=p.records.find(e=>!rows.includes(e));
+    C.pin(r,other.id);rows.slice(1).forEach(e=>C.pin(r,e.id));
+    say(C.check(r)==='scope'&&C.pin(r,other.id)&&C.pin(r,rows[0].id)&&C.check(r)==='order','separate wrong transfer and wrong chronology feedback');
+    r.pins.slice().forEach(id=>C.pin(r,id));rows.forEach(e=>C.pin(r,e.id));
+    say(C.check(r)==='linked'&&C.target(r)!==first&&C.file(g,3,first)?.ok===false&&same(restore(),g.cold),'replay requires a new finding');
+    const result=C.file(g,3,C.target(r));
+    say(result.pay===0&&result.score===1&&C.stars(g.cold)===12&&g.credits===1150,'revision retains best and cannot farm credits');
+    const bad=JSON.parse(JSON.stringify(g.cold));
+    bad.runs[0].copy=1-bad.runs[0].copy;
+    say(!C.normalize(bad).runs[0].filed&&!C.normalize().best.some(Boolean),'reject excluded copy on import and migrate older profiles');
+  }
+
   say(SOURCES.length > 5 && SOURCES.every(x => x.length === 3 && /^https:\/\//.test(x[2])), 'sources have a name, a reason and a secure address');
   const h = document.createElement('h2'); h.textContent = R.fail.length ? `${R.fail.length} FAILED` : `All ${R.pass} tests passed`; h.className = R.fail.length ? 'no' : 'ok'; out.prepend(h);
 })();

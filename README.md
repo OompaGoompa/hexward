@@ -1,8 +1,10 @@
 # Hexward
 
-[**Project roadmap**](ROADMAP.md) · Shipped through 3.6 with [graphics goals for 4.0](ROADMAP.md#graphics-goals-for-40).
+[**Project roadmap**](ROADMAP.md) · Shipped through 3.7 with [graphics goals for 4.0](ROADMAP.md#graphics-goals-for-40).
 
-**3.6 · [Turnstile](#turnstile)** puts you on the ferry booking team at festival time. Open **Range → Turnstile** or find it in **HexOS**. Repair five Python conditions, build regression tests and unlock Prism shades.
+**3.7 · [Cold Trace](#cold-trace)** takes you to Summit Rail. Two departure notices share a filename. Which one reached the board? Open **Range → Cold Trace** or find it in **HexOS**. Follow the evidence in four cases and earn the Glacier parka.
+
+**[Turnstile](#turnstile)** puts you on the ferry booking team at festival time. Open **Range → Turnstile** or find it in **HexOS**. Repair five Python conditions, build regression tests and unlock Prism shades.
 
 **[Undercurrent](#undercurrent)** takes you 80 metres below Port Meridian to investigate five threat reports. Open **Range → Undercurrent** or find it in **HexOS**. Follow a signal across two sources and earn the Moon jelly companion.
 
@@ -66,6 +68,31 @@ The lessons are written in our own words and checked against public sources, inc
 **Contracts unlock as you solve them.** A chapter stays locked until you have cleared the ones it builds on, so the difficulty ramps up instead of dropping you in at the deep end. The money you earn buys **upgrades** that change how you play — faster run speeds, analysts who raise every fee, a free first hint — and **office decor** you can customise. A six-part training record (Coding, Networks, Defence, Attack, Response, Engineering) fills in as you solve the contracts in each area.
 
 **The client networks are simulated.** HexCode also lets you check files you choose on your own device. These files stay local and their contents are left out of saved games. Use the skills only on systems you own or have written permission to test.
+
+## Cold Trace
+
+<p>
+  <img src="docs/screenshots/cold-station.png" width="245" alt="Summit Rail station and the four investigations">
+  <img src="docs/screenshots/cold-copy.png" width="245" alt="Comparing the two transfers with the archive checksum">
+  <img src="docs/screenshots/cold-finale.png" width="245" alt="Last train case filed at the snowy station">
+</p>
+
+1. In **Copy**, choose **Hash both transfers**. Compare the SHA-256 values with the archive reference and select a working copy. One transfer lost a single newline.
+2. In **Trace**, pin the relevant events in time order. Tap a digest to read it in full. Watch for a file that changes name and a clock that runs fast. Use **Show corrected UTC** to compare devices across midnight.
+3. Press **Check**, then **File**. Choose the finding you can defend and save the report. Each case earns a star for filing, one for a correct first timeline and one for a correct first finding.
+
+The four cases pay **$1,150** on first completion and offer **12 stars**. Filing the last case unlocks the [Glacier parka](docs/screenshots/cold-parka.png). Replay it to investigate a different outcome. Best scores and rewards carry over.
+
+**Run the investigation locally.** In **Kit**, save `examine.py`, `evidence.jsonl` and `excluded.jsonl` from the same case to one folder. Open a terminal there with Python 3.8+.
+
+```sh
+python examine.py evidence.jsonl
+python examine.py excluded.jsonl
+```
+
+The first command verifies the raw bytes, loads the fictional records into an in-memory SQLite database and prints all events in corrected UTC order. Find your transfer in that output. The second command should stop with a checksum mismatch before reading any records. You can also select either exercise file in **Kit** to check its bytes locally. The game never uploads or saves the selected file.
+
+In **HexOS → Files**, the first case uses `rail-1.jsonl` and `examine_1.py`. Filing adds `rail-case-1.txt`. Save your report before starting a replay. See the [lessons and sources](CURRICULUM.md#cold-trace).
 
 ## Turnstile
 
@@ -215,6 +242,7 @@ Use **Goals → Track at HQ** to follow a reward. Existing campaign progress cou
 | Flight suit | Four Cloudline flights |
 | Moon jelly | Five Undercurrent reports |
 | Prism shades | Five Turnstile releases |
+| Glacier parka | Four Cold Trace cases |
 
 **Kit** upgrades are permanent and work with any appearance. The comms pack costs $250. The signal array costs $500 after all four identity reviews. The relay core costs $850 after all six network shifts. Buy them in sequence. Each level adds $5 to correct On call responses, up to $15 extra per correct handoff. Every learning exercise is available without buying gear.
 
@@ -421,6 +449,7 @@ It then opens full screen and works without a connection.
 | Cloudline flights, policy tests, rooftop scene and Python exercise | `labs/cloud.js`, `js/cloud.js`, `js/cloud-ui.js`, `js/cloud-art.js`, `js/cloud-export.js` |
 | Undercurrent bulletins, evidence, subsea scene and handoffs | `labs/intel.js`, `js/intel.js`, `js/intel-ui.js`, `js/intel-art.js`, `js/intel-export.js` |
 | Turnstile booking policies, player tests, festival pier and Python export | `labs/turnstile.js`, `js/turnstile.js`, `js/turnstile-ui.js`, `js/turnstile-art.js`, `js/turnstile-export.js` |
+| Cold Trace evidence, timelines, mountain station and Python reader | `labs/cold.js`, `js/cold.js`, `js/cold-ui.js`, `js/cold-art.js`, `js/cold-export.js` |
 | Port Meridian clients, dispatches and exercises | `labs/harbour.js`, `labs/districts.js` |
 | On-call incidents, calendar, company, files and terminal | `js/operations.js`, `js/operations-ui.js` |
 | HexOS screens, city graphics, rule execution and Python downloads | `js/hexos.js`, `js/skyline.js`, `js/harbour.js` |

@@ -51,6 +51,14 @@ window.OperatorArt = (function () {
       pair(pale,9,25,6,3);pair(dark,12,28,4,7);pair('#ffc568',13,28,2,7);
       pair(ink,10,33,6,2);pair(glow,7,30,4,2);r('#ffc568',17,34,6,2);
     }
+    if(j===6) {
+      // Thick quilted parka with a snowy collar and reflective cuffs.
+      pair(ink,7,33,7,8);r(dark,10,33,20,7);r(cloth,11,33,18,6);
+      for(const y of [30,33,36])pair(dark,11,y,8,1);
+      pair('#95c8ea',7,25,9,4);pair(pale,7,24,7,3);pair(pale,12,25,5,4);
+      pair(glow,7,31,4,2);pair(ink,12,35,4,3);pair('#b7ebff',12,35,4,1);
+      r(ink,19,27,2,13);r('#ffe698',19,29,2,2);
+    }
     r(ink,23,29,4,5);r(pale,24,30,2,3);r(glow,24,31,2,1);
     for(let k=0;k<level;k++) r(glow,8,28+k*2,3,1);
     // Head silhouette and face.
