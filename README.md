@@ -1,8 +1,12 @@
 # Hexward
 
-[**Project roadmap**](ROADMAP.md) · See what shipped through 3.1, what’s next for Enterprise Identity in 3.2 and the proposed path to 4.0.
+[**Project roadmap**](ROADMAP.md) · Shipped through 3.2 and proposed milestones through 4.0.
 
-**3.1 · Switchyard** adds six network operations shifts at Gull Point Ferries. Open **Range → Switchyard** or find it in **HexOS**. Configure the switch, write and reorder firewall rules, repair DNS, read packets and keep the terminal online during a storm. Download a real PCAP containing the simulated traffic and inspect it with Wireshark or Python.
+**3.2 · Enterprise Identity** adds four linked access reviews at Gull Point Ferries. Open **HQ → Open HexOS → Access Desk**. Onboard Ari, handle a transfer, investigate disputed activity and close a contractor’s access. Use Python to examine the same records locally.
+
+**Customise your operator** by tapping your name in **HQ** or **Shop**. Try different looks against the harbour skyline, unlock companions and upgrade your field kit. Track a reward at HQ while you play.
+
+**Switchyard** offers six network operations shifts at Gull Point Ferries. Open **Range → Switchyard** or find it in **HexOS**. Configure the switch, write and reorder firewall rules, repair DNS, read packets and keep the terminal online during a storm. Download a real PCAP containing the simulated traffic and inspect it with Wireshark or Python.
 
 **Change Window** is a three-week service desk campaign. Open **HQ → Open HexOS → Service desk**. Run a team, handle nine customer requests and keep four systems working through a storm. Your staff, installed versions, invoices and customer trust carry forward. Existing saves keep their progress.
 
@@ -54,6 +58,47 @@ The lessons are written in our own words and checked against public sources, inc
 **Contracts unlock as you solve them.** A chapter stays locked until you have cleared the ones it builds on, so the difficulty ramps up instead of dropping you in at the deep end. The money you earn buys **upgrades** that change how you play — faster run speeds, analysts who raise every fee, a free first hint — and **office decor** you can customise. A six-part training record (Coding, Networks, Defence, Attack, Response, Engineering) fills in as you solve the contracts in each area.
 
 **The client networks are simulated.** HexCode also lets you check files you choose on your own device. These files stay local and their contents are left out of saved games. Use the skills only on systems you own or have written permission to test.
+
+## Your operator
+
+<p>
+  <img src="docs/screenshots/operator.png" width="260" alt="Nova trying the Storm shell and Bit drone in the operator wardrobe">
+  <img src="docs/screenshots/hq.png" width="260" alt="Nova and the drone at HQ with 29 of 30 stars toward the crown">
+</p>
+
+*Example profile with earned and purchased gear equipped.*
+
+Tap your character at HQ or in the Shop. **Look** lets you preview any piece, including locked rewards. Choose a skin tone, hairstyle, hair dye, outfit, colour, accessory and companion. Equip free pieces or spend earned credits on a long coat, gold colour, visor or Bit drone. Purchased pieces stay available to re-equip. The first desk in your office reflects your look.
+
+Use **Goals → Track at HQ** to follow a reward. Existing campaign progress counts. The crown requires all 30 stars across Access Desk and Switchyard. Replays can improve best scores.
+
+| Earn this | Complete this goal |
+| --- | --- |
+| Key lens | Four Access Desk reviews |
+| Storm shell | Six Switchyard shifts |
+| Aurora colour | Three Academy badges |
+| Orbit cat | Nine Change Window tickets |
+| Echo bot | Four Dead Air investigations |
+| Response suit | Three SOC emergencies |
+| Crown | 12 identity stars and 18 network stars |
+
+**Kit** upgrades are permanent and work with any appearance. The comms pack costs $250. The signal array costs $500 after all four identity reviews. The relay core costs $850 after all six network shifts. Buy them in sequence. Each level adds $5 to correct On call responses, up to $15 extra per correct handoff. Every learning exercise is available without buying gear.
+
+## Enterprise Identity
+
+In **Access Desk**, use **Case** to read the approval and change the account. **People** shows each engineer’s ferry account and the source of every grant. **Tests** compares fresh access with the approved work and checks old sessions. It also shows the network and application decisions using your signed final Switchyard configuration or the healthy reference gateway.
+
+Run tests as often as you like. A change invalidates the previous result. Sign the review to advance. Each case offers one star for completion, one for correct identity decisions and one for avoiding rejected submissions. The four reviews pay $740 in total on first completion. Replays preserve best stars and vary the sign-in evidence.
+
+### Review access outside the game
+
+Download `access.json` and `review_access.py` from **Audit**. After the first roster check, both files are also in HexOS Files. Save them together and run the reader in Python 3.8 or newer.
+
+```sh
+python review_access.py access.json
+```
+
+The standard-library reader prints one JSON object per check. Try exporting before and after ending an old application session. Compare the result with the game. The checker reads the supplied file and compares it with the fictional ferry approvals. It has no connection to an identity provider. All accounts, sessions and MFA actions are simulated. No password, PIN or real account is required. See [teaching notes and sources](CURRICULUM.md#enterprise-identity).
 
 ## Switchyard
 
@@ -236,6 +281,8 @@ It then opens full screen and works without a connection.
 | Academy case generation, grading, local kits and skill tree | `labs/academy.js`, `js/academy.js`, `js/academy-kit.js`, `js/academy-ui.js` |
 | Service desk tickets, staff, release reviews and portfolio | `labs/change-window.js`, `js/works.js`, `js/works-export.js`, `js/works-ui.js` |
 | Switchyard topology, service probes, PCAP export, Python reader and controls | `labs/switchyard.js`, `js/yard.js`, `js/yard-capture.js`, `js/yard-ui.js` |
+| Ferry roles, SOC evidence, account checks and Python review | `labs/identity.js`, `js/identity.js`, `js/identity-ui.js`, `js/identity-export.js` |
+| Operator wardrobe, pixel art, campaign rewards and field kit | `js/operator.js`, `js/operator-art.js`, `js/operator-ui.js` |
 | Port Meridian clients, dispatches and exercises | `labs/harbour.js`, `labs/districts.js` |
 | On-call incidents, calendar, company, files and terminal | `js/operations.js`, `js/operations-ui.js` |
 | HexOS screens, city graphics, rule execution and Python downloads | `js/hexos.js`, `js/skyline.js`, `js/harbour.js` |

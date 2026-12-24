@@ -7,7 +7,7 @@
   const mark = s => esc(s).split(/(`[^`]+`)/).map(p => p[0] === '`' && p.length > 1 ? `<code>${p.slice(1, -1)}</code>` : p.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*([^*\s][^*]*?)\*/g, '<em>$1</em>')).join('').replace(/\n/g, '<br>');
 
   /* ---------- progress ---------- */
-  const fresh = () => ({ v: 1, name: '', company: '', credits: 0, done: {}, code: {}, tries: {}, hints: {}, shop: {}, labs: {}, blocks: {}, shift: { n: 0, lvl: 1, best: 0, seen: 0, right: 0, miss: 0, false: 0 }, incidents: Incident.fresh(), harbour: Harbour.fresh(), air: Forensics.fresh(), soc: SOC.fresh(), academy: Academy.fresh(), works: Works.fresh(), yard: Yard.fresh(), sound: true, all: false });
+  const fresh = () => ({ v: 1, name: '', company: '', credits: 0, done: {}, code: {}, tries: {}, hints: {}, shop: {}, labs: {}, blocks: {}, shift: { n: 0, lvl: 1, best: 0, seen: 0, right: 0, miss: 0, false: 0 }, incidents: Incident.fresh(), harbour: Harbour.fresh(), air: Forensics.fresh(), soc: SOC.fresh(), academy: Academy.fresh(), works: Works.fresh(), yard: Yard.fresh(), identity: Identity.fresh(), operator: Operator.fresh(), sound: true, all: false });
   let G = fresh();
   function valid(d) {
     const g = fresh(); if (!d || typeof d !== 'object' || d.v !== 1) return null; const str = (x, n) => typeof x === 'string' ? x.slice(0, n) : '', num = x => Number.isFinite(x) && x >= 0 ? Math.floor(x) : 0;
@@ -21,6 +21,8 @@
     g.academy = Academy.normalize(d.academy);
     g.works = Works.normalize(d.works);
     g.yard = Yard.normalize(d.yard);
+    g.identity = Identity.normalize(d.identity);
+    g.operator = Operator.normalize(d.operator,g);
     SHOP.forEach(s => { const n = num((d.shop || {})[s.id]); if (n) g.shop[s.id] = Math.min(n, s.price.length); }); return g;
   }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(G)); } catch (e) { /* private mode: progress lasts until the page closes */ } };
@@ -88,13 +90,16 @@
   function hq() {
     const n = nextM(), d = count(), T = total(), az = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(solved), azd = az.filter(Boolean).length;
     show('hq', `<canvas class="pix" id="oc" width="200" height="124" role="img" aria-label="Your office. ${azd} of 26 lights on the A to Z wall are lit."></canvas>
+      ${profile.card()}
       ${OS.card()}
       ${n ? `<section class="box"><div class="row" style="gap:14px"><div class="big-l">${n.id}</div><div><div class="sub">${d ? 'Next contract' : 'First contract'}: ${esc(n.client)}</div><h2 style="font-size:24px;line-height:28px">${esc(n.name)}</h2><div class="coin">$${pay(n)}</div></div></div><p>${mark(n.story)}</p><button type="button" class="btn" data-job="${n.id}">Take the contract</button>${d < 3 && !solved('1') ? '<button type="button" class="btn alt" data-job="1">New to code? Boot camp first</button>' : ''}</section>`
         : `<section class="box"><h2 style="font-size:24px;line-height:28px">Every contract cleared</h2><p>All ${T} contracts are complete, from the boot camp to the Magpie. Go back for missing stars, or open your record for your certificate.</p><button type="button" class="btn" data-go="record">See certificate</button></section>`}
       <section class="box"><div class="row" style="gap:14px;align-items:flex-start">${spr('router')}<div class="grow"><h2>${R.next() ? 'Range: ' + esc(R.next().name) : 'The Range'}</h2><p class="cap">${R.next() ? 'Hands on, in a real-style terminal. ' + esc(R.next().client) + ' needs you.' : 'Every lab is done. The night shift never ends, though.'}</p></div></div><div class="row">${R.next() ? `<button type="button" class="btn alt" data-lab="${R.next().id}">Open the terminal</button>` : ''}<button type="button" class="btn alt" data-shift="calm">Night shift</button></div></section>
       ${I.card()}
       <section class="box"><h2>${d} of ${T} contracts</h2><div class="meter" role="img" aria-label="${d} of ${T} done"><i style="width:${d / T * 100}%"></i></div><p class="cap">Three stars each: solve it, make your code work for other clients too, and pass the quiz. Contracts get harder and unlock as you go.</p><button type="button" class="btn alt" data-go="jobs">See all contracts</button></section>`);
-    const cv = $('#oc'); loops.push({ cv, fn: (dt, t) => Px.office(cv, { done: az, has: G.shop, staff: own('staff') }, t) });
+    profile.paintCard();
+    const cv = $('#oc'), operator = profile.office();
+    loops.push({ cv, fn: (dt, t) => Px.office(cv, { done: az, has: G.shop, staff: own('staff'), operator }, t) });
   }
 
   function jobs() {
@@ -117,7 +122,8 @@
   function shop() {
     const card = s => { const n = own(s.id), full = n >= s.price.length, cost = s.price[n], pre = s.need && !own(s.need) ? SHOP.find(x => x.id === s.need) : null; return `<div class="box"><div class="shop">${spr(s.s)}<div class="grow"><h3>${esc(s.n)}${s.price.length > 1 ? ` ${n}/${s.price.length}` : ''}</h3><p class="cap">${esc(pre ? 'Needs the ' + pre.n.toLowerCase() + ' first.' : s.d)}</p></div>${full ? '<span class="coin" style="color:var(--mint)">Owned</span>' : `<button type="button" class="btn" data-buy="${s.id}" ${pre || G.credits < cost ? 'disabled' : ''}>$${cost}</button>`}</div></div>`; };
     const group = (title, items) => `<h2 class="tier">${title}</h2>` + items.map(card).join('');
-    show('shop', group('Upgrades', SHOP.filter(s => s.kind === 'up')) + group('Your office', SHOP.filter(s => s.kind !== 'up')), 'Shop');
+    show('shop', profile.card() + group('Upgrades', SHOP.filter(s => s.kind === 'up')) + group('Your office', SHOP.filter(s => s.kind !== 'up')), 'Shop');
+    profile.paintCard();
   }
 
   function recordText() {
@@ -308,7 +314,7 @@
 
   /* the parts that live in their own files */
   const shared = { $, app, esc, mark, beep, spr, sprites, still, paint, save, show, sheet, closeSheet, quiz, own, get G() { return G; }, loop: l => loops.push(l), leave: f => { leave = f; }, begin: () => { if (leave) { leave(); leave = null; } app.className = ''; } }, P = Practice(shared), R = RangeUI(shared), I = IncidentUI(shared);
-  const OS = HexOS(shared);
+  const OS = HexOS(shared), profile = OperatorUI(shared);
 
   /* keep the layout above the phone keyboard */
   const vv = window.visualViewport, fit = () => { document.documentElement.style.setProperty('--h', (vv ? Math.round(vv.height) : window.innerHeight) + 'px'); if (vv) app.style.transform = vv.offsetTop > 1 ? `translateY(${vv.offsetTop}px)` : ''; }; if (vv) { vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); } window.addEventListener('resize', fit); fit();

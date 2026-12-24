@@ -479,7 +479,6 @@ pre.code.given { border-left-color: var(--line); padding-top: 8px; padding-botto
 /* Switchyard · physical ports, gateway policy and service checks */
 .yd-launch { background: #143d58; border-color: #60e4dd; }
 .yd-launch b, .yd-launch .hx-arrow { color: #76f8e5; }
-.cw-pins [data-favorite="4"] { grid-column: 1/-1; }
 .yd-shift:disabled { opacity: .63; }
 .yd-tabs button { min-height: 44px; font-size: 13px; }
 .yd-tabs button[aria-pressed="true"] { color: #7df5db; background: #184553; box-shadow: inset 0 -3px #60dfce; }
@@ -533,6 +532,59 @@ pre.code.given { border-left-color: var(--line); padding-top: 8px; padding-botto
   .yd-tabs button { font-size: 11px; }
   .yd-device, .yd-matrix button { font-size: 12px; }
   .yd-matrix button { padding: 8px; }
+}
+/* Enterprise Identity */
+.iam-launch { background:#37335b; border-color:var(--violet); }
+.iam-launch b, .iam-launch .hx-arrow { color:#dfcaff; }
+.iam-tabs button, .op-tabs button { font-size:14px; min-height:44px; }
+.iam-tabs ~ .box { overflow-wrap:anywhere; }
+.iam-ticket { background:#253e5e; }
+.iam-ticket .coin { white-space:normal; }
+.iam-badge { display:grid; gap:8px; clip-path:var(--notch); background:#0d2033; padding:0 12px 12px; font-size:13px; box-shadow:inset 0 -3px #6f8398; }
+.iam-band, .iam-face, .iam-tags, .iam-access div { display:flex; align-items:center; gap:10px; }
+.iam-band, .iam-access div { justify-content:space-between; }
+.iam-band { background:#8e9fb3; color:var(--ink); margin:0 -12px 4px; padding:6px 12px; font-weight:bold; }
+.iam-badge[data-active="true"] .iam-band { background:var(--mint); }
+.iam-band b { color:var(--ink); }
+.iam-face .spr { width:48px; height:48px; background:#294667; padding:4px; }
+.iam-face span { color:var(--sky); }
+.iam-tags span { background:#224059; padding:3px 7px; }
+.iam-roles, .iam-access, .iam-results { display:grid; gap:5px; }
+.iam-access div, .iam-roles button, .iam-evidence { background:var(--ink); padding:11px; text-align:left; }
+.iam-access div { font-size:13px; }
+.iam-access b { text-align:right; color:var(--mint); }
+.iam-roles small, .iam-evidence p { display:block; color:var(--mute); margin-top:4px; }
+.iam-roles [aria-pressed="true"] { box-shadow:inset 4px 0 var(--mint); }
+.iam-evidence { font-size:14px; border-left:3px solid var(--violet); }
+.iam-tabs ~ .box .cmd { white-space:pre-wrap; }
+/* Operator wardrobe */
+.op-card { display:flex; align-items:center; text-align:left; gap:14px; padding:6px 14px; background:#212e54; clip-path:var(--notch); border-left:4px solid var(--violet); }
+.op-card canvas, #op-model { image-rendering:pixelated; display:block; }
+.op-card canvas { height:65px; width:50px; }
+.op-card span { flex:1; min-width:0; overflow-wrap:anywhere; }
+.op-card small { display:block; color:#c7cfec; margin-top:3px; }
+.op-card .op-goal { color:var(--mint); }
+.op-card .meter { display:block; height:5px; padding:0; margin:6px 0 4px; }
+.op-card strong { color:var(--violet); }
+.op-stage { margin:-16px -16px 0; background:var(--ink); }
+#op-model { width:100%; max-height:35vh; object-fit:contain; }
+.op-stage div { display:flex; justify-content:space-between; padding:9px 16px; gap:8px; font-size:14px; color:var(--mint); }
+.op-stage b { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.op-stage span { flex:none; }
+.op-tabs button[aria-pressed="true"] { color:var(--mint); background:#183e50; border-bottom:3px solid var(--mint); }
+.op-slots, .op-choices { display:grid; gap:5px; grid-template-columns:repeat(4,minmax(0,1fr)); }
+.op-slots button, .op-choices button { padding:6px 2px; background:#1d4764; font-size:13px; min-height:44px; }
+.op-slots button:last-child { grid-column:span 2; }
+.op-choices { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.op-choices button { padding:9px 3px; background:var(--ink); overflow-wrap:anywhere; }
+.op-choices small { display:block; font-size:11px; color:var(--mute); }
+.op-choices i { display:block; width:45%; height:10px; margin:0 auto 5px; border:1px solid #ffffff40; }
+.op-slots [aria-pressed=true], .op-choices [aria-pressed=true] { color:var(--yolk); box-shadow:inset 0 0 0 2px var(--yolk); }
+.op-reward progress, .op-slots ~ .box progress { accent-color:var(--mint); width:100%; }
+.op-reward .btn { padding-inline:6px; font-size:14px; }
+@media (max-width:365px) {
+  .iam-tabs button, .op-slots button, .op-choices button { font-size:12px; }
+  .op-card small { font-size:12px; }
 }
 /* extra lesson toys */
 .tree { display: grid; gap: 4px; } .tree button { text-align: left; background: var(--ink); min-height: 44px; padding: 8px 10px; font-size: 14px; white-space: pre-wrap; } .tree .bad { color: var(--coral); } .tree .on { box-shadow: inset 0 0 0 2px var(--yolk); }

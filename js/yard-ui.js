@@ -32,6 +32,7 @@ window.YardUI = function (A,helpers) {
         return `<button class="hx-entry yd-shift" data-yd-shift="${n}" ${ready?'':'disabled'}>${spr(ready?x.icon:'lock')}<span>${n+1}. ${x.name}
           <small>${score?'★'.repeat(score)+' · Best shift':ready?(s.runs[n].live?'Live handover':'Available')+' · $'+x.pay:'Complete shift '+n}</small></span><b>${ready?'→':''}</b></button>`;
       }).join('')}
+      <button class="btn alt" data-iam="tests">Test ferry account permissions</button>
       <details class="air-guide"><summary>Scoring and sources</summary>
         <p>One star for delivery, one for diagnosing on the first try and one for passing every submitted handoff. Experiment freely before submitting. Each shift pays once. Replays can improve stars.</p>
         <p>All addresses and records belong to this exercise. The gateway models first-match rules for three routed services and allows return traffic for permitted flows. Local network traffic and unrelated services are outside the model.</p>
@@ -250,7 +251,7 @@ window.YardUI = function (A,helpers) {
         <p class="coin">${'★'.repeat(1+Number(!r.missed)+Number(!r.rejected))}${result?.pay?' · +$'+result.pay:''}</p>
         <p>${spec().why}</p>
         <p class="cap">${r.missed?'Review the original evidence for the diagnosis star. ':''}${r.rejected?'Fix all failed checks before submitting for the handoff star.':''}</p>
-        ${i<5?`<button class="btn" data-yd-shift="${i+1}">Next shift</button>`:button('home','Network shifts complete',true)}</section>`:''}
+        ${i<5?`<button class="btn" data-yd-shift="${i+1}">Next shift</button>`:button('home','Network shifts complete',true)+'<button class="btn alt" data-op-preview="jacket" data-piece="3">Storm shell unlocked · Try on</button>'}</section>`:''}
       ${surge?`<section class="box yd-alert"><h2>Live handover</h2>
         <p>Rin · The pier is open. A replacement kiosk port came online. Dispatch reports that the manifest stopped working. Recheck both services before signing.</p></section>`:''}
       <section class="box"><h2>${opening?'Opening checks':'Acceptance tests'}</h2>

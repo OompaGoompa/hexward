@@ -1,10 +1,12 @@
 # Hexward roadmap
 
-**Playable now · [3.1 Switchyard](https://github.com/OompaGoompa/hexward/commit/c2ac928b34c38fd9a8d86e8a1242952a43e2d566)**
+**Playable now · [3.2 Enterprise Identity](README.md#enterprise-identity)**
 
-**Next milestone · 3.2 Enterprise Identity**
+**Next proposed milestone · 3.3 Server Administration**
 
-Open **Range → Switchyard** to run a ferry terminal network. Dispatch needs access to the crew manifest. The public kiosk needs departures only. Can you restore service and prove the kiosk still cannot reach private records?
+Open **HQ → Open HexOS → Access Desk** to manage the ferry team’s accounts. When Ari changes roles, can you prove that yesterday’s open manifest tab has lost access?
+
+Tap your character in **HQ** or **Shop** to [customise your operator](README.md#your-operator), set a reward goal and upgrade the field kit. The wardrobe brings the first career rewards into the game ahead of the proposed Career Mode expansion.
 
 [Getting started](README.md#run-it-on-your-computer) · [Curriculum and sources](CURRICULUM.md) · [Contributing](CONTRIBUTING.md)
 
@@ -12,6 +14,7 @@ Open **Range → Switchyard** to run a ferry terminal network. Dispatch needs ac
 
 | Milestone | What you can play |
 | --- | --- |
+| **3.2 · [Enterprise Identity](CURRICULUM.md#enterprise-identity)** | Complete four linked access reviews, investigate sign-in evidence and run a local Python review. Earn seven appearance rewards and upgrade your operator’s field kit through three levels. |
 | **3.1 · [Switchyard](README.md#switchyard)** | Work six network shifts. Configure VLANs, firewall rules and DNS, investigate outages and export packet captures for Wireshark or Python. |
 | **3.0 · [The Living Cyber World](README.md#change-window)** | Run the Change Window service desk. Assign staff, handle nine tickets over three weeks, roll back failed updates and export a skills portfolio. |
 | **2.9 · [Cyber Range Academy](README.md#cyber-range-academy)** | Practise Linux operations, network defence and evidence analysis in six drills and three practical assessments. Take the same data into local Python exercises. |
@@ -22,20 +25,7 @@ Open **Range → Switchyard** to run a ferry terminal network. Dispatch needs ac
 
 The core game also includes **76 coding contracts**, **12 terminal labs** and night-shift alert triage. Client systems and incidents are simulated. Players can run the exported Python exercises locally and inspect the synthetic captures with real tools.
 
-**3.1 verification** included 772 passing automated checks, mobile browser playthroughs, backup restoration, offline reloads and Python decoding of exported captures. Physical iPhone testing and opening the files in desktop Wireshark remain unverified.
-
-## Next milestone
-
-### 3.2 · Enterprise Identity
-
-The next goal is to connect employee management, network access and the Security Operations Centre. Today, players already investigate individual sign-ins and review access grants. In 3.2, each employee would have an account whose permissions and activity follow them across assignments.
-
-| Proposed exercise | What the player should be able to demonstrate |
-| --- | --- |
-| Onboard an employee | Create an account, assign the permissions needed for the job and enrol the employee in multifactor authentication. |
-| Change roles | Remove obsolete permissions, grant the new role and test both permitted and restricted actions. |
-| Investigate a sign-in | Compare sign-in history, device records and the employee’s account of events before deciding how to respond. |
-| Offboard a contractor | Disable access, revoke active sessions and verify that the former contractor can no longer open protected records. |
+**3.2 verification** includes 840 automated checks, mobile browser playthroughs, backup restoration, offline reloads and comparison of exported account reviews with Python. Physical iPhone testing remains unverified.
 
 ## Proposed milestones after 3.2
 

@@ -597,6 +597,67 @@
     say(JSON.stringify(save(bad))===JSON.stringify(Y.fresh()) && !Y.summary(Y.normalize()).done,'Malformed yard and legacy saves reset safely');
   }
 
+  // Ferry directory and operator progression
+  {
+    const I=Identity, O=Operator, g={identity:I.fresh(45),yard:Yard.fresh(),operator:O.fresh(),credits:0};
+    const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+    const act=(verb,n)=>{
+      const result=I.act(g,verb,n);
+      say(!!result && same(I.normalize(JSON.parse(JSON.stringify(g.identity))),g.identity),
+        'Identity save round trip · '+verb+' · '+g.identity.step);
+      return result;
+    };
+    const sign=()=>{
+      act('check');
+      say(I.checks(g.identity).every(x=>x.pass),'All identity checks pass before sign-off '+g.identity.step);
+      const result=act('sign');
+      say(!!result.stars && !I.act(g,'sign'),'Handoff cannot be paid twice');
+      return result;
+    };
+    say(!I.act(g,'create') && !I.act(g,'role',0) && !I.act(g,'recover'),'Require an identity check before account actions');
+    say(!act('roster',1).ok,'Duplicate name requires the approved badge');
+    act('roster',0);act('create');act('role',0);act('check');
+    say(!act('sign').ok && !g.credits,'A role cannot bypass missing MFA');
+    act('enrol',0);
+    say(!I.act(g,'sign') && I.paths(g).items.map(x=>x.decision).join('/')==='App denied/App allowed/Gateway denied','New grants require fresh checks and respect network policy');
+    say(sign().stars===1,'Incorrect evidence and failed handoff each cost a star');
+    act('role',1);act('role',0);
+    say(I.checks(g.identity).filter(x=>!x.pass).length===1,'The old tab still has access after role removal');
+    act('app');sign();
+    const disputed=I.evidence(g.identity.seed).disputed;
+    say(!I.act(g,'contain',disputed),'Collect all three sources before containment');
+    [0,1,2].forEach(n=>act('read',n));
+    say(!act('contain',1-disputed).ok && g.identity.users[0].enabled,'An unsubstantiated decision cannot isolate the employee');
+    act('contain',disputed);act('identity');
+    say(!I.act(g,'recover') && g.identity.users[0].app,'Application session survives directory revocation');
+    act('app');act('recover');sign();
+    act('disable');act('role',0);act('identity');
+    say(I.checks(g.identity).filter(x=>!x.pass).length===2,'Offboarding catches both an orphaned grant and a surviving app session');
+    act('exception');act('app');sign();
+    say(g.credits===740 && g.identity.step===4 && !I.act(g,'sign') && I.snapshot(g.identity).control_publish,'Four reviews paid once and the publisher stays operational');
+    const clean=I.normalize({seed:10,step:4,best:[-1,3],scores:[3,3],users:[{exists:true,grants:[true,true,true]}]});
+    say(clean.step===0 && !clean.users[0].exists && !I.normalize(null).step,'Legacy and invalid identity saves remain playable');
+    const budget=g.credits;
+    say(!O.equip(g,'gear',5) && !O.equip(g,'jacket',3) && !O.equip(g,'__proto__',1) && O.equip(g,'gear',4),'Review rewards unlock independently and invalid options are rejected');
+    say(O.equip(g,'gear',3) && O.equip(g,'gear',0) && O.equip(g,'gear',3) && !O.equip(g,'gear',3) && g.credits===budget-200,'Visor costs credits only on the first purchase');
+    say(!O.upgrade(g,1) && O.upgrade(g,0) && !O.upgrade(g,0) && !O.upgrade(g,1) && O.bonus(g)===5,'Upgrade order and available funds enforced');
+    g.credits=2000;
+    say(O.upgrade(g,1) && !O.upgrade(g,2),'Relay requires all network shifts');
+    g.yard.best.fill(3);
+    say(O.upgrade(g,2) && g.credits===650 && O.bonus(g)===15 && same(O.normalize(g.operator,g),g.operator),'Kit bonus and owned items survive restore');
+    const pay=(correct,level)=>{
+      const h=Harbour.fresh(), call=h.ops.call={id:HARBOUR[0].id,seed:21,investigated:true};
+      const answer=Operations.draw(call).decision;
+      return Operations.settle({harbour:h,operator:{level},credits:0},call.seed,(answer+Number(!correct))%3).row.fee;
+    };
+    say(pay(true,3)-pay(true,0)===15 && pay(false,3)===pay(false,0),'Field kit only pays on correct on-call decisions');
+    const probe=O.normalize({level:12,look:{skin:-3,gear:3,buddy:900},owned:['invalid']},g);
+    say(probe.level===0 && probe.look.gear===2 && probe.look.skin===3 && !probe.owned.length,'Invalid kit and unowned outfits reset');
+    say(I.replay(g) && !I.replay(g) && O.option(g,'gear',4).unlocked,'Best-score cosmetics stay earned on replay');
+    act('roster',0);act('create');act('enrol',0);act('role',0);
+    say(sign().pay===0 && g.credits===650 && g.identity.best[0]===3,'Identity replay improves stars without paying again');
+  }
+
   say(SOURCES.length > 5 && SOURCES.every(x => x.length === 3 && /^https:\/\//.test(x[2])), 'sources have a name, a reason and a secure address');
   const h = document.createElement('h2'); h.textContent = R.fail.length ? `${R.fail.length} FAILED` : `All ${R.pass} tests passed`; h.className = R.fail.length ? 'no' : 'ok'; out.prepend(h);
 })();

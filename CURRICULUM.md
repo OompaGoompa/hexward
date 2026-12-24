@@ -69,9 +69,26 @@ Players practise an expression on labelled examples, deploy it to a fictional cl
 
 **On-call exercise.** Start with the three records in `shift.jsonl`. Explain which field or combination meets the client policy. Compare the result with the deployed rule, then read the independent follow-up. Decide whether to escalate, document an explained alert or seek missing evidence. Download the handoff and ask which new fact would change that decision. Rules can pass the practice set and still miss a live exercise. Try a boundary value and retest.
 
-Correct decisions earn $55 and others earn $12. An accurate rule plus a correct first pick adds $15. The shift payout, office costs, retainer rates and standing are game mechanics. Handoffs, logs and clients are simulated. Files includes generated training records and excludes personal files loaded in HexCode.
+Correct decisions earn $55 plus $5 per field kit level. Other decisions earn $12. An accurate rule plus a correct first pick adds $15. The shift payout, office costs, retainer rates and standing are game mechanics. Handoffs, logs and clients are simulated. Files includes generated training records and excludes personal files loaded in HexCode.
 
 The exported scripts read [JSON](https://docs.python.org/3/library/json.html) records. The browser evaluates a bounded Python condition in the game interpreter. The downloaded version wraps that condition in a standalone Python function.
+
+## Enterprise Identity
+
+Access Desk follows three service desk engineers in a single fictional customer directory. Account status, multifactor authentication (MFA), assigned permissions and existing sessions are separate pieces of evidence. The four reviews carry signed decisions forward.
+
+| Review | What to ask the learner | Reference |
+| --- | --- | --- |
+| First boarding | Two profiles have the same display name. Which identifier and independent check establish the correct person? How do possession of a security key and knowledge of its local PIN differ from the role that authorises work? | [NIST SP 800-63B-4](https://pages.nist.gov/800-63-4/sp800-63b.html) |
+| A change of duty | Explain how adding Publisher while keeping Dispatch affects access. Compare a fresh request with a previously opened manifest tab. | [CIS Control 6](https://www.cisecurity.org/controls/access-control-management) |
+| Two green ticks | Match the time and device in each successful sign-in against the issue register and the independent callback. Which event is disputed? What remains unknown about the cause? | [Microsoft Entra risk investigation](https://learn.microsoft.com/en-us/entra/id-protection/howto-identity-protection-investigate-risk) |
+| The last contractor | Identify a direct grant that survives role removal. Show that new sign-ins fail, old sessions have ended and a different employee can still publish. | [Microsoft guidance on revoking access](https://learn.microsoft.com/en-us/entra/identity/users/users-revoke-access) |
+
+**Network comparison.** Look at the three Switchyard paths in Tests. A staff workstation can reach a service that the account cannot use. A blocked kiosk request tells you about the gateway policy. Use the directory and an allowed path to check the account’s own rights.
+
+**Python practical.** Export the contractor snapshot after disabling sign-in. Review the role list, direct grant and two session flags using `python review_access.py access.json`. Repeat after removing the grants and closing the sessions. Explain which observations changed. The reader compares the supplied evidence with the four lab approvals. It cannot verify the truth of an export or perform a live access review.
+
+The lab application retains a permission until its old session is ended. Real applications have different token lifetimes and revocation behaviour. Recovery here represents an approved response team completing verification and remediation. MFA enrolment, session invalidation and calls to employees are simulations.
 
 ## Switchyard
 

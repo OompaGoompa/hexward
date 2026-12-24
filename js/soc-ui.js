@@ -94,7 +94,8 @@ window.SocUI = function (A, helpers) {
         <input type="search" id="soc-search" class="hx-switch" placeholder="Search logs, e.g. ferry auth" maxlength="100" aria-label="Search security log" autocomplete="off">
         <div class="seg">${['all','open','alerts'].map(k => `<button data-view="${k}">${k}</button>`).join('')}</div>
         <div id="soc-list"></div></section>
-      ${button('rules',i,'Tune detector and export')}`, 'SOC watch');
+      ${button('rules',i,'Tune detector and export')}
+      <button class="btn alt" data-iam="case">Access Desk · ${A.G.identity.step===2?'Sign-in alert open':'Identity reviews'}</button>`, 'SOC watch');
     const input = $('#soc-search'), screen = $('.soc-screen'), list = $('#soc-list');
     input.value = filters.query || '';
     function render() {
@@ -267,6 +268,7 @@ window.SocUI = function (A, helpers) {
       ${missed.map(({e,n}) => `<p class="cap">${S.log(state(),i)[n].row.id} · ${e.response?'Missed':'Extra'} · ${e.event}</p>`).join('')}
       ${i+1<S.waves.length ? button('watch',i+1,'Next · '+S.waves[i+1].title,false) : button('career',i,'Career record',false)}
       <button class="btn alt" id="soc-report">Download handoff</button>
+      <button class="btn alt" data-iam="case">Access Desk · ${A.G.identity.step===2?'Sign-in alert open':'Identity reviews'}</button>
       <button class="btn alt" id="soc-replay">Replay · keep best stars</button></section>${progress()}`, 'SOC handoff');
     $('#soc-report').onclick = () => download(`soc-handoff-${i+1}.txt`,S.report(state(),i),'text/plain');
     $('#soc-replay').onclick = () => {

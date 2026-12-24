@@ -97,6 +97,7 @@ window.WorksUI = function (A, helpers) {
         const p=W.staff[n], job=s.jobs.find(j=>j.owner===n&&!j.closed&&!j.held);
         return `<section class="box"><div class="row">${spr(p.icon)}<div><h2>${p.name}</h2><span class="cap">${p.role}</span></div></div>
           <p>${c.trained?'Cross-trained · all four services':p.description}</p><p class="cap">${c.work} delivered · ${c.busy||job?.ref||'Available'}</p>
+          <button class="btn alt" data-iam="people">Ferry access · ${Identity.status(A.G.identity,n)}</button>
           ${job?`<button class="btn alt" data-change="${job.ref}">Manage ${job.ref}</button>`:''}
           ${W.free(s,n)&&n<2&&!c.trained&&!W.done(s)&&W.chapters[s.week]?`<button class="btn alt" data-train="${n}">Train ${p.name} today</button>`:''}</section>`;
       }).join('')}${nav('desk','Return to tickets')}`,'Staff');

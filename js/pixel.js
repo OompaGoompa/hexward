@@ -187,7 +187,10 @@
     if (st.has.books) { R('#4a3228', 4, 46, 26, 18); R('#2a1c16', 4, 46, 26, 2); R('#2a1c16', 4, 55, 26, 1); const sp = [C.R, C.Y, C.G, C.B, C.V, C.O, C.M]; for (let i = 0; i < 7; i++) { R(sp[i], 6 + i * 3, 48, 2, 6); R(sp[(i + 3) % 7], 6 + i * 3, 56, 2, 7); } }
     /* desks */
     const seats = [[62, 88], [112, 88], [24, 100], [150, 100]]; const staff = ['hexbot', 'user', 'boss', 'user'];
-    seats.slice(0, 1 + st.staff).forEach(([dx, dy], i) => { const bob = Math.round(Math.sin(t / 330 + i * 2)); if (i) sprite(x, staff[i], dx + 14, dy - 14 + (bob > 0 ? 1 : 0)); R(C.P, dx, dy, 34, 4); R('#6d4636', dx, dy + 4, 34, 2); R('#5a392d', dx + 2, dy + 6, 3, 10); R('#5a392d', dx + 29, dy + 6, 3, 10); sprite(x, 'pc', dx + 1, dy - 15); if (!i) sprite(x, 'hexbot', dx + 17, dy - 15 + bob); });
+    seats.slice(0, 1 + st.staff).forEach(([dx, dy], i) => { const bob = Math.round(Math.sin(t / 330 + i * 2)); if (i) sprite(x, staff[i], dx + 14, dy - 14 + (bob > 0 ? 1 : 0)); R(C.P, dx, dy, 34, 4); R('#6d4636', dx, dy + 4, 34, 2); R('#5a392d', dx + 2, dy + 6, 3, 10); R('#5a392d', dx + 29, dy + 6, 3, 10); sprite(x, 'pc', dx + 1, dy - 15); if (!i && st.operator) {
+      x.imageSmoothingEnabled = false;
+      x.drawImage(st.operator, dx + 8, dy - 22 + bob, 34, 26);
+    } else if (!i) sprite(x, 'hexbot', dx + 17, dy - 15 + bob); });
     if (st.has.cat) { const cx = 92, cy = 108, tl = Math.floor(t / 420) % 2; R(C.K, cx, cy, 13, 6); R(C.K, cx + 10, cy - 5, 7, 7); R(C.K, cx + 10, cy - 7, 2, 2); R(C.K, cx + 15, cy - 7, 2, 2); R(C.Y, cx + 12, cy - 3, 1, 1); R(C.Y, cx + 15, cy - 3, 1, 1); R(C.K, cx - 2, cy - (tl ? 5 : 3), 2, 7); }
   }
 

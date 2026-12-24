@@ -128,7 +128,7 @@ if __name__ == "__main__":
     });
     const areas = Academy.tracks.map((t,i)=>`<li>${t.name} · ${academy.badges[i]?t.badge+' badge earned':'Practical pending'}</li>`);
     const controls = W.exams.map((e,n)=>`<li>${e.title} · ${s.exams[n].best}/${e.types.length} best</li>`);
-    const network = Yard.training(g.yard).map(line=>`<li>${line}</li>`);
+    const network = [...Yard.training(g.yard),...Identity.training(g.identity)].map(line=>`<li>${line}</li>`);
     const deployments=HARBOUR.filter(c=>g.harbour.deployed[c.id]).map(c=>`<li>${esc(c.name)} · ${esc(c.title)}</li>`);
     return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
       <title>Hexward · Cybersecurity practice portfolio</title>

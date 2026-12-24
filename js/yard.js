@@ -18,6 +18,7 @@ window.Yard = (function () {
     return c;
   };
   const start=i=>({config:initial(i),undo:null,live:false,identified:false,missed:false,rejected:false,signed:false});
+  const reference=()=>start(-1); // Healthy network before any incident is applied.
   const fresh=()=>({runs:shifts.map((_,i)=>start(i)),best:shifts.map(()=>0)});
   const available=(s,i)=>Number.isInteger(i) && !!shifts[i] && (!i || s.best[i-1]>0);
   const summary=s=>({done:s.best.filter(Boolean).length,stars:s.best.reduce((a,n)=>a+n,0)});
@@ -162,5 +163,5 @@ window.Yard = (function () {
     return s;
   }
   return {clients,services,shifts,resolver,zones,targets,addresses,rule,start,fresh,normalize,available,
-    summary,training,source,match,poolUp,probe,check,edit,diagnose,submit,restart};
+    summary,training,source,match,poolUp,probe,check,edit,diagnose,submit,restart,reference};
 })();

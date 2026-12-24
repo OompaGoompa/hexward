@@ -1,0 +1,72 @@
+/* Appearance is independent of upgrades. Equipment bonuses remain active
+   when the player switches clothes, and campaign rewards follow best scores. */
+window.Operator = (function () {
+  'use strict';
+  const items=(...names)=>names.map(name=>({name}));
+  const slots={
+    skin:items('Umber','Walnut','Amber','Honey','Rose','Sand'),
+    cut:items('Sweep','Coils','Top knot','Buzz','Long','Locs'),
+    hair:items('Midnight','Chestnut','Copper','Silver','Ocean','Berry'),
+    jacket:[...items('Hoodie','Bomber'),{name:'Long coat',price:180},{name:'Storm shell',goal:'yard'},{name:'Response suit',goal:'soc'}],
+    dye:[...items('Lagoon','Sunset','Iris','Cobalt'),{name:'Gold',price:120},{name:'Aurora',goal:'academy'}],
+    gear:[...items('None','Frames','Headset'),{name:'Visor',price:200},{name:'Key lens',goal:'identity'},{name:'Crown',goal:'master'}],
+    buddy:[...items('Solo'),{name:'Bit drone',price:250},{name:'Orbit cat',goal:'works'},{name:'Echo bot',goal:'air'}]
+  };
+  const names={skin:'Skin',cut:'Style',hair:'Hair dye',jacket:'Outfit',dye:'Colour',gear:'Gear',buddy:'Buddy'};
+  const goals={
+    identity:{label:'Access Desk reviews',max:4,read:g=>g.identity.best.filter(Boolean).length},
+    yard:{label:'Switchyard shifts',max:6,read:g=>Yard.summary(g.yard).done},
+    academy:{label:'Academy badges',max:3,read:g=>Academy.stats(g.academy).exams},
+    works:{label:'Service desk tickets',max:9,read:g=>g.works.history.length},
+    air:{label:'Dead Air files',max:4,read:g=>Forensics.standings(g.air).count},
+    soc:{label:'SOC emergencies',max:3,read:g=>SOC.career(g.soc).count},
+    master:{label:'Identity and network stars',max:30,read:g=>Identity.total(g.identity)+Yard.summary(g.yard).stars}
+  };
+  const upgrades=[
+    {name:'Comms pack',price:250},
+    {name:'Signal array',price:500,goal:'identity'},
+    {name:'Relay core',price:850,goal:'yard'}
+  ];
+  const fresh=()=>({look:{skin:3,cut:0,hair:0,jacket:0,dye:0,gear:2,buddy:0},owned:[],level:0,goal:'identity'});
+  const earned=(g,item)=>!item.goal || goals[item.goal].read(g)>=goals[item.goal].max;
+  function option(g,slot,n) {
+    if (!Object.hasOwn(slots,slot) || !Number.isInteger(n) || !slots[slot][n]) return null;
+    const item=slots[slot][n], id=slot+'-'+n;
+    const unlocked=earned(g,item), cost=g.operator.owned.includes(id)?0:item.price||0;
+    return {...item,id,unlocked,cost};
+  }
+  function equip(g,slot,n) {
+    const opt=option(g,slot,n);
+    if (!opt?.unlocked || opt.cost>g.credits || g.operator.look[slot]===n) return false;
+    if (opt.cost) {g.credits-=opt.cost;g.operator.owned.push(opt.id);}
+    g.operator.look[slot]=n;
+    return true;
+  }
+  function upgrade(g,level) {
+    const item=upgrades[level];
+    if (!item || level!==g.operator.level || !earned(g,item) || g.credits<item.price) return false;
+    g.credits-=item.price;
+    g.operator.level++;
+    return true;
+  }
+  function normalize(raw,g) {
+    const o=fresh();
+    if (!raw) return o;
+    if (typeof raw.goal==='string' && Object.hasOwn(goals,raw.goal)) o.goal=raw.goal;
+    const profile={...g,operator:o};
+    for (const slot of Object.keys(slots)) {
+      slots[slot].forEach((item,n)=>{
+        const id=slot+'-'+n;
+        if (item.price && Array.isArray(raw.owned) && raw.owned.includes(id)) o.owned.push(id);
+      });
+      const n=raw.look?.[slot], opt=option(profile,slot,n);
+      if (opt?.unlocked && !opt.cost) o.look[slot]=n;
+    }
+    if (Number.isInteger(raw.level) && raw.level>=0 && raw.level<=upgrades.length) {
+      while (o.level<raw.level && o.level<upgrades.length && earned(g,upgrades[o.level])) o.level++;
+    }
+    return o;
+  }
+  const bonus=g=>5*(g.operator?.level||0);
+  return {slots,names,goals,upgrades,fresh,normalize,option,equip,upgrade,earned,bonus};
+})();

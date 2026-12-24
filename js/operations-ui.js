@@ -56,7 +56,7 @@ window.OperationsUI = function (A, helpers) {
         <p class="hx-bubble">${clue}</p>
         ${call.analyst ? '<p class="hint">Separate confirmed harm, verified exceptions and missing information. The alert alone cannot tell you which one this is.</p>' : ''}
         <h2>Hand off this shift</h2>${forecast()}
-        <p class="cap">Correct response $55 · Otherwise $12 · Accurate rule and first pick +$15${ops.turn % 2 ? ' · Night +$10' : ''}. Handing off advances the clock.</p>
+        <p class="cap">Correct response $55${Operator.bonus(A.G)?' + $'+Operator.bonus(A.G)+' field kit':''} · Otherwise $12 · Accurate rule and first pick +$15${ops.turn % 2 ? ' · Night +$10' : ''}. Handing off advances the clock.</p>
         ${A.G.credits + f.income + 12 + (ops.turn % 2 ? 10 : 0) < f.expenses ? '<p class="hint no">If you cannot cover costs you return home with your first two retainers.</p>' : ''}
         ${order.map(i => `<button class="btn alt hx-choice" data-answer="${i}">${choices[i]}</button>`).join('')}</section>` : ''}
       <section class="box"><h2>Review the snapshot</h2>
@@ -138,6 +138,10 @@ window.OperationsUI = function (A, helpers) {
   function snapshots() {
     const s = state(), call = s.ops.call;
     const files = {};
+    if (A.G.identity.roster) {
+      files['access.json']=IdentityExport.data(A.G.identity);
+      files['review_access.py']=IdentityExport.python();
+    }
     if (A.G.works.journal.length) {
       files['changes.jsonl'] = Harbour.jsonl(Works.snapshot(A.G.works));
       files['change_review.py'] = WorksExport.python();

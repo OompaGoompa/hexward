@@ -165,7 +165,7 @@ window.Operations = (function () {
     const report = Harbour.check(client, state.deployed[client.id], records);
     const correct = answer === decision;
     const accurate = report.pass && !call.mistake;
-    const amount = (correct ? 55 : 12) + (accurate ? 15 : 0) + (ops.turn % 2 ? 10 : 0);
+    const amount = (correct ? 55 + Operator.bonus(game) : 12) + (accurate ? 15 : 0) + (ops.turn % 2 ? 10 : 0);
     const { income, expenses } = forecast(state);
     const row = { turn: ops.turn, id: client.id, seed, answer, fee: amount, income, expenses, correct, accurate };
     const before = ops.standing[client.id] ?? 2;

@@ -34,6 +34,7 @@ window.HexOS = function (A) {
   const academy = AcademyUI(A, { toolbar, download });
   const works = WorksUI(A, { toolbar, download });
   const yard = YardUI(A, { toolbar, download });
+  const identity = IdentityUI(A, { toolbar, download });
   const map = () => `<div class="seg hx-areas">${O.districts.map((name, i) =>
     `<button data-area="${i}" aria-pressed="${area === i}">${name}</button>`).join('')}</div>
     <div class="hx-map"><canvas class="pix" width="240" height="128" id="harbour-map" role="img" aria-label="Port Meridian · ${O.districts[area]}"></canvas>
@@ -91,10 +92,10 @@ window.HexOS = function (A) {
     ];
     const launch = next || byId(state().news[0]) || jobs[0];
     const prefs = A.G.works;
-    // Keep the original saved pin indices while featuring Switchyard first.
-    const shortcuts = [works.banner(),academy.banner(),soc.banner(),air.banner(),yard.banner()];
+    // Keep the original saved pin indices while featuring the newest apps first.
+    const shortcuts = [works.banner(),academy.banner(),soc.banner(),air.banner(),yard.banner(),identity.banner()];
     const pinned = shortcuts[prefs.pin];
-    const launches = [4,0,1,2,3].filter(n=>n!==prefs.pin).map(n=>shortcuts[n]);
+    const launches = [5,4,0,1,2,3].filter(n=>n!==prefs.pin).map(n=>shortcuts[n]);
     show('hq', `<section class="hx-desktop cw-color-${prefs.palette}${prefs.compact?' cw-compact':''}">
       <div class="hx-bar"><div><h2>Port Meridian</h2><span>${rank()}</span></div><button id="cw-custom">Edit desk</button></div>
       ${map()}
@@ -483,7 +484,7 @@ python ${name}.py ${name}.jsonl</pre>
   function training() {
     return HARBOUR.filter(c => active(c) || signed(c)).map(c =>
       `${c.name} · ${H.trust(state(), c)}/${c.shifts.length * 3} stars · ${active(c) ? c.title + ' deployed' : 'No active rule'}`)
-      .concat(state().ops.turn ? [`${state().ops.turn} on-call handoffs · ${O.offices[state().ops.office].name}`] : [], air.training(), soc.training(), academy.training(), Works.training(A.G.works), Yard.training(A.G.yard));
+      .concat(state().ops.turn ? [`${state().ops.turn} on-call handoffs · ${O.offices[state().ops.office].name}`] : [], air.training(), soc.training(), academy.training(), Works.training(A.G.works), Yard.training(A.G.yard), Identity.training(A.G.identity));
   }
   function fromLesson(lesson) {
     const client = HARBOUR.find(c => c.lesson === lesson);
