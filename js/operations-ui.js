@@ -138,6 +138,10 @@ window.OperationsUI = function (A, helpers) {
   function snapshots() {
     const s = state(), call = s.ops.call;
     const files = {};
+    for (const r of A.G.cloud.runs) if (r.pinned || r.miss) {
+      files['review_flight.py']=CloudExport.python();
+      files['flight-'+(r.i+1)+'.json']=CloudExport.json(r);
+    }
     if (A.G.station.runs.some(r=>r.audit.length || r.tested)) {
       files['review_station.py']=StationExport.python();
       for (const r of A.G.station.runs) {

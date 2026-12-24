@@ -73,6 +73,23 @@ Correct decisions earn $55 plus $5 per field kit level. Other decisions earn $12
 
 The exported scripts read [JSON](https://docs.python.org/3/library/json.html) records. The browser evaluates a bounded Python condition in the game interpreter. The downloaded version wraps that condition in a standalone Python function.
 
+## Cloudline
+
+The weather fleet needs the latest charts before it can fly. Pilot reads `charts/` objects, Weather writes `charts/` objects and Clerk reads `crew/` objects. All three roles must stay out of `archive/`. The bucket and the roles belong to one fictional account.
+
+| Flight | Ask the learner | Reference |
+| --- | --- | --- |
+| Crew manifest | Find the successful Pilot read of a crew object. What can you establish from the event? What would you need to know before claiming the data was shared onward? | [CloudTrail record fields](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-record-contents.html) |
+| Missing weather | Distinguish a rejected chart upload from a successful read. Predict what would happen to an archive upload if you broadened the writer’s resource to every object. | [S3 actions](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-with-s3-policy-actions.html), [Resource wildcards](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_resource.html) |
+| Ground stop | Why does a bucket deny block a chart read even when the Pilot role allows it? Compare disabling the rule with narrowing it to crew. Both can pass the request tests. Which meets the additional requirement to retain a crew safeguard? | [IAM policy evaluation](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html) |
+| Last airlift | The role no longer grants archive reads. Trace a remaining allow to the bucket. Remove that grant, restore the Weather upload and check that Clerk can still do the approved work. | [Same-account evaluation](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html) |
+
+**Evidence.** Each flight has five synthetic opening events from before the edit. Times are UTC. For this exercise a missing error code marks a successful request, and `role` summarises the caller. In real investigations inspect the identity and session details and confirm logging coverage. CloudTrail trails omit S3 object data events by default. An empty search alone cannot establish that nobody read an object. See [S3 data event logging](https://docs.aws.amazon.com/AmazonS3/latest/userguide/enable-cloudtrail-logging-for-s3.html).
+
+**Offline practical.** Download the first repaired flight. In a copy of `flight.json`, change the resource in the Pilot statement from `arn:aws:s3:::hexward-skyport-lab/charts/*` to `arn:aws:s3:::hexward-skyport-lab/*`. Predict which two additional reads the Python checker will flag. Compare the results and explain why the five opening events remain the same.
+
+**Scope and grading.** The tests cover three roles, two actions and one sample key in each of three prefixes. The checker also enforces the required bucket guard in flights three and four and removal of the obsolete bucket grant in flight four. A star goes to each of signing, choosing the right event first and answering the handoff correctly on the first try. This model omits conditions, session policies, boundaries, organisation controls, ACLs, encryption permissions and cross-account access. Empty lists represent absent policies. The JSON is a training format, unsuitable for deployment or live authorisation decisions.
+
 ## Beacon Station
 
 At Gull Point a Linux service reads a private timetable. A Windows worker reads a local layout file each time it renders a departure. Ask the learner to draw the path from the timetable to a passenger and name one observation that tests each step.

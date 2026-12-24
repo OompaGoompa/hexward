@@ -586,6 +586,28 @@ pre.code.given { border-left-color: var(--line); padding-top: 8px; padding-botto
   .iam-tabs button, .op-slots button, .op-choices button { font-size:12px; }
   .op-card small { font-size:12px; }
 }
+/* Cloudline · rooftop flight deck */
+.cl-launch { background:#353159; border-color:#cda2ff; }
+.cl-launch b, .cl-launch .hx-arrow { color:#ebc3ff; }
+#cl-deck { width:calc(100% + 32px); max-width:none; margin-inline:-16px; background:#191733; }
+.cl-tabs button { min-height:44px; font-size:clamp(11px,3.5vw,14px); }
+.cl-tabs button[aria-pressed=true] { background:#503c70; border-bottom:3px solid #d8acff; }
+.cl-panel { background:#262d50; border-left:4px solid #c498ff; }
+.cl-panel, .cl-fields, .cl-event, .cl-row { font-size:14px; overflow-wrap:anywhere; }
+.cl-list, .cl-row { display:grid; gap:8px; }
+.cl-list .hx-entry > span:last-child { flex:none; color:#ffdc8d; }
+.cl-fields .cl-pin { color:var(--mint); font-size:13px; line-height:19px; }
+.cl-event, .cl-row { background:#0d192f; padding:12px; text-align:left; clip-path:var(--notch); }
+.cl-event[aria-pressed=true] { background:#214450; }
+.cl-event:disabled { cursor:default; }
+.cl-event span { float:right; }
+.cl-event small { display:block; margin-top:6px; color:#c6dafa; font:13px/18px var(--mono); }
+.cl-stop { color:#ffa894; }
+.cl-ok { color:var(--mint); }
+.cl-fields select { display:block; width:100%; min-height:44px; margin-top:6px; font:16px var(--mono); background:#091831; border:1px solid #998bd4; color:white; padding:6px; }
+.cl-code .cmd { white-space:pre-wrap; overflow-wrap:anywhere; font:13px/18px var(--mono); }
+.cl-row small { font-size:13px; }
+.cl-row code { font-family:var(--mono); }
 /* Beacon Station · the two outer racks are also console selectors. */
 .bs-launch { background:#493444; border-color:#ffab73; }
 .bs-launch b, .bs-launch .hx-arrow { color:#ffcd94; }

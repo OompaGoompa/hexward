@@ -1,8 +1,10 @@
 # Hexward
 
-[**Project roadmap**](ROADMAP.md) · Shipped through 3.3 with [graphics goals for 4.0](ROADMAP.md#graphics-goals-for-40).
+[**Project roadmap**](ROADMAP.md) · Shipped through 3.4 with [graphics goals for 4.0](ROADMAP.md#graphics-goals-for-40).
 
-**3.3 · [Beacon Station](#beacon-station)** puts you on the early shift at Gull Point Ferries. Open **Range → Beacon Station** or find it in **HexOS**. Get the Linux timetable publisher and Windows departure board through a storm, then bring the Beacon fox home to HQ.
+**3.4 · [Cloudline](#cloudline)** opens the Skyport above Port Meridian. Open **Range → Cloudline** or find it in **HexOS**. Investigate a crew manifest exposure and restore chart deliveries in four weather flights. Earn a winged Flight suit for your operator.
+
+**[Beacon Station](#beacon-station)** puts you on the early shift at Gull Point Ferries. Open **Range → Beacon Station** or find it in **HexOS**. Get the Linux timetable publisher and Windows departure board through a storm, then bring the Beacon fox home to HQ.
 
 **Enterprise Identity** adds four linked access reviews at Gull Point Ferries. Open **HQ → Open HexOS → Access Desk**. Onboard Ari, handle a transfer, investigate disputed activity and close a contractor’s access. Use Python to examine the same records locally.
 
@@ -61,6 +63,36 @@ The lessons are written in our own words and checked against public sources, inc
 
 **The client networks are simulated.** HexCode also lets you check files you choose on your own device. These files stay local and their contents are left out of saved games. Use the skills only on systems you own or have written permission to test.
 
+## Cloudline
+
+<p>
+  <img src="docs/screenshots/cloud-hold.png" width="245" alt="Skyport at dusk. Four requests fail and the airship is on hold.">
+  <img src="docs/screenshots/cloud-flight.png" width="245" alt="Northern lights over Port Meridian. All 18 requests match and the airship is in flight.">
+  <img src="docs/screenshots/cloud-suit.png" width="245" alt="Nova wearing the new Flight suit with white and gold wings.">
+</p>
+
+*Last airlift before and after clearance, with the reward equipped on an example profile.*
+
+The weather fleet delivers charts for the ferries. A pilot has just reported seeing a confidential crew list. Can you close the gap and still get the weather report out on time?
+
+1. In **Log**, pin the opening event that matches the incident. Check the role, action, object key and result. A read is `GetObject` and a write is `PutObject`.
+2. In **Policy**, change the affected rule. Open **Inspect all policy statements** to see how the JSON changes. A role and a bucket can each grant access in this simulated account. A matching explicit deny overrides a grant.
+3. In **Test**, check 18 requests. Look for blocked work and excess permissions. Some flights have an additional requirement, such as keeping a protective rule in place. Explain the result and sign off.
+
+The four flights pay **$900** in first-time fees and offer **12 stars**. Sign all four to unlock the **Flight suit**. Track it under **HQ → Operator → Goals**. Replays vary the events and preserve best scores. Cloudline results appear in your training record and skills portfolio.
+
+### Run the flight checks locally
+
+Open **Kit** to save `flight.json` and `review_flight.py` together. From that folder run the checker with Python 3.8 or newer.
+
+```sh
+python review_flight.py flight.json
+```
+
+Compare the output before and after a change. Try editing a resource prefix in a copy of the JSON and predicting the result. The opening events remain unchanged. HexOS Files keeps a snapshot for each investigated flight, such as `flight-1.json`.
+
+The reader uses only the standard library. It checks the exercise’s limited policy format offline. The events are fictional, the files contain no credentials and the game never contacts a cloud service. See [the instructor exercise and AWS references](CURRICULUM.md#cloudline) for the model’s limits.
+
 ## Beacon Station
 
 <p>
@@ -114,6 +146,7 @@ Use **Goals → Track at HQ** to follow a reward. Existing campaign progress cou
 | Response suit | Three SOC emergencies |
 | Crown | 12 identity stars and 18 network stars |
 | Beacon fox | Five Beacon Station shifts |
+| Flight suit | Four Cloudline flights |
 
 **Kit** upgrades are permanent and work with any appearance. The comms pack costs $250. The signal array costs $500 after all four identity reviews. The relay core costs $850 after all six network shifts. Buy them in sequence. Each level adds $5 to correct On call responses, up to $15 extra per correct handoff. Every learning exercise is available without buying gear.
 
@@ -317,6 +350,7 @@ It then opens full screen and works without a connection.
 | Ferry roles, SOC evidence, account checks and Python review | `labs/identity.js`, `js/identity.js`, `js/identity-ui.js`, `js/identity-export.js` |
 | Operator wardrobe, pixel art, campaign rewards and field kit | `js/operator.js`, `js/operator-art.js`, `js/operator-ui.js` |
 | Beacon Station shifts, consoles, scene and local review | `labs/station.js`, `js/station.js`, `js/station-ui.js`, `js/station-art.js`, `js/station-export.js` |
+| Cloudline flights, policy tests, rooftop scene and Python exercise | `labs/cloud.js`, `js/cloud.js`, `js/cloud-ui.js`, `js/cloud-art.js`, `js/cloud-export.js` |
 | Port Meridian clients, dispatches and exercises | `labs/harbour.js`, `labs/districts.js` |
 | On-call incidents, calendar, company, files and terminal | `js/operations.js`, `js/operations-ui.js` |
 | HexOS screens, city graphics, rule execution and Python downloads | `js/hexos.js`, `js/skyline.js`, `js/harbour.js` |

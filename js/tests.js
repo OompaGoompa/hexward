@@ -717,6 +717,49 @@
     say(!bad.runs[0].signed && !bad.runs[0].on[0] && S.normalize().runs.length===5,'Only validated console actions reconstruct lab state');
   }
 
+  // Cloudline · same-account storage decisions and preserved opening evidence.
+  {
+    const C=Cloud, g={cloud:C.fresh(),credits:0,operator:Operator.fresh()};
+    const restore=()=>C.normalize(JSON.parse(JSON.stringify(g.cloud)));
+    const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+    const solutions=[['charts'],['charts'],['crew'],['off','crew','charts']];
+    const hit=r=>C.events(r).findIndex(e=>C.match(r,e));
+    say(!C.available(g.cloud,1) && !C.sign(g,1,0) && !Operator.equip(g,'jacket',5),'Cloudline progression and flight suit start locked');
+    C.flights.forEach((f,i)=>{
+      const r=g.cloud.runs[i], opening=C.events(r);
+      const check=(ok,note)=>say(ok,f.title+' · '+note);
+      const samples=Array.from({length:40},(_,j)=>C.start(i,j+1));
+      check(samples.every(x=>C.events(x).length===5 && C.events(x).filter(e=>C.match(x,e)).length===1 &&
+        !!C.events(x)[hit(x)].errorCode===(i===1||i===2)),'exactly one matching request with the right outcome across 40 flights');
+      check(C.checks(r).length===18 && C.checks(r).filter(row=>row.expected).length===3,'three approved and fifteen forbidden paths');
+      check(!C.test(r) && !C.set(r,0,'off') && !C.sign(g,i,0) && !C.pin(r,9),'no changes before investigation');
+      check(C.pin(r,hit(r)) && !C.pin(r,hit(r)) && !C.test(r) && !C.sign(g,i,0),'evidence alone cannot clear the flight');
+      check(!C.set(r,0,'bad') && !C.set(r,-1,'crew') && !C.set(r,0,'__proto__'),'only scoped rule edits');
+      if(i===2){
+        check(C.decide(C.policy(r),C.target(r)).reason==='Explicit deny · Bucket','deny overrides a role grant');
+        C.set(r,0,'off');
+        check(!C.test(r) && C.checks(r).every(x=>x.allowed===x.expected) && !C.sign(g,i,0),'an explicit guard is still required when all 18 requests pass');
+      }
+      if(i===3)check(C.decide(C.policy(r),C.target(r)).reason==='Allow · Bucket','independent bucket grant');
+      solutions[i].forEach((value,j)=>C.set(r,j,value));
+      check(!r.tested && !C.sign(g,i,0) && same(restore(),g.cloud),'draft survives a backup and needs a fresh test');
+      check(C.test(r) && !C.findings(r).length && same(opening,C.events(r)),'repaired access and immutable opening events');
+      const file=JSON.parse(CloudExport.json(r));
+      check(same(file.policies,C.policy(r)) && same(file.openingEvents,opening) && Object.keys(file).length===3,'offline JSON contains only the exercise');
+      const result=C.sign(g,i,0);
+      check(result?.pay===f.pay && result.score===3 && !C.sign(g,i,0) && !C.set(r,0,'off') && same(restore(),g.cloud),'one award and read-only signed review');
+    });
+    say(g.credits===900 && C.stars(g.cloud)===12 && C.count(g.cloud)===4 && Operator.equip(g,'jacket',5),'all flights unlock the Flight suit');
+    const seed=g.cloud.runs[0].seed;
+    C.replay(g.cloud,0);
+    const r=g.cloud.runs[0];
+    say(seed!==r.seed && !C.pin(r,(hit(r)+1)%5) && restore().runs[0].miss,'replay rotates evidence and remembers incorrect pins');
+    C.pin(r,hit(r));C.set(r,0,'charts');C.test(r);
+    say(!C.sign(g,0,1).ok && C.sign(g,0,0).score===1 && g.cloud.best[0]===3 && g.credits===900,'replay keeps the higher score and pays once');
+    const bad=C.normalize({runs:[{seed:12,pinned:true,picks:['bad'],tested:true,signed:true}],best:[3]});
+    say(!bad.runs[0].signed && !bad.runs[0].tested && C.normalize(null).runs.length===4,'invalid drafts cannot remain signed and old saves open');
+  }
+
   say(SOURCES.length > 5 && SOURCES.every(x => x.length === 3 && /^https:\/\//.test(x[2])), 'sources have a name, a reason and a secure address');
   const h = document.createElement('h2'); h.textContent = R.fail.length ? `${R.fail.length} FAILED` : `All ${R.pass} tests passed`; h.className = R.fail.length ? 'no' : 'ok'; out.prepend(h);
 })();

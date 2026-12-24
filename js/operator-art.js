@@ -41,6 +41,16 @@ window.OperatorArt = (function () {
     if (j===2) {pair(ink,8,35,7,7);pair(dark,9,35,5,6);pair(cloth,10,26,4,14);pair(glow,13,27,1,13);}
     if (j===3) {pair(pale,7,29,4,2);r(glow,11,30,18,2);r(ink,12,32,5,2);pair(glow,9,24,6,3);}
     if (j===4) {r(boot,11,25,18,10);pair(glow,8,26,6,3);pair(trim,12,29,5,4);r(glow,18,29,4,2);pair(ink,10,33,6,4);}
+    if (j===5) {
+      // Flight harness, gold wing pins and twin fins on the back.
+      for(let k=0;k<7;k++)pair(ink,k,16+k,2,10);
+      for(let k=0;k<6;k++){
+        pair(k<2?'#ffbd59':pale,1+k,18+k,1,7);
+        pair(k<2?'#de6943':glow,1+k,22+k,1,3);
+      }
+      pair(pale,9,25,6,3);pair(dark,12,28,4,7);pair('#ffc568',13,28,2,7);
+      pair(ink,10,33,6,2);pair(glow,7,30,4,2);r('#ffc568',17,34,6,2);
+    }
     r(ink,23,29,4,5);r(pale,24,30,2,3);r(glow,24,31,2,1);
     for(let k=0;k<level;k++) r(glow,8,28+k*2,3,1);
     // Head silhouette and face.
