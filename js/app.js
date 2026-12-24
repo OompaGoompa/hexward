@@ -7,7 +7,7 @@
   const mark = s => esc(s).split(/(`[^`]+`)/).map(p => p[0] === '`' && p.length > 1 ? `<code>${p.slice(1, -1)}</code>` : p.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*([^*\s][^*]*?)\*/g, '<em>$1</em>')).join('').replace(/\n/g, '<br>');
 
   /* ---------- progress ---------- */
-  const fresh = () => ({ v: 1, name: '', company: '', credits: 0, done: {}, code: {}, tries: {}, hints: {}, shop: {}, labs: {}, blocks: {}, shift: { n: 0, lvl: 1, best: 0, seen: 0, right: 0, miss: 0, false: 0 }, incidents: Incident.fresh(), harbour: Harbour.fresh(), air: Forensics.fresh(), soc: SOC.fresh(), academy: Academy.fresh(), sound: true, all: false });
+  const fresh = () => ({ v: 1, name: '', company: '', credits: 0, done: {}, code: {}, tries: {}, hints: {}, shop: {}, labs: {}, blocks: {}, shift: { n: 0, lvl: 1, best: 0, seen: 0, right: 0, miss: 0, false: 0 }, incidents: Incident.fresh(), harbour: Harbour.fresh(), air: Forensics.fresh(), soc: SOC.fresh(), academy: Academy.fresh(), works: Works.fresh(), sound: true, all: false });
   let G = fresh();
   function valid(d) {
     const g = fresh(); if (!d || typeof d !== 'object' || d.v !== 1) return null; const str = (x, n) => typeof x === 'string' ? x.slice(0, n) : '', num = x => Number.isFinite(x) && x >= 0 ? Math.floor(x) : 0;
@@ -19,6 +19,7 @@
     g.air = Forensics.normalize(d.air);
     g.soc = SOC.normalize(d.soc);
     g.academy = Academy.normalize(d.academy);
+    g.works = Works.normalize(d.works);
     SHOP.forEach(s => { const n = num((d.shop || {})[s.id]); if (n) g.shop[s.id] = Math.min(n, s.price.length); }); return g;
   }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(G)); } catch (e) { /* private mode: progress lasts until the page closes */ } };
@@ -141,6 +142,7 @@
       <section class="box"><h2>The Range</h2><table><tbody><tr><td>Labs finished</td><td>${R.count()} of ${LABS.length}</td></tr><tr><td>Alerts judged right</td><td>${G.shift.seen ? Math.round(G.shift.right / G.shift.seen * 100) + '%' : 'none yet'}</td></tr><tr><td>Attacks missed</td><td>${G.shift.miss}</td></tr><tr><td>False alarms</td><td>${G.shift.false}</td></tr></tbody></table></section>
       ${incidents.length ? `<section class="box"><h2>Incident Files and Detection Workshop</h2><ul class="incident-summary">${incidents.map(line => `<li>${esc(line)}</li>`).join('')}</ul></section>` : ''}
       ${city.length ? `<section class="box"><h2>Port Meridian</h2><ul class="incident-summary">${city.map(line => `<li>${esc(line)}</li>`).join('')}</ul></section>` : ''}
+      <button class="btn alt" data-works="career">Assessments and skills portfolio</button>
       <section class="box"><h2>Move to another device</h2><p class="cap">Progress is stored on this device only. Copy the backup code, then paste it on the other device.</p><button type="button" class="btn alt" id="copyback">Copy backup code</button><label class="cap" for="paste">Paste a backup code</label><input class="field" id="paste" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="button" class="btn alt" id="restore">Load backup</button></section>
       <section class="box"><h2>Settings</h2><button type="button" class="btn alt" id="snd" aria-pressed="${G.sound}">Sound: ${G.sound ? 'on' : 'off'}</button><button type="button" class="btn alt" id="all" aria-pressed="${G.all}">Trainer mode: ${G.all ? 'on' : 'off'}</button><p class="cap">Trainer mode unlocks every contract, lab, case and HexOS dispatch in any order.</p><button type="button" class="btn alt" id="wipe">Start over</button></section>
       <p class="cap" id="say" role="status"></p><textarea id="dump" class="field" readonly hidden style="min-height:140px" aria-label="Text to copy by hand"></textarea>`, 'Training record');

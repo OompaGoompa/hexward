@@ -73,6 +73,27 @@ Correct decisions earn $55 and others earn $12. An accurate rule plus a correct 
 
 The exported scripts read [JSON](https://docs.python.org/3/library/json.html) records. The browser evaluates a bounded Python condition in the game interpreter. The downloaded version wraps that condition in a standalone Python function.
 
+## Change Window
+
+The service desk starts with fictional vendor notices and ends with signed change records. The learning goal is to explain why a particular release is ready, which observation would stop it and how to recover. Players revisit four systems over three weeks, with new customer requirements on each visit.
+
+| Practice | Evidence to ask for | Reference |
+| --- | --- | --- |
+| Prioritize updates and track outstanding work | Which service is affected, what happens during a delay and who can cover the next maintenance window? | [CIS Control 7](https://www.cisecurity.org/controls/continuous-vulnerability-management) |
+| Manage the change against a known configuration | Record the prior and approved builds, owner permission, test results and fallback. Explain any unexpected build. | [NIST SP 800-128](https://csrc.nist.gov/pubs/sp/800/128/upd1/final) |
+| Install and verify an update | Check the installed build, then demonstrate the business function the owner depends on. | [NIST SP 800-40 Rev. 4](https://csrc.nist.gov/pubs/sp/800/40/r4/final) |
+| Test recovery | Open an isolated synthetic appointment, compare its attachments and confirm each role has the expected access. | [CIS Control 11](https://www.cisecurity.org/controls/data-recovery) and [CIS Control 6](https://www.cisecurity.org/controls/access-control-management) |
+
+**Opening tide** introduces acceptance criteria, which are the observable results the customer agrees to accept. Ask why 20 parcel deliveries can still mean one missing parcel. Compare the distinct identifiers with the original list. A failed staging test blocks rollout until a corrected build passes.
+
+**The overnight queue** separates installation, process health and customer outcomes. A responding service can return an incomplete appointment. Ask which version went live, what evidence prompted recovery and what risk remains on the restored version. The ticket stays open until the correction passes.
+
+**Breakwater** makes the player select an independent check. Inspect the receiver after failover, compare public and private views, match event times by parcel ID and check restored access under both permitted and restricted roles. Discuss the evidence a shortcut would miss.
+
+**Local exercise.** Export an Audit snapshot and run `python change_review.py changes.jsonl`. Use only synthetic or authorized, de-identified records. Compare a verified release with the same record missing authorization. Ask what the script can infer from the flags and what a person must verify separately. The script reads supplied evidence. The game simulates all installations, recovery checks and client responses.
+
+The two assessments score five release decisions and six recovery decisions. The downloadable portfolio is a self-reported training record. The schedules, fees, build numbers, approval rules and decision tree are teaching choices for these service agreements. Real change procedures depend on the organization, risk and system.
+
 ## Cyber Range Academy
 
 Three paths each contain two guided drills and one independent practical. The exercise seed determines the files, identifiers, client addresses or service ports. A fresh case after completion changes the seed. The browser and the local kit use the same starting data. The assessments are formative exercises, and the downloadable checker is open to inspection.

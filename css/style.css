@@ -429,6 +429,53 @@ pre.code.given { border-left-color: var(--line); padding-top: 8px; padding-botto
   .ac-tree span { font-size: 11px; }
   .ac-sources small { font-size: 11px; }
 }
+/* Change Window · desktop shortcuts and the service rack */
+.cw-launch { background: #4c3c29; border-color: var(--yolk); }
+.cw-launch b, .cw-launch .hx-arrow { color: var(--yolk); }
+.hx-desktop > .hx-launch { width: 100%; }
+#cw-custom { padding: 8px 12px; min-height: 42px; color: var(--sky); background: var(--ink); clip-path: var(--notch); font-size: 14px; }
+.cw-colors, .cw-pins, .cw-times, .cw-crew, .cw-rack { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; }
+.cw-pins { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.cw-settings .alt, .cw-times .btn { font: bold 14px/20px var(--mono); text-transform: none; padding: 8px 2px 12px; text-align: center; }
+.cw-settings [data-color="0"] { background: #173450; }
+.cw-settings [data-color="1"], .cw-color-1 .hx-grid button { background: #423366; }
+.cw-settings [data-color="2"], .cw-color-2 .hx-grid button { background: #603639; }
+.cw-color-1 .hx-bar { background: #301f4a; }
+.cw-color-2 .hx-bar { background: #43202d; }
+.cw-compact .hx-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.cw-compact .hx-grid button { font-size: 12px; gap: 2px; padding: 6px 0; }
+.cw-compact .spr { width: 32px; height: 32px; }
+.cw-settings [aria-pressed="true"], .cw-crew [aria-pressed="true"] { box-shadow: inset 0 0 0 3px var(--yolk); color: var(--yolk); }
+.cw-tabs button { font-size: 14px; min-height: 44px; }
+.cw-overview { background: #15354c; }
+.cw-rack { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 4px; }
+.cw-rack button, .cw-crew button { display: grid; justify-items: center; gap: 5px; font-size: 14px; padding: 10px 2px; background: var(--ink); clip-path: var(--notch); }
+.cw-rack button { --lamp: var(--mint); }
+.cw-rack [data-state="Open"], .cw-rack [data-state="Held"] { --lamp: var(--yolk); }
+.cw-rack [data-state="Working"], .cw-rack [data-state="Live"] { --lamp: var(--sky); }
+.cw-rack [data-state="Failed"] { --lamp: var(--coral); }
+.cw-rack small { color: var(--lamp); }
+.cw-unit { width: 82%; max-width: 62px; display: grid; gap: 3px; padding: 3px; background: #09121c; border-inline: 3px solid #395870; }
+.cw-unit i { display: flex; justify-content: space-between; align-items: center; height: 13px; background: #2c475e; box-shadow: inset 0 2px #567c96, inset 0 -2px #183247; padding-inline: 4px; }
+.cw-unit i::before { content: ""; width: 45%; height: 5px; background: repeating-linear-gradient(90deg,#09121c 0 2px,transparent 2px 4px); }
+.cw-unit i::after { content: ""; width: 5px; height: 5px; background: var(--lamp); animation: cw-led 3s steps(1) var(--wait) infinite; }
+@keyframes cw-led { 30%, 47% { opacity: .35; } 40%, 52% { opacity: 1; } }
+.cw-stats { display: flex; flex-wrap: wrap; justify-content: space-between; color: var(--mute); }
+.cw-stats b { color: var(--mint); }
+.cw-tabs ~ .box .coin { white-space: normal; }
+.cw-crew small { color: var(--mint); }
+.cw-crew button:disabled, .cw-tabs ~ .box .hx-entry:disabled { opacity: .6; cursor: default; }
+.cw-evidence { background: var(--ink); padding: 12px; border-left: 4px solid var(--yolk); }
+.cw-name { display: flex; gap: 10px; align-items: center; }
+.cw-name input { flex: none; width: 22px; height: 22px; accent-color: var(--mint); }
+.cw-source { color: var(--sky); }
+#cw-checks { overflow-wrap: anywhere; }
+#cw-checks p { margin-block: 10px; }
+.cw-receipt { box-shadow: inset 4px 0 var(--mint); }
+@media (max-width: 365px) {
+  .cw-tabs button, .cw-rack button, .cw-colors .alt { font-size: 12px; }
+  .cw-compact .hx-grid button { font-size: 10px; }
+}
 /* extra lesson toys */
 .tree { display: grid; gap: 4px; } .tree button { text-align: left; background: var(--ink); min-height: 44px; padding: 8px 10px; font-size: 14px; white-space: pre-wrap; } .tree .bad { color: var(--coral); } .tree .on { box-shadow: inset 0 0 0 2px var(--yolk); }
 

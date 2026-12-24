@@ -1,6 +1,8 @@
 # Hexward
 
-**2.9 · Cyber Range Academy** adds six guided drills and three practical assessments. Open **Range → Cyber Range Academy** or use the Academy in HexOS. Choose Linux operations, network defence or evidence analysis. Each exercise has a downloadable Python kit with the same case data.
+**3.0 · The Living Cyber World** adds **Change Window**, a three-week service desk campaign. Open **HQ → Open HexOS → Service desk**. Run a team, handle nine customer requests and keep four systems working through a storm. Your staff, installed versions, invoices and customer trust carry forward. Existing saves keep their progress.
+
+**Cyber Range Academy** offers six guided drills and three practical assessments. Open **Range → Cyber Range Academy** or use the Academy in HexOS. Choose Linux operations, network defence or evidence analysis. Each exercise has a downloadable Python kit with the same case data.
 
 **Security Operations Centre** brings three simulated emergencies to Port Meridian. Open **HQ → Open HexOS → Security Operations Centre**. Watch the four sites, search the live log, tune your detector and dispatch teams. Existing saves keep their progress.
 
@@ -48,6 +50,36 @@ The lessons are written in our own words and checked against public sources, inc
 **Contracts unlock as you solve them.** A chapter stays locked until you have cleared the ones it builds on, so the difficulty ramps up instead of dropping you in at the deep end. The money you earn buys **upgrades** that change how you play — faster run speeds, analysts who raise every fee, a free first hint — and **office decor** you can customise. A six-part training record (Coding, Networks, Defence, Attack, Response, Engineering) fills in as you solve the contracts in each area.
 
 **The client networks are simulated.** HexCode also lets you check files you choose on your own device. These files stay local and their contents are left out of saved games. Use the skills only on systems you own or have written permission to test.
+
+## Change Window
+
+Open the **Service desk** shortcut below the city. Tap a server to see its installed version, active request and signed receipts. **Edit desk** changes desktop colours, icon density and the pinned app. The other apps remain available below the grid.
+
+1. Start with Gull Point Ferries. Ask Rin for a maintenance window and a way to prove the fix. Assign an engineer, rehearse recovery and test the proposed build in staging.
+2. Read the result before deciding whether to schedule the change or hold the release. An HTTP 200 from a health check can coexist with an incorrect passenger count. Run the customer’s workflow before reporting success.
+3. Restore the previous release if a live check fails. The customer gets a service credit. Reserve an engineer for the next day, renew approval and test the correction. A sound rollback can still earn three stars.
+4. End the day on the desk. Each engineer has one slot per day. Use a spare slot to cross-train someone or call in reserve cover for a busy shift. The desk calendar advances independently of On call. Both pay into the same company balance.
+
+Sign weeks one and three to unlock **Release review** and **Recovery review** in **Skills**. Each perfect assessment pays $180 once. Retry on a new set of records. Download a printable HTML portfolio from **Skills** or **Record → Assessments and skills portfolio**. Names are optional. The report includes solved work, assessment scores and the evidence behind each signed change. It excludes drafts, backup codes and imported data.
+
+### Review the records with Python
+
+Open **Service desk → Audit** and download `changes.jsonl` and `change_review.py` to the same folder. After your first action these files also appear in HexOS Files. Run the script locally with Python 3.8 or later.
+
+```sh
+python change_review.py changes.jsonl
+```
+
+The standard-library script prints one JSON object per system with an asset, a suggested next action and the reason. Try this with a copy of the file. After a successful release, change `"service":"pass"` to `"service":"fail"` and run it again. Compare the result with **Check my own local snapshot** in Audit.
+
+| Field | Meaning |
+| --- | --- |
+| `asset` | Unique system label |
+| `previous`, `approved`, `installed` | Exact build labels. The previous and approved versions must differ. |
+| `authorized`, `recovery_tested` | JSON booleans for approval and a tested fallback |
+| `pilot`, `service` | `pending`, `pass` or `fail` for staging and the live target. Leave `service` pending until the target is installed. |
+
+Use up to 100 records, one JSON object per line. The browser accepts files up to 256 KB and keeps them in memory only. Both tools review the supplied data locally. They have no connection to client systems. A deploy decision still requires a person to confirm the scope, owner and current maintenance window. The game uses fictional builds and service contracts. See the [teaching notes and sources](CURRICULUM.md#change-window) for the real practices behind the scenarios.
 
 ## Cyber Range Academy
 
@@ -173,6 +205,7 @@ It then opens full screen and works without a connection.
 | Dead Air, rival firms, forensics lab and Python timeline export | `labs/dead-air.js`, `js/forensics.js`, `js/forensics-ui.js` |
 | SOC emergencies, detection rules, live monitor and team response | `labs/soc.js`, `js/soc.js`, `js/soc-ui.js` |
 | Academy case generation, grading, local kits and skill tree | `labs/academy.js`, `js/academy.js`, `js/academy-kit.js`, `js/academy-ui.js` |
+| Service desk tickets, staff, release reviews and portfolio | `labs/change-window.js`, `js/works.js`, `js/works-export.js`, `js/works-ui.js` |
 | Port Meridian clients, dispatches and exercises | `labs/harbour.js`, `labs/districts.js` |
 | On-call incidents, calendar, company, files and terminal | `js/operations.js`, `js/operations-ui.js` |
 | HexOS screens, city graphics, rule execution and Python downloads | `js/hexos.js`, `js/skyline.js`, `js/harbour.js` |

@@ -405,6 +405,103 @@
     say(!damaged.focus && !damaged.runs[1].seed && !Object.keys(damaged.runs[0].changes).length,
       'unexpected filenames and locked progress are ignored on import');
   }
+  // Change Window · campaign, save replay, release controls and assessments
+  {
+    const W=Works, X=WorksExport, game={works:W.fresh(417),credits:0}, s=game.works;
+    const resume=()=>W.normalize(JSON.parse(JSON.stringify(s)));
+    const current=()=>JSON.stringify([s.inventory,s.crew,s.jobs,s.history,s.trust,s.earned,s.day,s.week]);
+    const run=(verb,ref,n)=>{
+      const result=W.act(game,verb,ref,n);
+      const restored=resume();
+      const same=current()===JSON.stringify([restored.inventory,restored.crew,restored.jobs,restored.history,
+        restored.trust,restored.earned,restored.day,restored.week]);
+      say(!!result && same, 'Change Window resumes after '+verb+' '+(ref||'')+' · event '+s.journal.length);
+      return result;
+    };
+    say(!W.act(game,'advance') && !W.answer(s,0,0,'approve') && !W.grade(game,0), 'No empty days or early assessments');
+    run('train','',1);
+    say(!W.act(game,'assign','CW-101',1) && W.fee(s,s.jobs[0],1)===18, 'Training takes the slot and changes the fee');
+    function deliver(index,owner) {
+      const j=s.jobs[index], ref=j.ref, a=verb=>run(verb,ref), r=j.row;
+      say(r.previous===s.inventory[j.id] && !W.act(game,'deploy',ref,j.window), ref+' starts on the actual previous version');
+      run('assign',ref,owner);
+      if (!j.asked) a('ask');
+      a('window');
+      say(!W.act(game,'pilot',ref),ref+' needs recovery preparation');
+      a('prepare'); a('pilot');
+      if (r.pilot==='fail') {
+        const old=r.approved;
+        a('replace');
+        say(old!==r.approved && !W.act(game,'deploy',ref,j.window),ref+' requires a fresh pilot');
+        a('pilot');
+      }
+      run('deploy',ref,j.window);
+      a('health');
+      say(!W.canAdvance(s) && !W.act(game,'assign',ref,-1) && W.review(r)==='verify',ref+' a running process leaves a live workflow to test');
+      if (s.week===2) {
+        say(!W.act(game,'verify',ref) && W.brief(j).probes.length===3,ref+' requires a scoped live test');
+        run('verify',ref,0);
+      } else a('verify');
+      if (r.service==='fail') {
+        a('rollback');
+        say(j.held && !r.authorized && !W.act(game,'window',ref) && s.inventory[j.id]===r.previous, ref+' restores the previous release and holds for a day');
+        return;
+      }
+      const expected=W.quote(s,j).net, result=run('reply',ref,0);
+      say(result?.stars===3 && result.pay===expected && !W.act(game,'reply',ref,0),ref+' pays once at the agreed rate');
+    }
+    deliver(0,0); run('advance'); deliver(1,1); run('advance');
+    deliver(0,1); deliver(1,0); run('advance'); deliver(0,1); deliver(2,0); run('advance');
+    deliver(0,0); deliver(1,1); run('advance'); deliver(0,0); deliver(2,1); run('advance'); deliver(3,1); run('advance');
+    say(s.week===3 && s.history.length===9 && s.history.filter(h=>h.rolled).length===2 &&
+      s.history.filter(h=>h.replaced).length===3 && s.trust===5 && s.earned===game.credits &&
+      s.earned===9*162+8*20-2*25 && W.snapshot(s).every(row=>W.review(row)==='close'), 'All nine tickets can finish on time with both live recoveries');
+    const controls=new Set();
+    W.exams.forEach((e,n)=>{
+      const rows=W.paper(s,n);
+      rows.forEach((r,i)=>{
+        const key=W.review(r);
+        controls.add(key);
+        W.answer(s,n,i,key);
+      });
+      say(W.grade(game,n)?.pay===180 && !W.grade(game,n) && !W.answer(s,n,0,'close') && W.mark(resume(),n)===rows.length,e.title+' score and single award survive replay');
+      W.retry(s,n);
+      say(!W.grade(game,n) && !W.answer(s,n,0,'constructor'), e.title+' rejects partial and invalid responses');
+      W.paper(s,n).forEach((r,i)=>W.answer(s,n,i,W.review(r)));
+      say(W.grade(game,n)?.pay===0, e.title+' retries cannot farm credit');
+    });
+    say(controls.size===Object.keys(W.actions).length, 'Assessments cover every decision');
+    const row=W.snapshot(s)[0], line=JSON.stringify(row);
+    say(W.review({...row,installed:row.previous})==='investigate','A success result for a build that is not installed needs investigation');
+    say(new Set(s.history.map(h=>W.brief(h).issue)).size===9,'Each visit has its own service requirement');
+    say(X.parse('\uFEFF'+line)[0].decision==='close' &&
+      ['authorized','recovery_tested','pilot'].every(k=>W.review({...row,[k]:k==='pilot'?'fail':false})==='investigate'),
+      'Live success never excuses missing controls');
+    const rejected=text=>{ try {X.parse(text);return false;} catch {return true;} };
+    say(['','null','{}',line+'\n'+line,'{',JSON.stringify({...row,authorized:'true'}),JSON.stringify({...row,service:'good'}),
+      JSON.stringify({...row,previous:row.approved})].every(rejected),'Local snapshot rejects malformed, ambiguous and duplicate records');
+    const delayed={works:W.fresh(85),credits:0}, j=delayed.works.jobs[0];
+    const doJob=(verb,n)=>W.act(delayed,verb,j.ref,n);
+    W.act(delayed,'train','',0); W.act(delayed,'advance');
+    doJob('assign',2); doJob('window'); doJob('ask'); doJob('prepare'); doJob('pilot');
+    say(doJob('deploy',(j.window+1)%3)?.ok===false && j.row.installed===j.row.previous, 'An incorrect time blocks installation');
+    doJob('deploy',j.window);
+    say(doJob('reply',0)?.ok===false && !delayed.credits,'No payment on installation alone');
+    doJob('verify');doJob('reply',1);doJob('reply',0);
+    say(delayed.credits===90 && delayed.works.trust===2, 'Reserve cost, late fee and poor decisions affect the business');
+    const safe=W.normalize({seed:1,palette:-1,pin:20,journal:[null,['reply','CW-101',0],['constructor','',0]],history:s.history});
+    say(!safe.history.length && !safe.earned && !safe.palette && !safe.pin && W.normalize(undefined).jobs.length===2,'Old and malformed saves cannot inject receipts');
+    const swap={works:W.fresh(29),credits:0};
+    const assign=(id,who)=>W.act(swap,'assign',id,who);
+    assign('CW-101',0);assign('CW-102',1);W.act(swap,'ask','CW-101');
+    for (let i=0;i<1101;i++) {
+      assign('CW-101',-1); assign('CW-102',-1);
+      assign('CW-101',1-i%2); assign('CW-102',i%2);
+    }
+    const moved=W.normalize(JSON.parse(JSON.stringify(swap.works)));
+    say(moved.journal.length===7 && moved.jobs[0].owner===1 && moved.jobs[1].owner===0,'Cross-ticket staffing changes stay bounded and replay in order');
+  }
+
   say(SOURCES.length > 5 && SOURCES.every(x => x.length === 3 && /^https:\/\//.test(x[2])), 'sources have a name, a reason and a secure address');
   const h = document.createElement('h2'); h.textContent = R.fail.length ? `${R.fail.length} FAILED` : `All ${R.pass} tests passed`; h.className = R.fail.length ? 'no' : 'ok'; out.prepend(h);
 })();

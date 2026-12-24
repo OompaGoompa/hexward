@@ -111,6 +111,7 @@ window.OperationsUI = function (A, helpers) {
         <button class="btn" id="hx-upgrade" ${A.G.credits < next.price ? 'disabled' : ''}>Move to ${next.name} · $${next.price}</button>` : ''}
       <p>${A.own('staff') ? 'Assign an analyst in On call to identify the policy match for $10 per call.' : 'Hire an analyst in the Shop to help identify policy matches.'}</p>
       <button class="chip" data-go="shop">Open Shop</button>${link('shift','On call')}
+      <button class="btn alt" data-works="desk">Service desk · Staff and changes</button>
       <button class="btn alt" data-air="board">City contract · Rival firms</button></section>
       <section class="box"><h2>Service agreements</h2>
       <p>Close one request to earn a client. Stars and correct calls raise fees. At zero standing payments pause until your next correct call. All clients can still call.</p>
@@ -137,6 +138,10 @@ window.OperationsUI = function (A, helpers) {
   function snapshots() {
     const s = state(), call = s.ops.call;
     const files = {};
+    if (A.G.works.journal.length) {
+      files['changes.jsonl'] = Harbour.jsonl(Works.snapshot(A.G.works));
+      files['change_review.py'] = WorksExport.python();
+    }
     A.G.soc.runs.forEach((run, i) => {
       if (!run.seen) return;
       files[`soc-${i+1}.jsonl`] = SOC.exportLog(A.G.soc,i);

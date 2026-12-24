@@ -32,6 +32,7 @@ window.HexOS = function (A) {
   const air = ForensicsUI(A, { toolbar, download });
   const soc = SocUI(A, { toolbar, download });
   const academy = AcademyUI(A, { toolbar, download });
+  const works = WorksUI(A, { toolbar, download });
   const map = () => `<div class="seg hx-areas">${O.districts.map((name, i) =>
     `<button data-area="${i}" aria-pressed="${area === i}">${name}</button>`).join('')}</div>
     <div class="hx-map"><canvas class="pix" width="240" height="128" id="harbour-map" role="img" aria-label="Port Meridian · ${O.districts[area]}"></canvas>
@@ -54,6 +55,29 @@ window.HexOS = function (A) {
       <span class="hx-arrow">→</span></button>`;
   }
 
+  function customize() {
+    const prefs = A.G.works;
+    const choices = (key, labels, current) => labels.map((name,i) =>
+      `<button class="btn alt" data-${key}="${i}" aria-pressed="${current===i}">${name}</button>`).join('');
+    show('hq', `${toolbar('Edit desk')}
+      <section class="box cw-settings"><h2>Desktop colours</h2>
+        <div class="cw-colors">${choices('color',Works.palettes,prefs.palette)}</div>
+        <h2>Pinned app</h2><p class="cap">Show this shortcut directly below the city.</p>
+        <div class="cw-pins">${choices('favorite',Works.pins,prefs.pin)}</div>
+        <h2>Icon layout</h2><div class="cw-pins">${choices('density',['3 across','4 across'],Number(prefs.compact))}</div>
+        <button class="btn" data-hx="home">Back to desktop</button>
+      </section>`, 'HexOS');
+    app.querySelectorAll('.cw-settings [aria-pressed]').forEach(b=>b.onclick=()=>{
+      const d = b.dataset;
+      if (d.color!==undefined) prefs.palette = Number(d.color);
+      if (d.favorite!==undefined) prefs.pin = Number(d.favorite);
+      if (d.density!==undefined) prefs.compact = d.density==='1';
+      const y = $('main').scrollTop;
+      save(); beep('tap'); customize();
+      $('main').scrollTop = y;
+    });
+  }
+
   function desktop() {
     const queue = pending(), next = queue[0];
     const ops = state().ops;
@@ -65,24 +89,27 @@ window.HexOS = function (A) {
       ['shift', 'On call', 'user'], ['company', 'Company', 'till'], ['files', 'Files', 'file']
     ];
     const launch = next || byId(state().news[0]) || jobs[0];
-    show('hq', `<section class="hx-desktop">
-      <div class="hx-bar"><h2>Port Meridian</h2><span>${rank()}</span></div>
+    const prefs = A.G.works;
+    const launches = [works.banner(),academy.banner(),soc.banner(),air.banner()];
+    const pinned = launches.splice(prefs.pin,1)[0];
+    show('hq', `<section class="hx-desktop cw-color-${prefs.palette}${prefs.compact?' cw-compact':''}">
+      <div class="hx-bar"><div><h2>Port Meridian</h2><span>${rank()}</span></div><button id="cw-custom">Edit desk</button></div>
       ${map()}
       <button data-desk="shift" class="hx-page"><span>${O.clock(ops.turn)}</span><b>${ops.call ? 'Call · ' + O.clientById(ops.call.id).short : 'On call'} →</b></button>
+      ${pinned}
       <div class="hx-grid">${apps.map(([route, name, icon]) => {
         const attr = route === 'incidents' ? `data-go="${route}"` : ['terminal','shift','company','files'].includes(route)
           ? `data-desk="${route}"` : `data-hx="${route}" data-ticket="${launch.id}"`;
         return `<button ${attr}>${spr(icon)}<span>${name}</span>${route === 'mail' && queue.length ? `<small>${queue.length}</small>` : ''}</button>`;
       }).join('')}</div></section>
-      ${academy.banner()}
-      ${soc.banner()}
-      ${air.banner()}
+      ${launches.join('')}
       <button class="hx-entry" data-air="lab">${spr('log')}<span>Digital forensics lab<small>Compare timestamps · Export Python</small></span><b>→</b></button>
       ${next ? `<section class="box hx-message"><div class="sub">${next.i === 2 ? 'Festival shift' : O.districts[O.districtOf(next.client)]} · ${next.client.name}</div>
         <h2>${next.shift.subject}</h2><p>${next.shift.brief}</p>${action('ticket', 'Read dispatch', next)}</section>`
         : `<section class="box"><h2>The lights stayed on</h2><p>All ${jobs.length} dispatches are closed. Take calls from across the city or replay jobs to improve your stars.</p>
         <button class="btn" data-desk="shift">Take the next call</button></section>`}`, 'HexOS');
     animate(desktop);
+    $('#cw-custom').onclick = customize;
   }
 
   function reason(client, i) {
@@ -410,7 +437,7 @@ python ${name}.py ${name}.jsonl</pre>
   const pages = { home: desktop, city, client: clientView, mail, ticket, chat, code: editor, monitor,
     locker: () => history(false), news: () => history(true) };
   app.addEventListener('change', event => {
-    if (!event.target.matches('.hx-switch')) return;
+    if (!event.target.matches('.hx-switch[data-route]')) return;
     const job = byId(event.target.value);
     if (job && available(job.client, job.i)) pages[event.target.dataset.route](job);
   });
@@ -453,7 +480,7 @@ python ${name}.py ${name}.jsonl</pre>
   function training() {
     return HARBOUR.filter(c => active(c) || signed(c)).map(c =>
       `${c.name} · ${H.trust(state(), c)}/${c.shifts.length * 3} stars · ${active(c) ? c.title + ' deployed' : 'No active rule'}`)
-      .concat(state().ops.turn ? [`${state().ops.turn} on-call handoffs · ${O.offices[state().ops.office].name}`] : [], air.training(), soc.training(), academy.training());
+      .concat(state().ops.turn ? [`${state().ops.turn} on-call handoffs · ${O.offices[state().ops.office].name}`] : [], air.training(), soc.training(), academy.training(), Works.training(A.G.works));
   }
   function fromLesson(lesson) {
     const client = HARBOUR.find(c => c.lesson === lesson);
