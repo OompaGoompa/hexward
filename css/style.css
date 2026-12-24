@@ -586,6 +586,39 @@ pre.code.given { border-left-color: var(--line); padding-top: 8px; padding-botto
   .iam-tabs button, .op-slots button, .op-choices button { font-size:12px; }
   .op-card small { font-size:12px; }
 }
+/* Highrise · team and SQL review */
+.hr-launch { background:#353253; border-color:#ffcf73; }
+.hr-launch b, .hr-launch .hx-arrow { color:#ffdc89; }
+#hr-roof { width:calc(100% + 32px); margin-inline:-16px; }
+.hr-tabs button { min-height:44px; font-size:13px; }
+.hr-tabs button[aria-pressed=true] { background:#513955; border-bottom:3px solid #ffce73; }
+.hr-panel, .hr-card { min-width:0; font-size:14px; overflow-wrap:anywhere; gap:10px; }
+.hr-panel { background:#382e50; border-left:4px solid #ffce73; }
+.hr-card { background:#131e37; }
+.hr-card > * { min-width:0; }
+.hr-menu summary, .hr-menu button { cursor:pointer; background:#213956; color:white; padding:10px; min-height:44px; }
+.hr-menu summary code { display:block; margin-top:4px; font:13px/19px var(--mono); }
+.hr-menu button { width:100%; text-align:left; margin-top:3px; font-size:13px; background:#263152; }
+.hr-menu button[aria-pressed=true] { box-shadow:inset 0 0 0 2px #86f9df; }
+.hr-menu summary::marker { color:#ffce73; }
+.hr-panel .cmd, .hr-card .cmd { white-space:pre-wrap; overflow-wrap:anywhere; font-size:13px; }
+.hr-panel small, .hr-row small { display:block; color:#d7d9f7; font-size:13px; }
+.hr-list { display:grid; gap:7px; }
+.hr-row, .hr-team button { min-height:48px; background:#263756; padding:11px; font-size:14px; }
+.hr-row { text-align:left; display:flex; gap:8px; justify-content:space-between; align-items:center; border-left:3px solid #858af3; }
+.hr-row:disabled { background:#162945; border-color:#426580; }
+.hr-row strong { color:#ffda92; }
+.hr-row canvas, .hr-team canvas { display:block; width:40px; height:52px; flex-shrink:0; }
+.hr-team { display:flex; gap:6px; }
+.hr-team button { flex:1; padding:6px; }
+.hr-team canvas { margin:auto; }
+.hr-row[aria-pressed=true], .hr-team button[aria-pressed=true] { box-shadow:inset 0 0 0 2px #86f9df; background:#164355; }
+.hr-ok, #hr-tip { color:#94ffdc; }
+.hr-data table { width:100%; font:12px/20px var(--mono); border-collapse:collapse; text-align:left; }
+.hr-data td, .hr-data th { white-space:nowrap; padding:4px 2px; }
+.hr-data td { border-top:1px solid #73658d; }
+.hr-data th { color:#ffe0a3; font-size:clamp(11px,3.3vw,12px); }
+.hr-data p { margin-block:8px; }
 /* Nightfall · recovery board */
 .nf-launch { background:#36295b; border-color:#de98ff; }
 .nf-launch b, .nf-launch .hx-arrow { color:#f4beff; }

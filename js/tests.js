@@ -933,6 +933,44 @@
     say(same(invalid,N.fresh())&&same(N.normalize(),N.fresh()),'Reject conflicting assignments and migrate older saves');
   }
 
+  // Highrise · hiring, independent scope and evidence checks, promotion and replay
+  {
+    const H=Highrise,X=HighriseExport,solutions=[[0,0,1],[0,1,3],[1,2,2],[0,3,4]];
+    const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+    const restored=s=>same(s,H.normalize(JSON.parse(JSON.stringify(s))));
+    say(same(H.fresh(),H.normalize())&&!H.training(H.fresh()).length,'Earlier careers start with no invented promotions');
+    for(const order of [[0,2,1,3],[1,0,2,3],[2,1,0,3]]){
+      const s=H.fresh(),g={highrise:s,credits:0,operator:Operator.fresh()};
+      const pick=(i,values)=>values.every((n,j)=>H.edit(s,i,j,n));
+      say(!H.hire(s,0)&&!H.select(s,3)&&H.select(s,order[0])&&!H.available(s,3)&&!X.report(s),'Choose a specialty before hiring');
+      order.forEach((i,j)=>{
+        const check=(ok,label)=>say(ok,'Highrise '+i+' · '+label);
+        const r=s.runs[i],n=Math.min(j,2);
+        if(j<3)check(!H.available(s,i)&&H.hire(s,n)&&!H.hire(s,n)&&!H.hire(s,(n+1)%3),'seat capacity and duplicate hires');
+        check(H.available(s,i)&&!H.assign(s,i,4)&&H.assign(s,i,n)&&!H.run(s,i)&&!X.python(i,r),'reviewer and clause requirements');
+        check(!H.edit(s,i,2,'0')&&!H.edit(s,i,-1,1)&&pick(i,solutions[i])&&restored(s),'save draft and reject unknown clauses');
+        check(s.team.every(m=>H.assign(s,i,m)&&H.advice(i,r).length>10),'each recruited reviewer contributes');
+        const out=H.run(s,i);
+        check(out.pass&&out.exam.errors.length===0&&out.sample.ids.length>0&&X.python(i,r).includes(H.sql(r))&&restored(s),'sample and assessment pass before handoff');
+        check(H.edit(s,i,0,2)&&!H.file(g,i,0)&&!H.run(s,i).pass&&restored(s),'desk join fails and editing invalidates approval');
+        check(pick(i,solutions[i])&&H.run(s,i).pass&&!H.file(g,i,2).ok&&!H.file(g,i,7)&&restored(s),'unsupported claims require revision');
+        const paid=H.file(g,i,0);
+        check(paid.pay===H.cases[i].pay&&paid.score===1&&!H.file(g,i,0)&&H.count(s)===j+1&&!H.select(s,2)&&restored(s),'one fee and one promotion');
+        check(!H.edit(s,i,2,0)&&!H.assign(s,i,n)&&!H.run(s,i)&&H.replay(s,i)&&!H.replay(s,i)&&restored(s),'signed evidence locked until replay');
+        check(!same(H.data(i),H.data(i,true))&&H.assign(s,i,n)&&pick(i,solutions[i])&&H.run(s,i).pass&&H.file(g,i,0).pay===0&&restored(s),'new sample and better score without extra pay');
+        if(j===1)check(Operator.equip(g,'dye',6)&&!Operator.equip(g,'jacket',7),'solar reward before coat');
+      });
+      say(g.credits===1650&&H.stars(s)===12&&Operator.equip(g,'jacket',7)&&X.report(s).includes('Director'),'Director pay, wardrobe and record');
+      const bad=JSON.parse(JSON.stringify(s));bad.wins[order[0]].picks=[0,0,99];
+      say(!H.count(H.normalize(bad)),'No imported promotion with invalid first query');
+    }
+    const exact=H.result(1,{picks:[0,1,4]});
+    say(!exact.pass&&exact.exam.errors.some(e=>e.b.age_days===e.a.limit_days),'Recovery excludes the deadline itself');
+    const missing=H.result(0,{picks:[1,0,1]});
+    say(!missing.pass&&missing.sample.errors.some(e=>!e.b&&e.want),'Inner join loses missing approvals');
+    say(H.result(2,{picks:[0,2,2]}).pass,'Retention accepts an equivalent left join');
+  }
+
   say(SOURCES.length > 5 && SOURCES.every(x => x.length === 3 && /^https:\/\//.test(x[2])), 'sources have a name, a reason and a secure address');
   const h = document.createElement('h2'); h.textContent = R.fail.length ? `${R.fail.length} FAILED` : `All ${R.pass} tests passed`; h.className = R.fail.length ? 'no' : 'ok'; out.prepend(h);
 })();

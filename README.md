@@ -1,8 +1,10 @@
 # Hexward
 
-[**Project roadmap**](ROADMAP.md) · Shipped through 3.8 with [graphics goals for 4.0](ROADMAP.md#graphics-goals-for-40).
+[**Project roadmap**](ROADMAP.md) · Shipped through 3.9 with [graphics goals for 4.0](ROADMAP.md#graphics-goals-for-40).
 
-**3.8 · [Nightfall](#nightfall)** puts you in charge of Port Meridian’s recovery after a compromised update. Open **Range → Nightfall** or find it in **HexOS**. You have two crews, five services and three days to bring the city back online.
+**3.9 · [Highrise](#highrise)** brings Career Mode to Port Meridian. Open **Range → Highrise** or find it in **HexOS**. Recruit a team, build SQL queries for four customer reviews and earn your way from Associate to Director.
+
+**[Nightfall](#nightfall)** puts you in charge of Port Meridian’s recovery after a compromised update. Open **Range → Nightfall** or find it in **HexOS**. You have two crews, five services and three days to bring the city back online.
 
 **[Cold Trace](#cold-trace)** takes you to Summit Rail. Two departure notices share a filename. Which one reached the board? Open **Range → Cold Trace** or find it in **HexOS**. Follow the evidence in four cases and earn the Glacier parka.
 
@@ -70,6 +72,36 @@ The lessons are written in our own words and checked against public sources, inc
 **Contracts unlock as you solve them.** A chapter stays locked until you have cleared the ones it builds on, so the difficulty ramps up instead of dropping you in at the deep end. The money you earn buys **upgrades** that change how you play — faster run speeds, analysts who raise every fee, a free first hint — and **office decor** you can customise. A six-part training record (Coding, Networks, Defence, Attack, Response, Engineering) fills in as you solve the contracts in each area.
 
 **The client networks are simulated.** HexCode also lets you check files you choose on your own device. These files stay local and their contents are left out of saved games. Use the skills only on systems you own or have written permission to test.
+
+## Highrise
+
+<p>
+  <img src="docs/screenshots/highrise-start.png" width="245" alt="An empty office overlooking the harbour on your first day">
+  <img src="docs/screenshots/highrise-query.png" width="245" alt="Kit explaining a deadline while the team reviews a SQL query">
+  <img src="docs/screenshots/highrise-director.png" width="245" alt="Three colleagues in the Director’s office after four promotions">
+</p>
+
+1. Choose **Identity**, **Recovery** or **Data care**. This sets the first practical and the specialty shown at HQ. You can switch until your first promotion. You’ll still get to work in all three areas.
+2. Recruit a colleague under **Team**. Ren checks how records match, Imani checks the scope and Kit explains a tricky example. Hiring is free. Your first two promotions each add a seat. Fill the new seat to open the next review.
+3. Open a practical and inspect the two tables. Choose how to join them, which items belong in scope and which need review. Assign a colleague for feedback. Run the query on eight sample items and 24 additional cases. If a result differs from the brief, inspect the highlighted record and revise your clauses.
+4. Choose a handoff that the evidence supports. Pass all three specialties to chair the terminal launch review. Open **Record** to download your best work, including the SQL, reviewer and sample IDs.
+
+| Promotion | Unlock |
+| --- | --- |
+| Specialist | Second seat and a permanent specialty |
+| Senior analyst | Third seat and Solar gold outfit colour |
+| Team lead | Opening night, the final launch review |
+| Director | [Director coat](docs/screenshots/highrise-coat.png) |
+
+First passes pay **$1,650** in total. Each practical earns one star for passing, one for a correct first run and one for a correct first handoff. Replay with a different sample to improve your score out of **12 stars**. Your rank, rewards and best work carry over.
+
+**Run your SQL locally.** The in-game builder models a fixed set of SQL clauses. In **Kit**, save `review.py` after choosing all three clauses. Run it with Python 3.8+ and the standard `sqlite3` module.
+
+```sh
+python review.py
+```
+
+The script creates two in-memory SQLite datasets and prints the returned and expected IDs. A mismatch exits with code 1. Try editing `QUERY` and rerunning the script. You can also save `query.sql` separately for use with the same schema. The exercise contains fictional data. See the [briefs and sources](CURRICULUM.md#highrise).
 
 ## Nightfall
 
@@ -272,6 +304,8 @@ Use **Goals → Track at HQ** to follow a reward. Existing campaign progress cou
 | Prism shades | Five Turnstile releases |
 | Glacier parka | Four Cold Trace cases |
 | Ember owl | Complete Nightfall and approve the closing bulletin |
+| Solar gold colour | Two Highrise promotions |
+| Director coat | All four Highrise promotions |
 
 **Kit** upgrades are permanent and work with any appearance. The comms pack costs $250. The signal array costs $500 after all four identity reviews. The relay core costs $850 after all six network shifts. Buy them in sequence. Each level adds $5 to correct On call responses, up to $15 extra per correct handoff. Every learning exercise is available without buying gear.
 
@@ -480,6 +514,7 @@ It then opens full screen and works without a connection.
 | Turnstile booking policies, player tests, festival pier and Python export | `labs/turnstile.js`, `js/turnstile.js`, `js/turnstile-ui.js`, `js/turnstile-art.js`, `js/turnstile-export.js` |
 | Cold Trace evidence, timelines, mountain station and Python reader | `labs/cold.js`, `js/cold.js`, `js/cold-ui.js`, `js/cold-art.js`, `js/cold-export.js` |
 | Nightfall recovery plan, crew orders, city view and downtime analysis | `labs/night.js`, `js/night.js`, `js/night-ui.js`, `js/night-art.js`, `js/night-export.js` |
+| Highrise recruitment, promotions, SQL practicals, tower and SQLite export | `labs/highrise.js`, `js/highrise.js`, `js/highrise-ui.js`, `js/highrise-art.js`, `js/highrise-export.js` |
 | Port Meridian clients, dispatches and exercises | `labs/harbour.js`, `labs/districts.js` |
 | On-call incidents, calendar, company, files and terminal | `js/operations.js`, `js/operations-ui.js` |
 | HexOS screens, city graphics, rule execution and Python downloads | `js/hexos.js`, `js/skyline.js`, `js/harbour.js` |

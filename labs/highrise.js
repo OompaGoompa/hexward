@@ -1,0 +1,46 @@
+/* Highrise · fictional review briefs. Each desk owns multiple items. */
+window.HIGHRISE_LABS = {
+  ranks:['Associate','Specialist','Senior analyst','Team lead','Director'],
+  crew:[
+    {name:'Ren',role:'Data engineer',perk:'Counts missing links and duplicate matches in your join.',
+      look:{skin:2,cut:2,hair:3,jacket:1,dye:3,gear:1,buddy:0}},
+    {name:'Imani',role:'Service owner',perk:'Checks your scope against the owner’s inventory.',
+      look:{skin:0,cut:5,hair:0,jacket:2,dye:4,gear:2,buddy:0}},
+    {name:'Kit',role:'Quality analyst',perk:'Walks through one tricky record before you submit.',
+      look:{skin:4,cut:3,hair:4,jacket:0,dye:2,gear:0,buddy:0}}
+  ],
+  cases:[
+    {name:'Borrowed keys',field:'Identity',pay:300,scope:0,
+      title:'Review active accounts',
+      brief:'List active accounts with no approval record or a refused approval. The critical flag and record age do not affect this review.',
+      meaning:'ok = 1 means approved. A zero means refused.',
+      question:'What should the access owner receive?',
+      options:['A review queue separating missing decisions from refusals','A claim that every listed account was misused','A list of all accounts at the same desks'],
+      lesson:'A missing decision and an explicit refusal need different follow-up. Confirm ownership before changing access.',
+      expected:(a,b)=>a.active===1&&(!b||!b.ok)},
+    {name:'Dry run',field:'Recovery',pay:350,scope:1,
+      title:'Audit critical restore tests',
+      brief:'Include every critical service, even if inactive. Flag missing or failed drills and successful drills older than the service limit. A pass exactly at the limit still counts.',
+      meaning:'ok = 1 means the latest restore drill passed. age_days counts days since that drill.',
+      question:'What would you ask the service owners to do?',
+      options:['Schedule supervised restore tests and record the results','Declare all listed backups corrupt','Mark every existing drill as a pass'],
+      lesson:'An overdue test leaves uncertainty about readiness. Check whether a restore works before drawing conclusions about the backup.',
+      expected:(a,b)=>a.critical===1&&(!b||!b.ok||b.age_days>a.limit_days)},
+    {name:'Paper trail',field:'Data care',pay:400,scope:2,
+      title:'Prepare a retention review',
+      brief:'List inactive archives only when the owner cleared a review and the age is strictly above the archive limit. Exclude missing decisions and holds.',
+      meaning:'ok = 1 means cleared for review. Zero means on hold. age_days counts days since closure.',
+      question:'How should the records team use this list?',
+      options:['Recheck current holds and the retention schedule before any disposal','Delete the archives immediately','Treat a missing decision as permission to dispose'],
+      lesson:'This list supports review. Authorised staff still check current holds and the applicable schedule before taking any action.',
+      expected:(a,b)=>a.active===0&&!!b&&b.ok===1&&b.age_days>a.limit_days},
+    {name:'Opening night',field:'Leadership',pay:600,scope:3,
+      title:'Chair the launch review',
+      brief:'A new terminal opens tonight. Flag active, critical systems with a missing sign-off, a failed check or a check at least as old as its limit. This plan requires fresh evidence on the deadline itself.',
+      meaning:'ok = 1 means the owner signed off. age_days counts days since the last check.',
+      question:'Which briefing can you defend?',
+      options:['Hold the listed systems for owner review and report the evidence gaps','Announce that the entire terminal has passed','Report a confirmed breach on every listed system'],
+      lesson:'The launch plan includes the deadline itself. State which systems need fresh evidence and who must review them.',
+      expected:(a,b)=>a.active===1&&a.critical===1&&(!b||!b.ok||b.age_days>=a.limit_days)}
+  ]
+};

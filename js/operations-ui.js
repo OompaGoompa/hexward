@@ -138,6 +138,12 @@ window.OperationsUI = function (A, helpers) {
   function snapshots() {
     const s = state(), call = s.ops.call;
     const files = {};
+    if(Highrise.count(A.G.highrise))files['highrise.txt']=HighriseExport.report(A.G.highrise);
+    A.G.highrise.runs.forEach((r,i)=>{
+      if(!Highrise.available(A.G.highrise,i)||!Highrise.ready(r))return;
+      files['review_'+(i+1)+'.py']=HighriseExport.python(i,r);
+      files['query_'+(i+1)+'.sql']=Highrise.sql(r);
+    });
     files['outage.csv']=NightExport.csv(A.G.night);
     files['recovery.py']=NightExport.python;
     if(Night.read(A.G.night).done)files['nightfall.txt']=NightExport.report(A.G.night);

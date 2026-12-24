@@ -1,12 +1,12 @@
 # Hexward roadmap
 
-**Playable now · [3.8 Cyber Crisis](README.md#nightfall)**
+**Playable now · [3.9 Career Mode](README.md#highrise)**
 
-**Next proposed milestone · 3.9 Career Mode**
+**Next proposed milestone · 4.0 The Open Cyber World**
 
-Open **Range → Nightfall**. A compromised update has taken five services offline at midnight. Can you meet every recovery target with two crews and keep customers informed?
+Open **Range → Highrise**. Pick a specialty and hire a colleague. Can you build an accurate review queue and lead your team through the launch of Port Meridian’s new terminal?
 
-Tap your character in **HQ** or **Shop** to [customise your operator](README.md#your-operator), set a reward goal and upgrade the field kit. The wardrobe brings the first career rewards into the game ahead of the proposed Career Mode expansion.
+Tap your character in **HQ** or **Shop** to [customise your operator](README.md#your-operator), set a reward goal and upgrade the field kit. Your Highrise promotions unlock Solar gold and the Director coat.
 
 [Getting started](README.md#run-it-on-your-computer) · [Curriculum and sources](CURRICULUM.md) · [Contributing](CONTRIBUTING.md)
 
@@ -14,6 +14,7 @@ Tap your character in **HQ** or **Shop** to [customise your operator](README.md#
 
 | Milestone | What you can play |
 | --- | --- |
+| **3.9 · [Highrise](CURRICULUM.md#highrise)** | Recruit three colleagues, specialise and earn four promotions through hands-on SQL reviews. Run your queries with Python and SQLite and save your career record. |
 | **3.8 · [Nightfall](CURRICULUM.md#nightfall)** | Coordinate the recovery of five services, reconcile missing transactions and publish simulated updates. Analyse downtime in Python and unlock the Ember owl. |
 | **3.7 · [Cold Trace](CURRICULUM.md#cold-trace)** | Verify copies, follow a Linux file through a rename and reconstruct a railway timeline with Python and SQLite. File four cases to earn the Glacier parka. |
 | **3.6 · [Turnstile](CURRICULUM.md#turnstile)** | Repair five ferry booking decisions, write regression tests, and run your code locally with Python. Open the festival gates and unlock Prism shades. |
@@ -31,15 +32,14 @@ Tap your character in **HQ** or **Shop** to [customise your operator](README.md#
 
 The core game also includes **76 coding contracts**, **12 terminal labs** and night-shift alert triage. Client systems and incidents are simulated. Players can run the exported Python exercises locally and inspect the synthetic captures with real tools.
 
-**3.8 verification** includes 1,180 automated checks, phone-size and desktop browser playthroughs, backup restoration and offline reloads. The Python reader and the game agreed on 3,540 service results across 40 crew schedules. Physical iPhone testing remains unverified.
+**3.9 verification** includes 1,313 automated checks, phone-size and desktop browser playthroughs, backup restoration and offline reloads. The Highrise query builder and SQLite agreed on 1,152 results. Physical iPhone testing remains unverified.
 
-## Proposed milestones after 3.8
+## Proposed milestone after 3.9
 
-The order and scope may change. No release dates are set.
+The scope may change. No release date is set.
 
 | Milestone | Proposed player experience |
 | --- | --- |
-| **3.9 · Career Mode** | Recruit staff, specialise, earn promotions and complete advanced practical assessments. |
 | **4.0 · The Open Cyber World** | Run a persistent organisation where staffing, network and security decisions shape future incidents. See the effects in the city, at HQ and on the job. |
 
 ## Graphics goals for 4.0
@@ -47,7 +47,7 @@ The order and scope may change. No release dates are set.
 Use [Beacon Station in the storm](docs/screenshots/station-storm.png), [Cloudline at departure](docs/screenshots/cloud-flight.png), [the subsea observatory](docs/screenshots/intel-station.png), [the festival finale](docs/screenshots/turnstile-finale.png) and [Summit Rail in the snow](docs/screenshots/cold-station.png) as the starting point for a game-wide pixel art pass. Compare the [midnight outage](docs/screenshots/night-start.png) with the [recovered city](docs/screenshots/night-end.png) to see how player decisions can change the scene.
 
 - **Port Meridian.** Give each district a recognisable skyline and street life. Layer moving ferries, traffic, weather and window lights behind the action. Let the city reflect the time of day and which clients have recovered.
-- **Your crew.** Carry the player’s outfit, field kit and companion into each workplace. Add short animations for inspecting equipment, helping a teammate and celebrating a hard-earned promotion.
+- **Your crew.** Bring [the Highrise team](docs/screenshots/highrise-director.png) into the wider city. Carry the player’s outfit, field kit and companion into each workplace. Add short animations for inspecting equipment and helping a teammate.
 - **HQ.** Show new desks, staff, decorations and equipment as the company grows. Give the home office, loft and tower distinct views of the same city.
 - **Incident scenes.** Make problems visible in the world. During a ferry outage, show the stale board, waiting passengers and a delayed boat. Pair changes in lights with readable labels, symbols and evidence a player can check.
 - **Release checks.** Compare scenes at 320 and 390 CSS pixels wide, on a desktop and on a physical iPhone. Check pixel sharpness, touch targets, text contrast and animation performance. Reduced motion should preserve every clue in a still frame.

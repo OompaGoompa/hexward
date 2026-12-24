@@ -73,6 +73,21 @@ Correct decisions earn $55 plus $5 per field kit level. Other decisions earn $12
 
 The exported scripts read [JSON](https://docs.python.org/3/library/json.html) records. The browser evaluates a bounded Python condition in the game interpreter. The downloaded version wraps that condition in a standalone Python function.
 
+## Highrise
+
+**Career Mode** gives the player a customer brief, a colleague to consult and a decision to explain. The [NIST NICE Framework](https://csrc.nist.gov/pubs/sp/800/181/r1/final) informs the emphasis on observable tasks and skills. Hexward’s titles, promotion rules and customer policies are fictional. The practice record is an in-game achievement.
+
+| Practical | Decision to explain |
+| --- | --- |
+| Borrowed keys | Why would an inner join hide an active account without a matching approval? Keep missing decisions visible and distinguish them from refusals. See [CIS Control 5 on account management](https://www.cisecurity.org/controls/account-management). |
+| Dry run | Does a passed test exactly at the age limit meet this service’s policy? Compare missing, failed and late drills and explain why a flagged service needs follow-up. See [CIS Control 11 on recovery](https://www.cisecurity.org/controls/data-recovery). |
+| Paper trail | Which inactive archives qualify for owner review? Exclude missing clearance and active holds. The query cannot grant disposal authority. See [CIS Control 3 on data protection](https://www.cisecurity.org/controls/data-protection). |
+| Opening night | The launch plan calls for a fresh check on the deadline itself. Show how using `>=` changes the result compared with `>`. Limit the handoff to the active critical systems in scope. |
+
+**Lab setup.** Each item has zero or one matching review by ID. Multiple items can share a desk. Ask the learner to join by desk, inspect duplicate IDs and explain what would happen to a count based on those rows. Then compare `JOIN` with `LEFT JOIN`. SQLite documents [join processing and row filters](https://www.sqlite.org/lang_select.html) and [comparisons involving NULL](https://www.sqlite.org/lang_expr.html).
+
+**Assessment.** Use the [Python and SQLite kit](README.md#highrise) to run the learner’s query against eight sample items and 24 additional cases. The additional cases combine both activity states, both priority levels and six review conditions. Compare the ordered lists including duplicates. More than one query can meet a brief. The desktop exercise accepts edits to the SQL and has no effect on the game save.
+
 ## Nightfall
 
 **Cyber Crisis** starts after containment. The player directs two recovery crews, checks service readiness and approves simulated customer updates. All organisations, vault records, staffing levels and deadlines are fictional.

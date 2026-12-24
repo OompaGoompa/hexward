@@ -12,7 +12,8 @@ window.OperatorArt = (function () {
   ];
   const suits=[
     ['#104957','#168784','#64f7cd'],['#892e43','#dc4843','#ffa855'],['#452f75','#8456cd','#e1abff'],
-    ['#1d3d87','#347adb','#84dfff'],['#9f5629','#ec982d','#fff087'],['#35618c','#b26ee2','#75ffda']
+    ['#1d3d87','#347adb','#84dfff'],['#9f5629','#ec982d','#fff087'],['#35618c','#b26ee2','#75ffda'],
+    ['#842c48','#f58749','#fff691']
   ];
   const ink='#090f23', boot='#202c47', trim='#465a78', pale='#f0f7ff';
   function sprite(x,look,level,time,buddy=true) {
@@ -58,6 +59,17 @@ window.OperatorArt = (function () {
       pair('#95c8ea',7,25,9,4);pair(pale,7,24,7,3);pair(pale,12,25,5,4);
       pair(glow,7,31,4,2);pair(ink,12,35,4,3);pair('#b7ebff',12,35,4,1);
       r(ink,19,27,2,13);r('#ffe698',19,29,2,2);
+    }
+    if(j===7){
+      // Split tails, gold shoulder boards and a pair of lapels.
+      const brass='#ffbd54';
+      pair(ink,6,32,10,12);pair(dark,7,33,8,10);
+      pair(cloth,8,28,7,13);pair(brass,7,40,8,2);pair(ink,10,29,6,10);
+      pair(brass,8,25,8,3);pair(pale,9,25,6,1);
+      pair(ink,9,28,3,6);pair(brass,7,32,4,1);
+      for(let n=0;n<5;n++)pair(glow,12+n,26+n,3,2);
+      pair(brass,15,32,2,2);pair(brass,15,36,2,2);
+      r(ink,19,27,2,9);r(brass,19,27,2,3);
     }
     r(ink,23,29,4,5);r(pale,24,30,2,3);r(glow,24,31,2,1);
     for(let k=0;k<level;k++) r(glow,8,28+k*2,3,1);

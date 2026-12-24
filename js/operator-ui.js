@@ -8,6 +8,7 @@ window.OperatorUI = function(A) {
     const reward=Object.values(O.slots).flat().find(x=>x.goal===key);
     return `<button class="op-card" data-op-open><canvas width="40" height="52" aria-hidden="true"></canvas>
       <span><b class="px">${esc(A.G.name)}</b><small>Customise · Field kit ${gear().level}/3</small>
+      ${game().highrise.focus>=0?'<small>'+Highrise.title(game().highrise)+'</small>':''}
       <small class="op-goal">${reward.name} · ${count>=goal.max?'Unlocked':count+'/'+goal.max}</small>
       <span class="meter"><i style="width:${count/goal.max*100}%"></i></span></span><strong>→</strong></button>`;
   }
@@ -50,7 +51,7 @@ window.OperatorUI = function(A) {
         <button class="btn alt" data-desk="shift">Open On call</button>`;
   }
   function rewards() {
-    const destinations={identity:'data-iam="case"',night:'data-nf="home"',cold:'data-ct="home"',turnstile:'data-ts="home"',intel:'data-uc="home"',cloud:'data-cl="home"',station:'data-bs="home"',yard:'data-yd="home"',works:'data-works="desk"',
+    const destinations={identity:'data-iam="case"',highrise:'data-hr="home"',director:'data-hr="home"',night:'data-nf="home"',cold:'data-ct="home"',turnstile:'data-ts="home"',intel:'data-uc="home"',cloud:'data-cl="home"',station:'data-bs="home"',yard:'data-yd="home"',works:'data-works="desk"',
       soc:'data-soc="watch" data-wave="0"',air:'data-air="board"',academy:'data-academy',master:'data-iam="case"'};
     return Object.keys(O.goals).map(key=>{
       const k=Object.keys(O.slots).find(k=>O.slots[k].some(item=>item.goal===key));

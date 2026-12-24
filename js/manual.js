@@ -160,6 +160,8 @@ window.PYTHON = [
 /* Where the lessons come from: [name, what it shaped, address]. Hexward explains everything in its own words
    and is not connected with, or approved by, any of them. */
 window.SOURCES = [
+  ['NIST NICE Framework', 'Practical tasks and skills for Highrise.', 'https://csrc.nist.gov/pubs/sp/800/181/r1/final'],
+  ['SQLite SELECT', 'Joins, missing records and row filters.', 'https://www.sqlite.org/lang_select.html'],
   ['NIST SP 800-61 Rev. 3', 'Incident recovery priorities, validation and public updates.', 'https://csrc.nist.gov/pubs/sp/800/61/r3/final'],
   ['NIST recovery time objective', 'Setting service recovery targets in Nightfall.', 'https://csrc.nist.gov/glossary/term/recovery_time_objective'],
   ['NIST SP 800-86', 'Integrating forensic techniques into incident response.', 'https://csrc.nist.gov/pubs/sp/800/86/final'],
