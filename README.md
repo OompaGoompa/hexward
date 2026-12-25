@@ -1,6 +1,8 @@
 # Hexward
 
-[**Project roadmap**](ROADMAP.md) · Shipped through 4.2.6.
+[**Project roadmap**](ROADMAP.md) · Shipped through 4.2.7.
+
+**4.2.7 · Why spaces?** uses the line you’re reading, including edits. Compare `door = "office"` with `door="office"`, then see why `"office "` is a different name. Select **Spaces** and use the arrows to follow the explanation from one line to the next.
 
 **4.2.6 · Try it with Pip** starts with a working example. Open **Jobs → 1 → Learn → Try it with Pip**. Predict what the code will show, see why, then change one piece. On the next cards, **Run** shows the result and **Edit** lets you experiment. **Do** opens the independent task. Pip’s walkthrough is optional and never spends a hint.
 

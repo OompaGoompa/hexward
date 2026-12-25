@@ -36,11 +36,11 @@ window.CodeGuide = (function () {
   const value = t => t && (word(t) ? !Py.KW.has(t)||['True','False','None'].includes(t) : /^(?:[)\]}]|[frb]?['"]|\d)/i.test(t));
   const strings = t => /^[frb]?["']/i.test(t);
   const dictionary = {
-    print:'Display the values inside the parentheses. With multiple inputs, `print("A", "B")` inserts a space between them.',
-    str:'Turn the value inside the parentheses into text. `str(7)` gives `"7"`.',
-    int:'Convert a suitable value to a whole number. `int("7") + 1` gives 8.',
+    print:'Show the values inside these parentheses on screen. With multiple inputs, `print` normally adds a space between them.',
+    str:'Turn the value inside these parentheses into text so you can use it as part of a message.',
+    int:'Turn the input into a whole number. If the input is text, it needs to describe a whole number.',
     len:'Count the items in a collection or the characters in a string.',
-    range:'Generate numbers for a loop. `range(1, 4)` gives 1, 2 and 3. The stop value is excluded.',
+    range:'Generate numbers for a loop. The count stops before the end value.',
     sorted:'Return a new list in order. The original collection stays unchanged.',
     append:'Add one item to the end of a list.', split:'Break text into a list of pieces.', join:'Combine strings using the text before the dot as the separator.',
     get:'Look up a key and use a fallback if it is missing.', items:'Read each key together with its value.',
@@ -50,16 +50,16 @@ window.CodeGuide = (function () {
     min:'Find the smallest value.', max:'Find the largest value.', abs:'Find the distance of a number from zero.'
   };
   const concepts = [
-    ['if','Test a condition. The indented action runs when it is true. Write `if ready:`. The space separates two words. Parentheses around the condition are optional.'],
+    ['if','Test a condition. The indented action runs when it is true. Parentheses around the condition are optional.'],
     ['elif','Try this condition only if the earlier branches failed. Align `elif` with `if`.'],
     ['else','Handle the remaining case. `else:` needs no condition, so the colon follows the word directly.'],
-    ['for','Repeat the indented steps for each item. In `for door in doors:` the singular name holds the current item. Spaces separate the four words.'],
+    ['for','Repeat the indented steps for each item. The name after `for` takes the next item from the collection after `in` each time the loop runs.'],
     ['while','Repeat the indented steps while the condition stays true.'],
-    ['def','Define a function. In `def double(n):` the space separates the keyword from the name. The parentheses name the inputs. Later, `double(3)` runs it with 3.'],
-    ['return','Send a value back and leave the function. `return` is a keyword, so it needs no parentheses. A space before a name separates the words, as in `return total`.'],
+    ['def','Define a function. The space after `def` separates it from the function name. The parentheses name the inputs. The indented steps run when you call the function.'],
+    ['return','Send a value back and leave the function. `return` is a keyword, so it needs no parentheses. Leave a space before a name so Python can read the two words separately.'],
     ['break','Leave the nearest loop now.'],['continue','Skip the rest of this round and start the next one.'],
     ['pass','Leave a placeholder where Python expects an instruction. It does nothing.'],
-    ['in','Outside the loop header, `in` tests membership. For example, `"a" in ["a", "b"]` gives `True`.'],
+    ['in','Check whether the item on the left is in the collection on the right.'],
     ['and','Both conditions must be true for the combined test to pass.'],
     ['or','At least one condition must be true for the combined test to pass.'],
     ['not','Reverse a truth test. `not False` gives `True`.'],
@@ -68,10 +68,10 @@ window.CodeGuide = (function () {
     ['None','A special value that represents no result. Leave off the quotes.'],
     ['==','Compare two values. The answer is `True` or `False`. A single `=` would assign a value.'],
     ['!=','Test whether two values differ. Keep both symbols together.'],
-    ['>=','Greater than or equal to. `5 >= 5` is true. Keep the symbols together.'],
-    ['<=','Less than or equal to. `5 <= 5` is true. Keep the symbols together.'],
+    ['>=','Greater than or equal to. Keep the symbols together.'],
+    ['<=','Less than or equal to. Keep the symbols together.'],
     ['>','Strictly greater than. Equal values fail the test.'],['<','Strictly less than. Equal values fail the test.'],
-    ['+=','Update the current value. For a number, `n += 1` adds one and saves the new total in `n`.'],
+    ['+=','Add the right side to the current value and keep the updated result on the left.'],
     ['-=','Subtract the amount on the right and save the result.'],
     ['*=','Multiply by the amount on the right and save the result.'],
     ['/=','Divide by the amount on the right and save the result.'],
@@ -80,12 +80,12 @@ window.CodeGuide = (function () {
     ['^','Compare corresponding bits of two integers. Each result bit is 1 where the bits differ. Use `**` for powers.'],
     ['<<','Shift the bits of an integer to the left. Each place doubles its value.'],
     ['>>','Shift the bits of an integer to the right. Each place divides by two and rounds down.'],
-    ['+','Add numbers or join two strings or lists. `7 + 1` gives 8. `"7" + "1"` gives `"71"`.'],
+    ['+','Add two numbers, join two pieces of text or combine two lists. Quoted digits count as text.'],
     ['-','Subtract one number from another or mark a negative number. A dash inside quotes is literal text.'],
-    ['*','Multiply numbers or repeat a sequence. `"ha" * 2` gives `"haha"`.'],
-    ['**','Raise a number to a power. `2 ** 3` gives 8.'],
-    ['/','Divide one number by another.'],['//','Divide and round down to a whole number.'],['%','Find the remainder after division. `7 % 3` gives 1.'],
-    ['.','Access a property or method of the value on the left. `word.lower()` calls the lower method on word.'],
+    ['*','Multiply numbers or repeat a sequence.'],
+    ['**','Raise the number on the left to the power on the right.'],
+    ['/','Divide one number by another.'],['//','Divide and round down to a whole number.'],['%','Find what remains after dividing the left number by the right number.'],
+    ['.','Look up the name after the dot on the value to its left. Parentheses run the action with that name.'],
     [',','Separate items or inputs. A space after a comma is for readability. The comma itself keeps the items separate.']
   ];
   // Pairs can span lines. Ignore punctuation inside strings and comments.
@@ -105,19 +105,75 @@ window.CodeGuide = (function () {
     const missing=pending.reverse().find(item=>item.row===index);
     if(missing)return 'The opening `'+missing.t+'` needs a matching `'+closing[missing.t]+'`. Put it after the last item that belongs inside this pair.';
   }
-  function spacing(tokens,indent,calls) {
+  const closedString=t=>/^[frb]?(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')$/i.test(t);
+  const inline=t=>'`'+t+'`';
+  const shortExample=t=>t.length<=46 && !t.includes('`');
+
+  // Only vary whitespace beside a real operator. Never rewrite the contents
+  // of a string, strip indentation or include a trailing comment in a pair.
+  function spacing(line,tokens,indent,call) {
     const tips=[];
-    if(indent)tips.push('Leading spaces put this step inside a block. Line it up with the other steps in that block.');
-    const pair=tokens.findIndex((t,i)=>i && word(tokens[i-1]) && (word(t)||/^\d/.test(t)));
-    if(pair>0)tips.push('Keep a space in `'+tokens[pair-1]+' '+tokens[pair]+'` so Python can read two separate parts.');
-    const op=tokens.find(t=>['==','!=','>=','<=','+=','-=','**','//'].includes(t));
-    if(op)tips.push('Keep `'+op+'` together. Spaces on either side help you read it.');
-    if(tokens.some(strings))tips.push('Spaces inside quotes belong to the text. `"7 "` ends with a space and `"7"` does not.');
-    if(tokens.includes('+'))tips.push('`7+1` and `7 + 1` do the same calculation. The spaces around `+` help you read it.');
-    if(tokens.includes('='))tips.push('`n=1` and `n = 1` both save 1. Spaces around `=` make the assignment easier to spot.');
-    if(tokens.includes(','))tips.push('The comma separates items. A space after it makes them easier to read.');
-    if(calls)tips.push('A call usually has no gap before `(`. Python can already tell where the name ends. `print (7)` also works.');
-    if(!tips.length)tips.push('Leave a space between words like `return total`. Punctuation already separates the parts of `items[0]` and `else:`.');
+    if(indent)tips.push('The gap at the start is indentation. Line this step up with the other steps in its block.');
+    const i=tokens.findIndex((t,i)=>i && word(tokens[i-1]) && (word(t)||/^\d/.test(t)));
+    if(i>0){
+      let end=i;
+      while(word(tokens[end+1]))end++;
+      const phrase=tokens.slice(i-1,end+1).join(' ');
+      tips.push('Keep the words in '+inline(phrase)+' separate. Without the first space, Python would read '+inline(tokens[i-1]+tokens[i])+' as one name.');
+    }
+    const literals=tokens.filter(strings);
+    const literal=literals.find(t=>t.includes(' '))||literals[0];
+    if(literal){
+      if(!closedString(literal))tips.push('Close the missing quote first so Python knows where the text ends.');
+      else if(/^f/i.test(literal))tips.push('Spaces in the text outside the braces appear in the finished message.');
+      else if(!shortExample(literal))tips.push('Spaces inside quotes are part of the text.');
+      else if(literal.includes(' ')){
+        const where=/ ["']$/.test(literal)?' at the end':/^[rb]?["'] /i.test(literal)?' at the start':'';
+        tips.push('Spaces inside quotes count. In '+inline(literal)+', '+(where?'the space'+where:'each space')+' is part of the text.');
+      }else{
+        const extra=literal.slice(0,-1)+' '+literal.slice(-1);
+        tips.push('Spaces inside quotes count. '+inline(extra)+' has one extra space at the end compared with '+inline(literal)+'.');
+      }
+    }
+    const ops=['=','==','!=','>=','<=','+=','-=','*=','/=','+','-','*','/','%','**','//','>','<','&','|','^','<<','>>'];
+    const indexes=[];
+    let pos=indent.length;
+    const starts=tokens.map(t=>{const start=line.indexOf(t,pos);pos=start+t.length;return start;});
+    tokens.forEach((t,i)=>{
+      if(ops.includes(t)&&value(tokens[i-1])&&tokens[i+1]&&!ops.includes(tokens[i+1]))indexes.push(i);
+    });
+    const joined=ops.filter(op=>op.length>1&&tokens.includes(op));
+    if(joined.length)tips.push('Keep both characters of '+joined.map(inline).join(' and ')+' together.');
+    if(indexes.length){
+      function variant(gap){
+        let text='', at=indent.length;
+        for(const i of indexes){
+          const left=starts[i-1]+tokens[i-1].length;
+          text+=line.slice(at,left)+gap+tokens[i]+gap;
+          at=starts[i+1];
+        }
+        return text+line.slice(at,pos);
+      }
+      const spaced=variant(' '), compact=variant('');
+      if(shortExample(spaced)&&!literals.some(t=>!closedString(t)))
+        tips.push(inline(spaced)+' and '+inline(compact)+' do the same thing. Spaces around '+(indexes.length===1?inline(tokens[indexes[0]]):'these symbols')+' help you read it.');
+      else tips.push('Spaces on either side of '+inline(tokens[indexes[0]])+' make this line easier to read.');
+    }
+    if(tokens.includes(','))tips.push('The comma separates items. A space after it is optional.');
+    if(call){
+      const gap='The opening parenthesis already separates '+inline(call)+' from its inputs.';
+      const src=line.slice(indent.length,pos);
+      if(!indexes.length && shortExample(src) && tokens[0]===call && tokens[1]==='(' && tokens[tokens.length-1]===')'){
+        const args=src.slice(call.length).trimStart();
+        tips.push(inline(call+args)+' and '+inline(call+' '+args)+' both call '+inline(call)+'. The usual style leaves out the gap before `(`.');
+      }else tips.push(gap+' No space is needed before `(`.');
+    }
+    if(!tips.length){
+      if(tokens.includes('['))tips.push('The square brackets mark the edges. No spaces are needed beside them.');
+      else if(tokens.includes(':'))tips.push('The colon marks a boundary on this line. No space is needed before it.');
+      else if(tokens.length===1&&word(tokens[0]))tips.push('Keep '+inline(tokens[0])+' together. A space would split this word in two.');
+      else tips.push('No extra spaces are needed here. Keep spaces between separate words.');
+    }
     return tips.join(' ');
   }
   function explain(src,index=0,m={}) {
@@ -130,8 +186,8 @@ window.CodeGuide = (function () {
       add(raw.length?'# Comment':'Blank line',raw.length?'A comment is a note for people. Python skips the text after `#` outside quotes. Write your instruction on its own line.':'Blank lines separate ideas. They do not run an action.');
       return notes;
     }
-    if(tokens.some(t=>strings(t)&&! /^(?:[frb])?(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')$/i.test(t)))
-      add('Check quotes','Find the opening quote and close the text with the same kind of quote. In `print("Hi")`, the closing quote comes before the closing parenthesis.');
+    if(tokens.some(t=>strings(t)&&!closedString(t)))
+      add('Check quotes','Find the opening quote and close the text with the same kind of quote. If the text is an input to a function, close the quote before the parenthesis.');
     const warning=pairing(lines,index);
     if(warning)add('Check pair',warning);
     const has=t=>tokens.includes(t), first=tokens[0];
@@ -141,45 +197,49 @@ window.CodeGuide = (function () {
       const term=concepts.find(c=>c[0]===first);
       if(term)add(...term);
     }
-    const stack=[];
+    const stack=[], callNames=[];
+    let callName;
     for(let i=0;i<tokens.length;i++){
       const t=tokens[i], before=tokens[i-1], next=tokens[i+1], parent=stack[stack.length-1];
       if(t==='('){
         const definition=tokens[i-2]==='def';
         const call=value(before)&&!definition;
+        const outer=callNames[stack.length-1];
+        callNames[stack.length]=call&&word(before)?before:null;
         stack.push(definition?'def':call?'call':'group');
         if(definition)continue;
         if(!call){
-          add('( ) Group','Parentheses here group an expression. `(2 + 3) * 4` adds first. They can also hold a tuple such as `(2, 3)`.');
+          add('( ) Group','These parentheses group parts of the line so Python works out the inside first. A comma can also group several values into a tuple.');
         }else{
           if(word(before)){
+            if(!callName)callName=before;
             if(Object.hasOwn(dictionary,before))add(before,dictionary[before]);
             else if(m.tools && Object.hasOwn(m.tools,before))add(before,m.tools[before].doc+' The parentheses tell the game to run this tool.');
             else add(before,'The name before the parentheses tells Python which function to call.');
           }
           if(next===')')add('() Empty','Call the function now, with no inputs. Leaving off both parentheses would refer to the function without running it.');
           else add('( ) Call','The parentheses hold the inputs to a function. Python works out the inputs first, then calls the function. A name alone just refers to it.');
-          if(parent==='call')add('Nested calls','Read from the inside out. In `print(str(7))` the inner call creates text and the outer call displays it. Each opening parenthesis needs its own closing one.');
+          if(parent==='call'&&outer&&word(before))add('Nested calls','Read from the inside out. Python runs `'+before+'` before `'+outer+'` so the outer call can use the result. Each call needs its own pair of parentheses.');
         }
       }else if(t==='['){
         const lookup=value(before);
         stack.push(lookup?'index':'list');
-        if(lookup)add('[ ] Lookup','Square brackets after a value select an item. `names[0]` reads the first item. `door["name"]` looks up the key `"name"`. The brackets do not call a function.');
-        else add('[ ] List','Square brackets here build a list. `["a", "b"]` holds two items. `[]` starts an empty list.');
+        if(lookup)add('[ ] Lookup','Square brackets after a value select an item. Use a position for a list or a key for a dictionary. Counting starts at zero.');
+        else add('[ ] List','Square brackets here build a list. Commas separate the items. Empty brackets make an empty list.');
       }else if(t==='{'){
         stack.push('map');
-        add('{ }','Curly braces can hold key and value pairs, as in `{"name": "lab"}`. With values alone, `{"a", "b"}` creates a set. `{}` is an empty dictionary.');
+        add('{ }','Curly braces hold a dictionary when each key has a colon and a value. Values alone make a set. Empty braces make an empty dictionary.');
       }else if(')]}'.includes(t))stack.pop();
       else if(t===':'){
-        if(parent==='index')add('Slice','Select part of a sequence. `items[1:3]` selects positions 1 and 2, stopping before 3.');
+        if(parent==='index')add('Slice','Select part of a sequence. Start at the first position and stop just before the second. A missing start or stop uses the corresponding edge of the sequence.');
         else if(parent==='map')add('Key : value','The key goes on the left of the colon and its value on the right.');
         else if(has('lambda'))add('lambda','The colon separates the inputs from the expression a short function returns.');
         else add(': Block','The colon starts a block. On the next line, indent the steps that belong to it. Return to the previous indent when the block ends.');
       }else if(t==='='){
-        if(parent==='call'||parent==='def')add('Named input','Within a call, `name=value` supplies an input by name. Within a definition, it supplies a default value.');
-        else add('= Assign','Work out the right side and save the result on the left. `door = "lab"` gives the name door a value. Use `==` to compare values.');
+        if(parent==='call'||parent==='def')add('Named input','Within a call, `=` supplies an input by name. Within a definition, it supplies a default value.');
+        else add('= Assign','Work out the right side and save the result '+(i===1&&word(first)?'under the name '+inline(first):'on the left')+'. Use `==` to compare values.');
       }else if(strings(t)){
-        add('Quotes','Matching quotes tell Python to read text. `"door"` means the word door. `door` means the value saved under that name. Spaces inside quotes belong to the text.');
+        add('Quotes',closedString(t)&&shortExample(t)&&!/^f/i.test(t)?'The quotes in '+inline(t)+' mark the beginning and end of the text. The quote marks themselves stay out of the value.':'Matching quotes mark the beginning and end of text.');
         if(/^f/i.test(t))add('f-string','The `f` before the quote lets you insert a value between braces inside the text. Keep the `f` next to the quote.');
       }
     }
@@ -187,7 +247,7 @@ window.CodeGuide = (function () {
     for(const [key,text] of concepts)if(has(key)&&!(key==='in'&&has('for')))add(key,text);
     if(raw.length!==tokens.length)add('# Comment','Python ignores the note after `#` outside quotes. Put code before the comment or on a new line.');
     if(!notes.length)add('Names','An unquoted name refers to a stored value. A bare function name refers to the function. Add parentheses to call it.');
-    add('Spaces',spacing(tokens,indent,notes.some(([key])=>key==='() Empty'||key==='( ) Call')));
+    add('Spaces',spacing(line,tokens,indent,callName));
     return notes;
   }
 
@@ -211,7 +271,7 @@ window.CodeGuide = (function () {
     function open(src,m={},index=0) {
       src=Py.clean(src);
       const lines=src.split('\n');
-      let at=Math.max(0,Math.min(index,lines.length-1)), visible=false;
+      let at=Math.max(0,Math.min(index,lines.length-1)), visible=false, followSpaces=false;
       const sheet=A.sheet('cg-sheet',`<div class="cg-top"><h2>Read the code</h2><button class="chip" data-x>Close</button></div>
         <div class="cg-lines"><button class="chip" aria-label="Previous line">←</button><b></b><button class="chip" aria-label="Next line">→</button></div>
         <pre class="code" tabindex="0"></pre><button class="cg-space"></button>
@@ -228,12 +288,13 @@ window.CodeGuide = (function () {
         $('.cg-lines b',sheet).textContent='Line '+(at+1)+' of '+lines.length;
         drawCode();
         const notes=explain(src,at,m);
-        const select=n=>{
+        const select=(n,manual=false)=>{
+          if(manual)followSpaces=notes[n][0]==='Spaces';
           [...box.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===n));
           $('.cg-answer',sheet).innerHTML=mark(notes[n][1]);
         };
-        box.replaceChildren(...notes.map(([key],i)=>el('button',{type:'button',onclick:()=>select(i)},key)));
-        select(visible && notes[notes.length-1][0]==='Spaces'?notes.length-1:0);sheet.scrollTop=0;
+        box.replaceChildren(...notes.map(([key],i)=>el('button',{type:'button',onclick:()=>select(i,true)},key)));
+        select(followSpaces && notes[notes.length-1][0]==='Spaces'?notes.length-1:0);sheet.scrollTop=0;
       }
       prev.onclick=()=>{if(at>0){at--;draw();}};
       next.onclick=()=>{if(at<lines.length-1){at++;draw();}};

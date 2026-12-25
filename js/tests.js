@@ -94,6 +94,18 @@
   }
   {
     const C=CodeGuide, notes=(src,i)=>new Map(C.explain(src,i));
+    const spaces=(src,i)=>notes(src,i).get('Spaces');
+    const office='door = "office"';
+    say(['door="office"',office,'"office "'].every(part=>spaces(office).includes(part)) && !/7|n=1|lab/.test([...notes(office).values()].join(' ')), 'Explain spacing and quotes with the selected door assignment');
+    say(spaces("room='east wing'").includes("room = 'east wing'") && spaces("room='east wing'").includes('inside quotes'), 'Keep the original quote style and internal spaces');
+    say(spaces('role = "staff "').includes('at the end') && spaces('tag = " VIP"').includes('at the start'), 'Describe existing spaces at the edges of a value');
+    say(spaces('label = "#a+b=c" # 7').includes('label="#a+b=c"') && !spaces('label = "#a+b=c" # 7').includes('7'), 'Leave quoted operators alone and omit comments');
+    say(spaces('x=3\nprint(25 + 4)',1).includes('print(25+4)')&&!spaces('x=3\nprint(25 + 4)',1).includes('x='), 'Only explain the selected line');
+    say(spaces('unlock(door)').includes('unlock (door)') && spaces('lock()').includes('lock ()'), 'Show spacing with the actual function and arguments');
+    say(spaces('    if badge in staff:').includes('ifbadge')&&spaces('    if badge in staff:').includes('indentation'), 'Explain both indentation and word separation');
+    say(spaces('name = "unfinished').includes('missing quote')&&!spaces('name = "unfinished').includes('same thing'), 'Avoid comparisons on unfinished strings');
+    say(notes('read(x) + show(str(total))').get('Nested calls').includes('show') && !notes('read(x) + show(str(total))').get('Nested calls').includes('read('), 'Nested call help names its enclosing function');
+    say(MISSIONS.every(m=>[m.starter,m.solution,...m.learn.map(c=>c.code)].filter(Boolean).every(src=>src.split('\n').every((line,i)=>line.includes('7')||!(spaces(src,i)||'').includes('7')))), 'Spacing help never injects 7 into another mission line');
     say(notes('print(7 + 1)').has('( ) Call') && notes('print (7+1)').get('Spaces').includes('7+1'), 'Call spacing and optional spaces around addition');
     say(notes('print("7 " + "1")').get('Spaces').includes('inside quotes'), 'Literal spaces are part of a string');
     say(notes('lock()').has('() Empty') && !notes('return True').has('( ) Call') && !notes('def check(x):').has('( ) Call'), 'Empty call, keyword and definition');

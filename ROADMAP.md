@@ -1,6 +1,6 @@
 # Hexward roadmap
 
-**Playable now · [4.2.6 Try it with Pip](README.md)** · **Current focus · Playtesting**
+**Playable now · [4.2.7 Why spaces?](README.md)** · **Current focus · Playtesting**
 
 **The goal for 5.0** is to make Port Meridian feel like one city. A rule you tune below the tram tracks should affect which call wakes your crew. An upgrade you earn should give you a new way to help. When you leave a case, you should be able to explain what happened and reproduce the key finding with a real tool.
 
