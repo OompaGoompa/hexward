@@ -129,6 +129,13 @@
     const C=CodeGuide, notes=(src,i)=>new Map(C.explain(src,i));
     const spaces=(src,i)=>notes(src,i).get('Spaces');
     const office='door = "office"';
+    const rules=src=>C.explain(src).find(note=>note[0]==='Spaces')[2];
+    const [equals,quoted]=rules(office);
+    say(spaces(office).includes('can’t find the office') && !spaces('label = "office"').includes('unlock'), 'Connect a space in the door name to its effect in the game only for door assignments');
+    say(equals.examples.join('|')==='door = "office"|door="office"' && quoted.examples.join('|')==='"office"|"office "' && quoted.markSpaces, 'Compare optional spaces separately from spaces inside a name');
+    say(rules('location = "West Wing "').find(r=>r.markSpaces).examples.join('|')==='"West Wing"|"West Wing "', 'Only one space changes in a multiword name');
+    say(rules('x = "a # b" # c').find(r=>r.markSpaces).examples.join('|')==='"a# b"|"a # b"', 'Keep every other space in a quoted comparison');
+    say(rules('title = ""').find(r=>r.markSpaces).examples.join('|')==='""|" "', 'Show the difference between an empty string and one space');
     say(['door="office"',office,'"office "'].every(part=>spaces(office).includes(part)) && !/7|n=1|lab/.test([...notes(office).values()].join(' ')), 'Explain spacing and quotes with the selected door assignment');
     say(spaces("room='east wing'").includes("room = 'east wing'") && spaces("room='east wing'").includes('inside quotes'), 'Keep the original quote style and internal spaces');
     say(spaces('role = "staff "').includes('at the end') && spaces('tag = " VIP"').includes('at the start'), 'Describe existing spaces at the edges of a value');

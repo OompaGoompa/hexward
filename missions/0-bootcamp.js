@@ -12,19 +12,19 @@
           ["This line is a note for you.","The `#` tells Python to skip the rest of this line. A programmer can leave a reminder here without making the computer do anything.","Only the next line puts a message on the screen."],
           ["Show the word Ready on the screen.","`print` means “show me something”. The round brackets `( )` tell Python to do it now. Inside them, the quotes tell Python exactly which letters to show.","You see `Ready`. The quotes mark the edges of the message, so they stay off the screen."]
         ] },
-      { h: "Remember a name", p: "Think of a box labelled `door`. The first line puts the word office in it. Python calls this box a **variable**. The second line reads what’s inside. What will Pip display?", afterRun: "The `=` stores the value on the right under the name on the left. Try `print(\"door\")`. Adding quotes asks for the label itself.", prediction: true, code: "door = \"office\"\nprint(door)",
+      { h: "Remember a name", p: "A **variable** is a name you give a value so you can use it again. Here the name is `door` and the value is `\"office\"`. What will `print(door)` show?", afterRun: "The `=` stores the value on the right under the name on the left. Try `print(\"door\")`. Adding quotes asks for the label itself.", prediction: true, code: "door = \"office\"\nprint(door)",
         walk: [
-          ["Remember the word office so we can use it on the next line.","Read `=` as “remember this as”. On the right, `\"office\"` is the text to remember. On the left, `door` is the name you’ll use to find it again.","Nothing appears yet. The next line asks for the word you saved."],
+          ["Remember the word office so we can use it on the next line.","Read this as “Save the word office in `door`.” The quotes mark the text to save. The `=` connects that text to the name you’ll use later.","Nothing appears yet. The next line asks for the word you saved."],
           ["Show the name of the room we just saved.","The round brackets tell `print` what to show. There are no quotes around `door`, so Python looks up what you saved under that name.","You see `office`. With `print(\"door\")` you would see the word `door` instead."]
         ] },
       { h: "Make something happen", p: "`print` can show a name, but we want a door to open. Hexward gives you a new action, `unlock`. A named action is called a **function**. Writing `unlock(door)` runs it using the name in the box.", afterRun: "Two clicks mean two doors opened. First `door` held office. Then the third line replaced it with lab. The same action used the new value.", code: "door = \"office\"\nunlock(door)\ndoor = \"lab\"\nunlock(door)",
         walk: [
-          ["Choose the office as the first room to open.","The quotes say that `\"office\"` is a room name. The `=` saves it under the short name `door` so the next instruction knows which room you mean.","The office is still locked. This line only chooses it."],
+          ["Choose the office as the first room to open.","The quotes tell Python that `\"office\"` is text. The `=` saves that text in `door`. You can now use `door` wherever you need the room name.","The office is still locked. The next line opens it."],
           ["Open the office door.","`unlock` is an action Hexward provides. The round brackets run it. Inside them, `door` means “use the room name I saved”. On line 1 you saved `\"office\"`.","The office opens. The lab is still locked."],
-          ["Choose the lab as the next room.","Using `=` again replaces the name stored in `door`. Only the text on the right needs to change. Python follows the lines in order.","The office stays open. Changing the name does nothing to the lock."],
+          ["Choose the lab as the next room.","Python follows the lines from top to bottom. This time, `=` replaces `\"office\"` with `\"lab\"` in `door`.","The office stays open. Changing the name does nothing to the lock."],
           ["Open the lab door.","This is the same instruction as line 2. Python checks what `door` holds each time it reaches this line. Line 3 changed that value to `\"lab\"`.","Now both rooms are open. Without line 3 you’d ask for the office twice."]
         ] },
-      { h: "Try a different door", p: "This program opens the lab. Tap **Edit** and replace just `lab` with `vault`. Keep both quotes. Run your version. What changed and what stayed the same?", afterRun: "The first line chooses the door. The second opens it. In the task, repeat that pair of steps for each door.", code: "door = \"lab\"\nunlock(door)",
+      { h: "Try a different door", p: "This program opens the lab. Tap **Edit** and replace just `lab` with `vault`. Keep both quotes. Run your version. What changed and what stayed the same?", afterRun: "First choose a room. Then open it. Repeat those two steps for each room in the task.", code: "door = \"lab\"\nunlock(door)",
         walk: [
           ["Choose the lab door.","`door` is a name you picked for a piece of information. `=` saves the text `\"lab\"` under that name. The quotes mark the text you can change.","Change just the letters inside the quotes to `vault` to choose the vault instead."],
           ["Ask the game to open the room you chose above.","The parentheses run `unlock`. Writing `door` without quotes tells it to use the saved room name. Writing `\"door\"` would ask for a room literally named door.","With the original first line, the lab opens."]
@@ -37,35 +37,35 @@
     hints: ["Start each new line at the left edge. A line that starts with `#` is a note, so put your code on a separate line.", "Use quotes for text like `\"lab\"`. Leave the variable name in `unlock(door)` without quotes.", "For the last door, type `door = \"vault\"` and then `unlock(door)` on the next line."],
     solution: 'door = "office"\nunlock(door)\ndoor = "lab"\nunlock(door)\ndoor = "vault"\nunlock(door)',
     goals: w => [['Unlock the office', w.d.open.office], ['Unlock the lab', w.d.open.lab], ['Unlock the vault', w.d.open.vault]],
-    win: "You opened all three doors. Each call to `unlock(door)` used the value of `door` at that moment.",
+    win: "You opened all three doors. Each time Python reached `unlock(door)`, it used the most recent room name.",
     real: { cmd: "door = \"lab\"\nprint(door)", p: "Run these two lines in Python 3. You’ll see `lab`. The game supplies `unlock` to animate the doors. Standard Python provides `print`.", flip: "If a name is misspelled, check the value before using it. Printing a non-sensitive test value can help you spot a typo.", ref: "Python tutorial, section 3, Using Python as a Calculator" },
     quiz: [
-      { q: "What does `door = \"lab\"` do?", a: ["Checks whether the door is open", "Saves the text \"lab\" as door", "Unlocks the lab"], c: 1, why: "A single `=` assigns a value. Calling `unlock(door)` uses that value." },
+      { q: "What does `door = \"lab\"` do?", a: ["Checks whether the door is open", "Stores the word lab in the variable door", "Unlocks the lab"], c: 1, why: "`=` saves the name of the room. You still need `unlock(door)` to open it." },
       { q: "Why does `unlock(lab)` fail if you never defined `lab`?", a: ["The door is already open", "Python looks for a variable called lab", "The lab needs a number"], c: 1, why: "Quotes make `\"lab\"` text. Without them Python looks for a variable named `lab`." }
     ]
   });
 
   mission({
     id: '2', name: 'Text and numbers', ch: 8, lvl: 1, pay: 30, client: RANGE,
-    story: "Two computers provide a service to the city. We call them servers. Their names end in neighbouring numbers, like york-7 and york-8. Your job is to build both names.",
+    story: "A server is a computer that provides something other computers need. Connect to two servers in the same city. If the first is named `york-7`, the next is `york-8`.",
     learn: [
-      { h: "Numbers and text", p: "Is 7 a number to add or a digit on a sign? Look for quotes. In the first line, `+` adds numbers. In the second, it joins two pieces of text. Guess both results, then tap **Run**.", afterRun: "The first line gives 8. The second gives 71 because the quotes make each digit text. Try removing only the spaces beside `+`. Do the answers change?", code: "print(7 + 1)\nprint(\"7\" + \"1\")",
+      { h: "Numbers and text", p: "Look at the quotes on the second line. Without quotes, `+` adds two numbers. With quotes around both digits, `+` joins them as text. What will each line show? Tap **Run** to check.", afterRun: "The first line adds 7 and 1 to get 8. The second puts 1 after 7 to make 71. Try removing the spaces on either side of `+` and run it again.", code: "print(7 + 1)\nprint(\"7\" + \"1\")",
         walk: [
-          ["Add seven and one, then show the answer.","Start inside the round brackets. There are no quotes, so Python reads `7` and `1` as numbers. The `+` adds them. Only then does `print` put the answer on screen.","You see `8`. Removing the spaces around `+` would give the same answer."],
-          ["Put the digit 1 after the digit 7, then show them together.","The quotes tell Python to treat each digit like a letter on a sign. With two pieces of text, `+` joins them in order. The brackets give that joined text to `print`.","You see `71`. Take away both pairs of quotes and you’re back to the addition on line 1."]
+          ["Add seven and one, then show the answer.","Python works out `7 + 1` first. Neither number has quotes around it, so `+` means add. The round brackets tell `print` which answer to show.","You see `8`. Removing the spaces around `+` would give the same answer."],
+          ["Join the two digits to make `71`.","The quotes turn `\"7\"` and `\"1\"` into text. When both sides are text, `+` puts them together in the order you wrote them. Then `print` shows the result.","You see `71`. Take away both pairs of quotes and you’re back to the addition on line 1."]
         ] },
-      { h: "Which spaces count?", p: "A server name needs a dash between the city and the number. The dash is inside quotes because it belongs on the sign. Run this line, then add one space after the dash inside the quotes.", afterRun: "The pieces join to make york-7. With `\"- \"` you get york- 7 instead. Spaces inside quotes become part of the name.", prediction: true, code: "print(\"york\" + \"-\" + \"7\")",
+      { h: "Which spaces count?", p: "Build a server name from three parts. Tap **Run**. Then tap **Edit** and put a space after the dash, just before the closing quote. Run it again. What changed?", afterRun: "The original name is `york-7`. Adding a space inside the quotes changes it to `york- 7`. A computer looking for `york-7` won’t recognize that name.", prediction: true, code: "print(\"york\" + \"-\" + \"7\")",
         walk: [
-          ["Build one computer name from three pieces of text.","The first `+` joins `\"york\"` and `\"-\"` to make `york-`. The next `+` adds the digit at the end. We put the dash in quotes so Python uses it as a character on the sign.","You see `york-7`. A space inside `\"- \"` would change the name to `york- 7`."]
+          ["Build one computer name from three pieces of text.","The first `+` joins the city and the dash. The second adds the digit at the end. Quotes tell Python to include the dash in the name. Without quotes, a dash means subtraction here.","You see `york-7`. A space inside `\"- \"` would change the name to `york- 7`."]
         ] },
-      { h: "Read the inside first", p: "You have a number, but the sign needs text. `str` turns a value into text. Start with `str(number)`. Join its result to `\"york-\"`. Finally, `print` displays the whole sign.", afterRun: "The first closing parenthesis finishes `str`. The second finishes `print`. Each opening parenthesis needs its own partner.", code: "number = 7\nprint(\"york-\" + str(number))",
+      { h: "Read the inside first", p: "To join a number to a word, first turn the number into text with `str`. Start inside `str(number)`, then follow the result out to `print`.", afterRun: "The first closing parenthesis finishes `str`. The second finishes `print`. Each opening parenthesis needs its own partner.", code: "number = 7\nprint(\"york-\" + str(number))",
         walk: [
           ["Remember the number 7 for the next line.","The name `number` goes on the left of `=`. The value goes on the right. Leaving off the quotes keeps it as a number that you can do maths with.","The next line needs to put this number at the end of a word."],
           ["Show a computer name ending in the number we saved.","Start with `str(number)`. It turns 7 into the text `\"7\"` so `+` can join it to `\"york-\"`. The first closing bracket finishes `str`. The second finishes `print`.","You see `york-7`. Without `str`, Python would have text on one side of `+` and a number on the other."]
         ] },
       { h: "Get the next number", p: "To go from room 7 to room 8, add 1 while 7 is still a number. Then turn the result into text. Change 7 to 9. What should appear?", afterRun: "First `number + 1` gives 8. Then `str` makes it text. In the task, use this idea to build the second name even if the number changes.", code: "number = 7\nprint(str(number + 1))",
         walk: [
-          ["Set the starting number.","`number = 7` gives the next line a number to work with. We leave off the quotes because we want to add one before making a label.","Choose a different starting number here and the next line still works."],
+          ["Choose the number of the first server.","`number = 7` gives the next line a number to work with. We leave off the quotes because we want to add one before making a label.","Choose a different starting number here and the next line still works."],
           ["Find the next number, then turn it into a label.","Work from the inside out. First `number + 1` gives 8. Then `str` turns that answer into text. Finally `print` shows the text. Each pair of round brackets belongs to one action.","You see `8`. If you started at 9, the same steps would show `10`."]
         ] }
     ],
@@ -74,7 +74,7 @@
     tools: { connect: { sig: 'connect(host)', doc: 'Connects to the server with that name.', fn: (w, h) => { S(h, 'connect', 'a server name'); if (!w.get(h)) { w.d.miss = h; w.say('hub', 'NO ' + h, 'coral'); return null; } w.go(h); w.zap(h, 'mint'); w.badge(h, 'ok'); w.say(h, 'HELLO', 'mint'); w.d.ok[h] = 1; return null; } } },
     setup: w => { const c = w.pick(['york', 'leeds', 'derby', 'truro', 'perth']), n = w.int(2, 60); w.vars = { city: c, number: n }; w.d.ok = {}; w.d.want = [c + '-' + n, c + '-' + (n + 1)]; w.grid(w.d.want.map(h => ({ id: h, sprite: 'server', label: h, info: { name: h } })), 2, { hub: 1 }); w.hub({ info: { device: 'Range switch' } }); },
     starter: "print(city, number)\n\n# Build the first name and connect.\n\n# Add 1 to the number and repeat.\n",
-    hints: ["Tap **Run**, then **Output** to see the city and number. For example, `york` and `7` give `york-7` and `york-8`.", "For the first server, type `host = city + \"-\" + str(number)`. Then call `connect(host)`.", "You can reuse `host`. Change `str(number)` to `str(number + 1)` in the second assignment. Call `connect(host)` again."],
+    hints: ["Run the starting code and choose **View output**. You’ll see the city and the first number. Join them with a dash to make the first server name.", "For the first server, type `host = city + \"-\" + str(number)`. Then call `connect(host)`.", "Copy both lines below the first pair. In the copy, change `str(number)` to `str(number + 1)`. Keep the last line as `connect(host)`."],
     solution: 'host = city + "-" + str(number)\nconnect(host)\nnext_host = city + "-" + str(number + 1)\nconnect(next_host)',
     goals: w => [['Connect to the first server', w.d.ok[w.d.want[0]], w.d.miss ? `You tried "${w.d.miss}", which does not exist.` : ''], ['Connect to the next one', w.d.ok[w.d.want[1]]]],
     win: "You used the city and number to build both names. The same code can now handle a different city or starting number.",
@@ -118,11 +118,11 @@
     hints: ["Start with `if fails >= 5:`. On the next line, type four spaces and `lock()`.", "Line up `elif fails >= 3:` with `if`. Indent `warn()` by four spaces on the next line.", "Line up `else:` with `if`. Put `welcome()` on the next line, indented by four spaces."],
     solution: 'if fails >= 5:\n    lock()\nelif fails >= 3:\n    warn()\nelse:\n    welcome()',
     goals: w => [['Choose the matching sign-in response', w.d.did.includes(w.d.want), w.d.did.length ? `With ${w.vars.fails} wrong passwords the answer is ${w.d.want}().` : 'Use lock(), warn() or welcome(). Printing the count alone does not choose an action.'], ['Call exactly one action', w.d.did.length === 1]],
-    win: "Your program chose one response. Checking the highest threshold first kept the warning from replacing a lock.",
+    win: "You checked for five or more failures first. That way, an account that needs a lock never gets just a warning.",
     real: { cmd: "fails = 5\nif fails >= 5:\n    print(\"Review sign-in attempts\")", p: "Change `fails` to 4, 5 and 6. Check which values make the message appear. This is a way to test the exact point where a rule changes.", flip: "The thresholds in this drill are examples. A real sign-in system must still verify the user’s identity, even after zero failures.", ref: "Python tutorial, section 4, if Statements" },
     quiz: [
-      { q: "Which test is true when `fails` is 5?", a: ["fails > 5", "fails >= 5", "fails < 5"], c: 1, why: "`>=` includes 5. A strict `>` excludes it." },
-      { q: "If both the `if` and `elif` conditions are true, which actions run?", a: ["Both actions", "Only the if action", "Only the else action"], c: 1, why: "Python uses the first matching branch and skips the rest." }
+      { q: "Which test is true when `fails` is 5?", a: ["fails > 5", "fails >= 5", "fails < 5"], c: 1, why: "`>=` includes 5. The sign `>` means more than five, so exactly five would fail that test." },
+      { q: "If both the `if` and `elif` conditions are true, which actions run?", a: ["Both actions", "Only the if action", "Only the else action"], c: 1, why: "As soon as one test passes, Python runs the steps below it and skips the remaining choices." }
     ]
   });
 
@@ -152,17 +152,17 @@
     vars: [['doors', 'the names of all the doors']],
     tools: {
       lock: { sig: 'lock(door)', doc: 'Locks one door.', fn: (w, d) => { S(d, 'lock', 'the name of a door'); if (!w.get(d)) return null; w.go(d); w.set(d, { sprite: 'door' }); w.badge(d, 'lock'); w.d.shut[d] = 1; return null; } },
-      lights_off: { sig: 'lights_off()', doc: 'Switches off the lights. Do this last.', fn: w => { w.d.off++; if (Object.keys(w.d.shut).length < w.vars.doors.length) w.lose('The lights went out while a door was still open. Is lights_off() inside the loop? It should sit under it, with no spaces in front.'); else w.ents.forEach(e => w.set(e.id, { dim: true })); return null; } }
+      lights_off: { sig: 'lights_off()', doc: 'Switches off the lights. Do this last.', fn: w => { w.d.off++; if (Object.keys(w.d.shut).length < w.vars.doors.length) w.lose('The lights went out before every door was locked. Move lights_off() below the loop and line it up with for.'); else w.ents.forEach(e => w.set(e.id, { dim: true })); return null; } }
     },
     setup: w => { const d = w.sample(['office', 'lab', 'vault', 'attic', 'store', 'dock', 'cellar', 'plant', 'garage'], w.int(5, 8)); w.vars = { doors: d }; w.d.shut = {}; w.d.off = 0; w.grid(d.map(n => ({ id: n, sprite: 'opendoor', label: n, info: { door: n } })), 4); w.bot = { x: 100, y: 12 }; },
     starter: "for door in doors:\n    print(door)\n",
     hints: ["`doors` is the list. Pass the single name `door` to `lock` each time through the loop.", "If the lights go out too soon, remove the spaces before `lights_off()`. It should line up with `for`."],
     solution: 'for door in doors:\n    lock(door)\nlights_off()',
     goals: w => [['Lock every door', w.vars.doors.every(d => w.d.shut[d])], ['Lights off once, at the end', w.d.off === 1]],
-    win: "The loop locked each door in turn. The last line ran once, after the loop finished.",
+    win: "You locked every door before switching off the lights. Placing `lights_off()` back at the left edge made it run only once.",
     real: { cmd: "devices = [\"printer\", \"laptop\"]\nfor device in devices:\n    print(device)\nprint(\"Finished\")", p: "Add a third device to the list. The loop prints one line per device. The final message still appears only once.", flip: "When reviewing a list of devices, a final count helps you check whether you reached every item.", ref: "Python tutorial, section 4, for Statements" },
     quiz: [
-      { q: "A list has six items. How many times does the loop run its indented line?", a: ["Once in total", "Six times in total", "Seven times in total"], c: 1, why: "The loop visits each item once." },
+      { q: "A list has six items. How often does a loop over that list repeat the step inside it?", a: ["Once in total", "Six times in total", "Seven times in total"], c: 1, why: "The loop visits each item once." },
       { q: "How can you make a line run once after this loop?", a: ["Put it above the loop", "Put it after the loop and line it up with for", "Start the line with #"], c: 1, why: "Moving the line back to the same level as `for` puts it outside the loop." }
     ]
   });
@@ -207,10 +207,10 @@
     hints: ["Replace `print(badge)` with `if badge in staff:`. On the next line, indent `let_in(badge)` by eight spaces.", "Line up `else:` with `if`. Under it, write `turn_away(badge)` and `away += 1` on separate lines. Give each line eight spaces.", "Put `write_log(away)` at the left edge, lined up with `for`."],
     solution: 'away = 0\nfor badge in queue:\n    if badge in staff:\n        let_in(badge)\n    else:\n        turn_away(badge)\n        away += 1\nwrite_log(away)',
     goals: w => [['Admit or refuse every badge', w.vars.queue.every(b => w.d.a[b])], ['Log the right number', w.d.log.length === 1 && w.d.log[0] === w.vars.queue.filter(b => !w.vars.staff.includes(b)).length, w.d.log.length > 1 ? 'You wrote the log more than once. Is write_log() inside the loop?' : w.d.log.length ? `You logged ${w.d.log[0]}.` : 'Call write_log(away) after the loop.']],
-    win: "You checked every badge against the staff list and wrote one total for all the refusals.",
+    win: "You checked every badge, counted the visitors you turned away and recorded the total once.",
     real: { cmd: "staff = [\"ana\", \"bo\"]\nfor name in [\"ana\", \"zed\"]:\n    print(name, name in staff)", p: "This Python example prints `True` beside ana and `False` beside zed. The list answers who is allowed to enter.", flip: "The list alone cannot tell you who is holding a badge. Checking identity and checking permission are separate steps.", ref: "Python tutorial, section 5, More on Conditions" },
     quiz: [
-      { q: "What happens to a badge missing from this allowlist?", a: ["It gets temporary access", "It is refused", "It is added automatically"], c: 1, why: "Only badges on the list are allowed through." },
+      { q: "What happens if a visitor’s badge is missing from the staff list?", a: ["It gets temporary access", "The visitor is turned away", "It is added automatically"], c: 1, why: "Only badges on the list are allowed through." },
       { q: "What does `away += 1` do?", a: ["Checks whether away equals 1", "Adds one to the current count", "Resets the count to 1"], c: 1, why: "It has the same effect here as `away = away + 1`." }
     ]
   });
@@ -232,7 +232,7 @@
           ["This blank line separates the instructions from the place we use them.","It makes the program easier to read. Python skips the empty line.","Removing this blank line leaves the result unchanged."],
           ["Ask double to work on 3, then display its answer.","Start inside. `double(3)` puts 3 in the place named `n`. Line 2 sends back 6. That leaves `print` with just the answer to show.","You see `6`. Each opening parenthesis has a closing partner because two actions run here."]
         ] },
-      { h: "Two checks for one door", p: "An ordinary door needs a working lock and a working camera. `and` gives a yes only if both checks pass. Which one fails here?", afterRun: "The camera is off, so the door fails. Change `False` to `True` and run it again. Leave off the quotes because these are yes or no values.", code: "locked = True\ncamera = False\nprint(locked and camera)",
+      { h: "Two checks for one door", p: "An ordinary door must be locked and its camera must work. `and` gives a yes only if both checks pass. Which one fails here?", afterRun: "The camera is off, so the door fails. Change `False` to `True` and run it again. Leave off the quotes because these are yes or no values.", code: "locked = True\ncamera = False\nprint(locked and camera)",
         walk: [
           ["Record that the door is locked.","`True` is Python’s yes answer. We leave it unquoted because we need a yes or no value for a decision.","The lock passes its check. We still need to check the camera."],
           ["Record that the camera has failed.","`False` means no. With quotes, `\"False\"` would be a word, and Python treats a nonempty word as true in a test.","One of the two required checks now fails."],
@@ -244,7 +244,7 @@
           ["Ask if the exit is unlocked.","`not` flips a yes or no answer. The saved answer to “is it locked?” is no. Flipping it gives the answer to “is it unlocked?”","You see `True`. This exit passes because people can get out."]
         ] }
     ],
-    task: "Keep `def safe(door):` and replace `return True`.\n1. If `door[\"name\"]` equals `\"fire exit\"`, return `True` only when the door is unlocked. Ignore its camera.\n2. For every other door, return `True` only if it is locked **and** its camera works. Otherwise return `False`.\n3. Tap **Run**. The game calls your function for all eight doors.",
+    task: "Keep `def safe(door):` and replace `return True`.\n1. If `door[\"name\"]` equals `\"fire exit\"`, return `True` only when the door is unlocked. Ignore its camera.\n2. For every other door, return `True` only if it is locked **and** its camera works. Otherwise return `False`.\n3. Tap **Run**. The game checks all eight doors with your rule.",
     tools: {}, defs: [['safe(door)', 'You write this. Each door has "name", "locked" and "camera".']],
     setup: w => {
       const D = [['office', 1, 1], ['lab', 1, 0], ['vault', 0, 1], ['attic', 0, 0], ['store', 1, 1], ['dock', 0, 1], ['fire exit', 0, w.int(0, 1)], ['fire exit', 1, 1]].map(([name, l, c], i) => ({ id: i, name, locked: !!l, camera: !!c })); w.d.list = w.shuffle(D); w.d.right = 0;
@@ -252,14 +252,14 @@
     },
     after: function* (w, call) { for (const d of w.d.list) { w.go(d.id); const r = yield* call('safe', [{ name: d.name, locked: d.locked, camera: d.camera }]); if (w.fail) return; const want = d.name === 'fire exit' ? !d.locked : d.locked && d.camera, ok = r === want; w.badge(d.id, ok ? 'ok' : 'bad'); w.say(d.id, r === true ? 'SAFE' : r === false ? 'ALARM' : 'NO ANSWER', ok ? 'mint' : 'coral'); if (ok) w.d.right++; else if (!w.d.why) w.d.why = `For ${JSON.stringify({ name: d.name, locked: d.locked, camera: d.camera })} the answer is ${want ? 'True' : 'False'}, and yours was ${r === true ? 'True' : r === false ? 'False' : 'not True or False'}.`; yield { tool: 'door' }; } },
     starter: "def safe(door):\n    # Check the fire exit first.\n    # Replace the line below.\n    return True\n",
-    hints: ["Inside the function, indent `if door[\"name\"] == \"fire exit\":` by four spaces. Two equals signs compare values.", "Under that test, indent `return not door[\"locked\"]` by eight spaces. This ends the function for a fire exit.", "Line up `return door[\"locked\"] and door[\"camera\"]` with `if`. Only ordinary doors reach this line."],
+    hints: ["Inside the function, indent `if door[\"name\"] == \"fire exit\":` by four spaces. Use `==` to ask whether the names match.", "Under that test, indent `return not door[\"locked\"]` by eight spaces. This ends the function for a fire exit.", "Line up `return door[\"locked\"] and door[\"camera\"]` with `if`. The fire exit already got its answer. This line checks the other doors."],
     solution: 'def safe(door):\n    if door["name"] == "fire exit":\n        return not door["locked"]\n    return door["locked"] and door["camera"]',
     goals: w => [['Return the correct result for all eight doors', w.d.right === 8, w.d.why || '']],
     win: "Your function returned the correct answer for all eight doors. Open Jobs to choose a contract or revisit a lesson.",
     real: { cmd: "def ready(device):\n    return device[\"updated\"] and device[\"tested\"]\n\nprint(ready({\"updated\": True, \"tested\": False}))", p: "The function checks two conditions and returns `False` because the device has not been tested. Change both values to `True` and compare the output.", flip: "Check exceptions separately. A rule that works for an ordinary door may give the wrong answer for a fire exit.", ref: "Python tutorial, sections 4 and 5, Defining Functions and Dictionaries" },
     quiz: [
-      { q: "What happens when Python reaches `return` in a function?", a: ["It starts the function again", "It sends back a value and exits the function", "It always prints the value"], c: 1, why: "`return` sends a value to the caller. Use `print` to display it." },
-      { q: "An ordinary door is locked, but its camera is off. What should `safe(door)` return?", a: ["True", "False", "The door name"], c: 1, why: "An ordinary door needs both conditions to be true. The camera check failed." }
+      { q: "What happens when Python reaches `return` in a function?", a: ["It starts the function again", "It sends back a value and exits the function", "It always prints the value"], c: 1, why: "`return` ends the function and sends its answer back to the line that asked for it. `print` shows the answer on screen." },
+      { q: "An ordinary door is locked, but its camera is off. What should `safe(door)` return?", a: ["True", "False", "The door name"], c: 1, why: "The lock works, but the camera is off. Both have to work for this door to pass." }
     ]
   });
 })();

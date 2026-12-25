@@ -85,23 +85,23 @@ window.FirstShiftUI = function(A, go, job) {
       body=`<h2>Verified with Mira</h2><p>Mira confirms she borrowed Tablet 7. You checked the unusual sign-in by calling a number you already trusted.</p><p>Open <b>Jobs</b> to equip Pip and start Boot Camp.</p>`;
     }else if(place==='range' && stage==='verify'){
       num=2;
-      body=`<h2>Is it really Mira?</h2><p>The sign-in worked, but this is the first time we’ve seen this tablet. How would you check?</p>
+      body=`<h2>Is it really Mira?</h2><p>Someone signed in to Mira’s account from a new tablet. How can you check whether it was Mira?</p>
         <button class="evidence" data-first="reply">Send a message to the tablet</button>
         <button class="evidence" data-first="confirm">Call Mira using the number in the staff directory</button>
         <p class="first-tip" role="status"></p>`;
     }else if(place==='range'){
       num=2;
-      body=`<h2>Find the new device</h2><p>The <b>Range</b> is a practice network. A log is a list of events. Mira usually signs in on <b>Desk 4</b>. Which sign-in needs a check?</p>
+      body=`<h2>Find the new device</h2><p>The <b>Range</b> is a practice network. The list below is a <b>log</b>. It shows when and where Mira’s account was used. Mira usually uses <b>Desk 4</b>. Which sign-in looks unusual?</p>
         <div class="first-log">${['08:32 · Desk 4','08:47 · Tablet 7','09:03 · Desk 4'].map((line,i)=>`<button class="evidence" data-first="${i===1?'tablet':'desk'}">${line}<small>Success</small></button>`).join('')}</div>
         <p class="first-tip" role="status"></p>`;
     }else{
       next='range';
       body=`<h2>${stage==='hq'?'Welcome, '+esc(A.G.name):'Resume your investigation'}</h2>
         <p><b>HQ</b> is your home base. Scroll down to change your outfit or explore the city in <b>Free Roam</b>.</p>
-        <p>Check a sign-in for Mira to unlock <b>Pip</b>, the flying terminal. Tap <b>Open Range</b> to begin.</p>
+        <p>Find out who signed in to Mira’s account to unlock <b>Pip</b>, your flying guide. Tap <b>Open Range</b> to begin.</p>
         <details><summary>What are the other tabs?</summary>
-          <p><b>Jobs</b> teach coding and pay credits. Spend them in <b>Shop</b> on equipment, staff and outfits.</p>
-          <p>Look up unfamiliar terms in <b>Manual</b>. Open <b>Record</b> to check your stars or copy a save backup.</p>
+          <p>Complete coding tasks in <b>Jobs</b> to earn credits. Visit the <b>Shop</b> to buy equipment and outfits or hire staff.</p>
+          <p>Look up unfamiliar words in the <b>Manual</b>. Open <b>Record</b> to see your stars or back up your progress.</p>
         </details>`;
     }
     return `<section class="first box" aria-label="First shift tutorial" data-next-tab="${next}">

@@ -4,28 +4,28 @@ window.Learning = (function () {
   // A vertical bar on either side marks the one piece the learner can change.
   const guides = {
     1: {
-      title:'Send a message', start:'Pip needs a sign for the lab. Code is a set of instructions. Python is the language we’ll use. In Python, `print` shows a message on screen.',
-      src:'print(|"Lab"|)', other:'"Lab"', why:'The round brackets tell Python to run the action. The quotes mark where the message starts and ends. Only the letters between them appear on the sign.',
-      aim:'Change the sign to Vault. Which piece belongs between the round brackets?', swap:'"Vault"', wrong:'"vault"',
-      hint:'Python copies the letters exactly. Look at the first letter on the sign.', finish:'You changed the message and kept the action. Next you’ll give the message a name so you can use it again.'
+      title:'Send a message', start:'Help Pip label the lab. Code means instructions for a computer. We’ll write them in Python. The first one, `print`, shows a message on screen.',
+      src:'print(|"Lab"|)', other:'"Lab"', why:'`print` shows the text between the quotes. The round brackets tell Python which message to show. The sign reads Lab.',
+      aim:'The sign should say Vault with a capital V. Which text goes inside the round brackets?', swap:'"Vault"', wrong:'"vault"',
+      hint:'Python keeps every letter exactly as you type it. Check the capital V.', finish:'You changed the message and kept the action. Next you’ll give the message a name so you can use it again.'
     },
     2: {
-      title:'A number on a sign', start:'Room 7 is next to room 8. Pip wants to calculate the next room number. Read the part inside the round brackets first.',
+      title:'A number on a sign', start:'Pip is in room 7. The next room is one number higher. Start with the calculation inside the round brackets.',
       src:'print(|7 + 1|)', other:'71', why:'Python adds the two numbers first. Then `print` shows the answer. Spaces around `+` make it easier to read. `7+1` works too.',
-      aim:'Now the sign needs the digits 7 and 1 side by side, like the label 71. Which change will do that?', swap:'"7" + "1"', wrong:'7+1',
-      hint:'Changing the gaps around + leaves the numbers alone. Put quotes around each digit to treat it as text.', finish:'Quotes turn each digit into text. With two pieces of text, `+` joins them. You’ll use this to build a computer’s name.'
+      aim:'Now Pip needs a sign that says 71. Which change puts the two digits side by side?', swap:'"7" + "1"', wrong:'7+1',
+      hint:'Removing the spaces still gives 8. Put quotes around each digit so `+` joins them as text.', finish:'Quotes turn each digit into text. With two pieces of text, `+` joins them. You’ll use this to build a computer’s name.'
     },
     3: {
-      title:'Where is the cutoff?', start:'A sign-in is an attempt to enter an account. Here, `fails` holds the number of unsuccessful tries. `>=` means “at least”.',
-      src:'fails = |5|\nif fails >= 5:\n    print("hold")\nelse:\n    print("go")', other:'go', why:'Five is enough. The line under `if` runs because the test passed. Python skips the other path under `else`.',
-      aim:'Make Pip show go. Which count falls below the cutoff?', swap:'4', wrong:'6',
+      title:'Where is the cutoff?', start:'Someone has tried to sign in several times. `fails` counts the wrong passwords. Read `>= 5` as “five or more”.',
+      src:'fails = |5|\nif fails >= 5:\n    print("hold")\nelse:\n    print("go")', other:'go', why:'Five meets the rule. Python shows hold and skips the steps under `else`.',
+      aim:'Pip should show go. Which number makes the test fail?', swap:'4', wrong:'6',
       hint:'Six is still at least five. Find the number just below five.', finish:'At four, the first test fails and Python takes the other path. Next you’ll add a middle path for a warning.'
     },
     4: {
       title:'One time or every time?', start:'Pip visits two rooms. A loop repeats a step for each item in a list. The spaces before a step put it inside the loop.',
       src:'for room in ["A", "B"]:\n    print(room)\n|print("end")|', other:'A\nend\nB\nend', why:'The first print runs for A, then B. The last print lines up with `for`, so it runs just once after both rooms.',
       aim:'Make end appear after each room. Dots below stand for spaces.', swap:'    print("end")', wrong:'print( "end" )',
-      hint:'Spaces inside the parentheses leave the line outside the loop. Move the whole line to the right.', finish:'Both actions now repeat. In your task the lights must go out once. Which line should start at the left edge?'
+      hint:'Spaces inside the parentheses leave the line outside the loop. Move the whole line to the right.', finish:'Both messages now repeat. In your task, you only want to switch the lights off once. Which line should start at the left edge?'
     },
     5: {
       title:'Who is on the list?', start:'A badge carries a name. The list in square brackets holds the names allowed in. The word `in` asks whether a name is on that list.',
@@ -184,13 +184,13 @@ window.Learning = (function () {
   function nextStep(id,w){
     switch(id){
       case '1':
-        if(!w.d.open.office)return 'Keep the first two lines. They put office under the name `door` and run `unlock(door)`.';
+        if(!w.d.open.office)return 'Keep the first two lines. The first saves `"office"` in `door`. The second opens that door.';
         if(!w.d.open.lab)return 'The office opened. Now give `door` the value `"lab"` on a new line, then run the same action again. Lines starting with `#` are notes.';
         return 'Office and lab are open. Which name should go in the last pair of quotes to open the vault?';
       case '2':
         if(w.d.ok[w.d.want[0]])return 'You reached the first server. Build the next name by adding 1 before you turn the number into text. Use `connect` again.';
-        return 'This time the city is `'+w.vars.city+'` and the number is `'+w.vars.number+'`. Your first name should look like `'+w.d.want[0]+'`. The dash goes inside quotes. Use `str(number)` to turn the number into text.';
-      case '3':return 'Start with the count, `'+w.vars.fails+'`. Ask “at least 5?” first. Only if the answer is no should you ask “at least 3?” Choose one action in total.';
+        return 'This time the city is `'+w.vars.city+'` and the number is `'+w.vars.number+'`. The first server name should be `'+w.d.want[0]+'`. The dash goes inside quotes. Use `str(number)` to turn the number into text.';
+      case '3':return 'Start with the count, `'+w.vars.fails+'`. Ask “at least 5?” first. If the answer is no, ask “at least 3?” Run just one action.';
       case '4':return Object.keys(w.d.shut).length===w.vars.doors.length?
         'The doors are locked. Put the switch at the left edge so it runs once after the loop.':
         'There are '+w.vars.doors.length+' rooms. Showing a name with `print` leaves that door open. Which action locks one door? Keep it inside the loop.';
@@ -225,9 +225,9 @@ window.Learning = (function () {
       const choices=(items,spaces=false)=>`<div class="lp-options">${items.map((t,i)=>`<button data-lp-pick="${i}">${esc(spaces?t.replace(/ /g,'·'):t)}</button>`).join('')}</div>`;
       function predict(){
         const options=shuffle(first.output,g.other);
-        draw(1,`<p>${mark(g.start)}</p>${code(first.code)}<p><b>What will appear?</b> Pick one to run the code. Your guess costs nothing.</p>${choices(options)}`);
+        draw(1,`<p>${mark(g.start)}</p>${code(first.code)}<p><b>What will appear?</b> Choose an answer to run the code. A wrong guess costs no stars.</p>${choices(options)}`);
         s.querySelectorAll('[data-lp-pick]').forEach((b,i)=>b.onclick=()=>{
-          draw(2,`<p>${options[i]===first.output?'You predicted it. Let’s see why.':'Look at what happened. Which part surprised you?'}</p>
+          draw(2,`<p>${options[i]===first.output?'You got it. Here’s how Python worked it out.':'Compare your guess with the result below.'}</p>
             ${code(first.code)}${result(first.output)}<p>${mark(g.why)}</p><button class="btn" data-lp-change>Change one thing →</button>`);
           $('[data-lp-change]',s).onclick=change;
         });
@@ -235,7 +235,7 @@ window.Learning = (function () {
       function change(){
         const options=shuffle(g.swap,g.wrong), [before,part,after]=g.src.split('|');
         draw(3,`<p>${mark(g.aim)}</p><pre class="code">${esc(before)}<mark>${esc(part)}</mark>${esc(after)}</pre>
-          <p class="cap">Pick a replacement for the yellow part.</p>${choices(options,m.id==='4')}<div class="lp-note" role="status"></div>`);
+          <p class="cap">Choose what should replace the yellow code.</p>${choices(options,m.id==='4')}<div class="lp-note" role="status"></div>`);
         s.querySelectorAll('[data-lp-pick]').forEach((b,i)=>b.onclick=()=>{
           const item=options[i], r=run(g,item), ok=item===g.swap;
           $('mark',s).textContent=item;
@@ -259,7 +259,7 @@ window.Learning = (function () {
       const g=A.G, due=queue(g), list=Object.values(g.memory);
       if(!list.length || (!manual&&!due.length))return '';
       const next=Math.min(...list.map(v=>v.due));
-      return `<button class="lp-start lp-review" data-recall><span>Memory practice · ${due.length} due →</span><small>${due.length?'Recall an earlier lesson. No stars at stake.':'Next review · '+delay({due:next},Date.now())+' · Practise early'}</small></button>`;
+      return `<button class="lp-start lp-review" data-recall><span>Memory practice · ${due.length} due →</span><small>${due.length?'Try a question from a past lesson. You keep your stars.':'Next review · '+delay({due:next},Date.now())+' · Practise early'}</small></button>`;
     }
     function review(opener){
       const g=A.G, due=queue(g), early=!due.length;
@@ -274,7 +274,7 @@ window.Learning = (function () {
         let locked=false;
         s.innerHTML=`<div class="lp-line"><b>${early?'Practice':'Review'} · ${at+1} of ${batch.length}</b><button class="chip" data-lp-end>Close</button></div>
           <h2 tabindex="-1">${esc(m.name)}</h2><p>${mark(q.q)}</p>
-          ${q.code?`<pre class="code">${paint(q.code)}</pre><form class="lp-input"><label>Type what appears on screen<input class="field" maxlength="60" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"></label><button class="btn" type="submit">Check answer</button></form>`:
+          ${q.code?`<pre class="code">${paint(q.code)}</pre><form class="lp-input"><label>Type the answer exactly as it will appear<input class="field" maxlength="60" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"></label><button class="btn" type="submit">Check answer</button></form>`:
           '<p class="cap">Try to answer from memory first.</p><button class="btn" data-lp-options>See choices</button>'}
           <button class="chip" data-lp-show>Show me how</button><div role="status" class="lp-note"></div>`;
         $('h2',s).focus({preventScroll:true});s.scrollTop=0;
@@ -291,8 +291,8 @@ window.Learning = (function () {
           }
           s.querySelectorAll('form, [data-lp-show], [data-lp-options], .lp-options').forEach(node=>node.remove());
           const note=$('.lp-note',s);
-          note.innerHTML=`<b>${ok?'Correct':reveal?'Walk through it':'Let’s check the reasoning'}</b><pre class="cmd">${esc(correct)}</pre>
-            <p>${mark(q.why)}</p><p class="cap">${early?'Early practice leaves your review date unchanged.':ok?'Next review in '+gaps[v.level]+(v.level?' days.':' day.'):'Try this question again in 10 minutes. You keep your stars.'}</p>
+          note.innerHTML=`<b>${ok?'Correct':reveal?'Walk through it':'Here’s why'}</b><pre class="cmd">${esc(correct)}</pre>
+            <p>${mark(q.why)}</p><p class="cap">${early?'This was a practice round. Your next review is still due at the same time.':ok?'Next review in '+gaps[v.level]+(v.level?' days.':' day.'):'Try this question again in 10 minutes. You keep your stars.'}</p>
             <button class="btn" data-lp-forward>${at+1<batch.length?'Next review':'Finish'}</button>
             <button class="chip" data-stage="0" data-m="${m.id}">Revisit lesson</button>`;
           $('[data-lp-forward]',s).onclick=()=>{if(++at<batch.length)ask();else close();};

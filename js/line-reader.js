@@ -19,7 +19,7 @@ window.LineReader = (function(){
       case '5 write_log(away)':return ['Record the final number of refusals.','This line starts at the left edge so it waits for everyone to be checked. The name `away` goes inside the parentheses because the log needs the number you counted.','Quotes around `away` would send the word itself instead of the number.'];
       case '6 if door["name"] == "fire exit":':return ['Find out if this door needs the special exit rule.','`door["name"]` reads the name on this door’s record. `==` asks whether that name matches the text `"fire exit"` exactly.','The indented step below runs only for an exit. Every other door skips that step.'];
       case '6 return not door["locked"]':return ['Pass the fire exit only if it is unlocked.','The record answers “is it locked?” We need the opposite answer. `not` flips it, so an unlocked exit gives `True`.','`return` ends the check for this door right here. That’s why the camera rule below never runs for an exit.'];
-      case '6 return door["locked"] and door["camera"]':return ['For an ordinary door, require a lock and a working camera.','Each pair of square brackets reads one answer. `and` gives yes only if both answers are yes. The line lines up with `if` because it belongs outside the fire exit check.','This door fails if either answer is no. The game asks the same questions again for the next door.'];
+      case '6 return door["locked"] and door["camera"]':return ['For an ordinary door, require a lock and a working camera.','Each pair of square brackets reads one answer. `and` gives yes only if both answers are yes. Start this line directly under `if`. Only ordinary doors reach it.','This door fails if either answer is no. The game asks the same questions again for the next door.'];
     }
   }
   function simple(x,depth=0){
@@ -99,32 +99,32 @@ window.LineReader = (function(){
         const step=solutionStep(m.id,line);
         if(step)return step;
       }
-      if(first[0].startsWith('Check '))return ['Python needs one more thing before it can read this line.',first[1],'Fix the marked pair and open Explain again.'];
-      if(!line)return ['This line leaves a gap between steps.','Python skips a blank line. You can use it to separate two ideas.'];
+      if(first[0].startsWith('Check '))return ['Check the punctuation on this line.',first[1],'After you fix it, tap Run to try again.'];
+      if(!line)return ['This is a blank line.','Python skips a blank line. You can use it to separate two ideas.'];
       if(line.startsWith('#'))return ['This is a note for you.','The `#` tells Python to ignore everything after it on this line. Write your instruction on a new line below it.'];
-      if(/^else\s*:/.test(line))return ['Take the remaining path.','If the tests above all failed, Python runs the steps below `else`. The colon starts those steps.','Line up `else` with the `if` it belongs to. Indent the actions underneath.'];
+      if(/^else\s*:/.test(line))return ['Do this if none of the earlier tests passed.','`else` covers every case left over. The colon tells Python which steps come next.','Line up `else` with the `if` it belongs to. Indent the actions underneath.'];
       let {n,parent}=index.get(at)||{};
       if(!n){
         try{n=new Py.Interp(line+(/:$/.test(line)?'\n    pass':'')).ast[0];}catch(_){ /* unfinished line */ }
       }
       const note=key=>notes.find(t=>t[0]===key)?.[1];
-      const fallback=()=>['Read this part together with the lines around it.',(first[0]==='Indent'?notes[1]:first)[1],note('Indent')];
+      const fallback=()=>['Check the lines above and below to see where this step belongs.',(first[0]==='Indent'?notes[1]:first)[1],note('Indent')];
       if(!n)return fallback();
       const {read,origins}=facts(ast,at,context.vars);
       const val=x=>x?.k==='Name'?fmt(x.n):x?.k==='Lit'?label(x.v):x?.k==='Index'?val(x.o)+' at '+val(x.i):'the result here';
       const saved=name=>origins.has(name)?origins.get(name)+' '+label(read({k:'Name',n:name}))+' for '+fmt(name)+'. ':'';
-      const scope=parent?.k==='For'?'The spaces at the start make this step repeat for each item.':parent?.k==='If'?'The spaces at the start tie this step to the choice above.':parent?.k==='Def'?'This step belongs to '+fmt(parent.name)+' and runs when you use that function.':'';
+      const scope=parent?.k==='For'?'The spaces at the start put this step inside the loop. It runs once per item.':parent?.k==='If'?'The spaces at the start show which answer leads to this step.':parent?.k==='Def'?'This step belongs to '+fmt(parent.name)+' and runs when you use that function.':'';
       function reason(x){
         if(!x)return '';
         switch(x.k){
-          case 'Name':return saved(x.n)+'Without quotes, '+fmt(x.n)+' asks for the value saved under that name. Quotes would give you the word itself.';
-          case 'Lit':return x.v===null?'`None` means there is no value here.':typeof x.v==='string'?'The quotes tell Python exactly which characters belong to the message. The quotes themselves stay off the screen.':
+          case 'Name':return saved(x.n)+'Without quotes, Python looks up the value of '+fmt(x.n)+'. With quotes, Python uses the word itself.';
+          case 'Lit':return x.v===null?'`None` means there is no value here.':typeof x.v==='string'?'Python uses the text between the quotes. The quotes mark where that text starts and ends.':
             typeof x.v==='boolean'?'Python uses `True` for yes and `False` for no. Quoting the word would make it text.':'With no quotes around '+label(x.v)+', Python reads it as a number you can calculate with.';
           case 'Bin':{
             const a=read(x.l), b=read(x.r);
             if(x.op==='+'){
-              if(typeof a==='string'&&typeof b==='string')return 'Both pieces are text. The `+` puts '+label(b)+' right after '+label(a)+' without adding a space.';
-              if(typeof a==='bigint'&&typeof b==='bigint')return 'These are numbers, so `+` adds '+label(a)+' and '+label(b)+'. Quoting both numbers would join their digits instead.';
+              if(typeof a==='string'&&typeof b==='string')return 'Both sides are text. Python starts with '+label(a)+' and puts '+label(b)+' right after it. The `+` adds no spaces.';
+              if(typeof a==='bigint'&&typeof b==='bigint')return 'Python adds '+label(a)+' and '+label(b)+' because both are numbers. If you put quotes around each number, `+` would join them as text.';
               if((typeof a==='string'&&typeof b==='bigint')||(typeof b==='string'&&typeof a==='bigint'))return 'One side is text and the other is a number. To make a label, use `str` to turn the number into text before joining the pieces.';
               if(x.r.k==='Call'&&x.r.f.n==='str')return reason(x.r)+' The `+` then joins the text in order.';
             }
@@ -140,8 +140,8 @@ window.LineReader = (function(){
             if(arg&&builtins.includes(x.f.n)){
               const inner=read(arg);
               const input=inner===undefined?val(arg):label(inner);
-              const start=arg.k==='Bin'?'Work out what’s inside first. '+reason(arg)+' ':'';
-              if(x.f.n==='str')return start+'The brackets after `str` give it '+input+' to turn into text.';
+              const start=arg.k==='Bin'?reason(arg)+' ':'';
+              if(x.f.n==='str')return start+'`str` turns '+input+' into text so you can join it to a word.';
               if(x.f.n==='len')return start+'`len` counts the items in '+input+'. For text it counts characters, including spaces.';
               return start+'`int` turns '+input+' into a whole number for a calculation.';
             }
@@ -150,7 +150,7 @@ window.LineReader = (function(){
           case 'Index':return 'The square brackets tell Python which part of '+val(x.o)+' to read. '+(typeof x.i?.v==='string'?'Look for the label '+val(x.i)+' and use the answer stored beside it.':'For a list, the first position is zero.');
           case 'And':return 'The word `and` means both checks must pass. If the first fails, there is no need to check the second.';
           case 'Or':return 'The word `or` means one passing check is enough. If the first passes, Python skips the second.';
-          case 'Not':return 'The word `not` flips the answer to the question that follows it. Yes becomes no and no becomes yes.';
+          case 'Not':return '`not` reverses the answer. A yes becomes a no, and a no becomes a yes.';
           case 'List':return 'Square brackets keep the items together in order. Commas separate the items.';
           case 'Dict':return 'The curly braces keep related facts together. Each colon pairs a label with the value to remember.';
           default:return note('Slice')||note('f-string')||'Python works out this part before passing on its result.';
@@ -162,7 +162,7 @@ window.LineReader = (function(){
         const title=answer===undefined?'Save the result on the right under '+name+'.':'Remember '+label(answer)+' under the name '+name+'.';
         const why=v.k==='Lit'&&typeof v.v==='string'?'The quotes mark the text to remember. The `=` gives that text a name, '+name+', so you can ask for it later.':'Read the right side of `=` first. '+reason(v);
         const next=lines[i+1]?.trim();
-        let effect='The `=` stores the result. Use `==` if you want to ask whether two things are equal.';
+        let effect='Use `=` to save a value. Use `==` to check whether two values are equal.';
         if(n.tg.length===1&&n.tg[0].k==='Name'){
           if(next==='unlock('+left+')')effect='The door is still closed. The next line uses '+name+' to choose which door to open.';
           else if(next==='print('+left+')')effect='This line saves the value. The next line uses `print` to show it.';
@@ -178,13 +178,13 @@ window.LineReader = (function(){
       }
       if(n.k==='If'||n.k==='While'){
         const yes=parent?undefined:read(n.t);
-        return [n.k==='While'?'Keep repeating the steps below while this is true.':line.startsWith('elif')?'Ask this question if the earlier checks failed.':'Decide whether to do the indented steps below.',reason(n.t),
-          typeof yes==='boolean'?(yes?'Here the answer is yes, so the steps below run.':'Here the answer is no, so the indented steps are skipped.'):'The colon marks the end of the question. The spaces at the start of the next line show which action depends on it.'];
+        return [n.k==='While'?'Keep repeating the steps below while this is true.':line.startsWith('elif')?'Ask this question if the earlier checks failed.':'Check whether Python should run the steps below.',reason(n.t),
+          typeof yes==='boolean'?(yes?'Here the answer is yes, so the steps below run.':'Here the answer is no, so the indented steps are skipped.'):'A colon ends the question. The steps below it start farther to the right. Python runs them only for a yes answer.'];
       }
-      if(n.k==='Def')return ['Teach Python an action named '+fmt(n.name)+'.',n.ps.length?'The names in parentheses, '+n.ps.map(fmt).join(', ')+', stand for the values you’ll supply each time you use the action.':'Empty parentheses mean this action needs no inputs.', 'The colon begins the instructions. They wait until someone calls '+fmt(n.name)+'.'];
+      if(n.k==='Def')return ['Create a function called '+fmt(n.name)+'.',n.ps.length?'The names inside the round brackets tell you what this function needs. When you run it, Python gives '+n.ps.map(fmt).join(', ')+' the values you provide.':'Empty parentheses mean this action needs no inputs.', 'The colon introduces the steps. Python saves them now and runs them when you use '+fmt(n.name)+'.'];
       if(n.k==='Return'){
         if(m.id==='6'&&src===m.starter)return ['Tell the game that every door passes.','`True` means yes. This starting line sends back yes without checking the lock or the camera. That is why it accepts even an unsafe door.','Replace this line with a decision. Ask whether the door is the fire exit first.'];
-        return ['Finish this call and send the answer back.',v?reason(v):'With no value here, Python sends back `None`.', '`return` gives the answer to the code that asked for it. Use `print` if you also want to show it on screen.'];
+        return ['Finish the function and send back its answer.',v?reason(v):'With no value here, Python sends back `None`.', '`return` gives the answer to the code that asked for it. Use `print` if you also want to show it on screen.'];
       }
       if(n.k==='Expr'&&v.k==='Call'){
         const f=v.f.n, arg=v.a[0], name=fmt(f||'this action');
@@ -204,11 +204,11 @@ window.LineReader = (function(){
         if(f&&m.tools&&Object.hasOwn(m.tools,f)){
           const input=read(arg);
           const what=input!==undefined&&['lock','unlock','connect'].includes(f)?({unlock:'Open the door named ',lock:'Lock the door named ',connect:'Connect to the server named '})[f]+label(input)+'.':m.tools[f].doc;
-          return [what,'The game supplies '+name+'. '+(arg?reason(arg):'The empty parentheses tell it to act now without any extra information.'),scope||'The parentheses run the action. Writing its name alone would leave it waiting.'];
+          return [what,'Hexward gives you an action called '+name+'. '+(arg?reason(arg):'The empty parentheses tell it to act now without any extra information.'),scope||'The round brackets run the action. If you leave them off, nothing happens.'];
         }
         return ['Run '+name+' with the values inside the parentheses.',reason(v),scope];
       }
-      if(n.k==='Expr')return ['Work out this expression.',reason(v),scope||'In a program, use `print` to make the result visible.'];
+      if(n.k==='Expr')return ['Work out the result of this line.',reason(v),scope||'To see the answer on screen, put this calculation inside `print( )`.'];
       return fallback();
     }
     return (i,notes)=>{

@@ -19,16 +19,16 @@ window.Practice = function (A) {
       } else if (ta && Py.clean(ta.value).trim()!==c.code.trim() && first.out.length && r.out.length) {
         const same=first.out.join('\n')===r.out.join('\n');
         if(!same)bits.unshift(el('p',{class:'cap'},'Original output'),el('pre',{class:'cmd'},short(first.out.join('\n'),700)),el('p',{class:'cap'},'Your output'));
-        bits.push(el('p',{class:'cap'},same?'Same printed result. Which part could you change to get a different answer?':'What did you change? Can you explain why the result changed?'));
+        bits.push(el('p',{class:'cap'},same?'The output stayed the same. What could you change to get a different result?':'Compare the two results. Which edit made the difference?'));
       } else if (c.afterRun && (!ta||Py.clean(ta.value).trim()===c.code.trim())) {
         const note=el('p',{class:'lp-why'});
         note.innerHTML=A.mark(c.afterRun);
         bits.push(note);
       }
-      if (!bits.length) bits.push(el('p', { class: 'cap' }, 'The example finished without printing a result.'));
+      if (!bits.length) bits.push(el('p', { class: 'cap' }, 'The code ran without displaying a message. Use print() to show a value.'));
       out.replaceChildren(...bits); out.scrollIntoView({ block: 'nearest' });
     }
-    pre.after(el('p', { class: 'cap' }, 'Run tries these lines. Edit changes this example only.'), el('div', { class: 'row' }, run, edit), out);
+    pre.after(el('p', { class: 'cap' }, 'Try the code with Run. You can edit this example without changing your mission.'), el('div', { class: 'row' }, run, edit), out);
   }
 
   /* cut a solution into at most `max` blocks, keeping short neighbours together */
@@ -42,7 +42,7 @@ window.Practice = function (A) {
   function check(m, order) { const want = cut(m.solution, 9), src = order.join('\n'); if (order.length === want.length && SEEDS.every(s => Eng.headless(m, s, src).pass)) return { ok: true, at: -1, src }; const at = order.findIndex((b, i) => b !== want[i]); return { ok: false, at, src }; }
 
   function blocks(box, m, use) {
-    const want = cut(m.solution, 9), pool = new Eng.World(m.id.charCodeAt(0) * 31 + m.solution.length).shuffle(want.map((t, k) => ({ t, k }))); let prog = [], sel = -1, bad = -1, note = 'Tap a block below to add it. Tap a block in your program to move or remove it. Then tap Check order.', won = null;
+    const want = cut(m.solution, 9), pool = new Eng.World(m.id.charCodeAt(0) * 31 + m.solution.length).shuffle(want.map((t, k) => ({ t, k }))); let prog = [], sel = -1, bad = -1, note = 'Tap the lines below in the order you want them to run. Tap a line you added to move or remove it. When you’re ready, tap Check order.', won = null;
     const code = t => { const p = el('pre', {}); p.innerHTML = paint(t, m); return p; };
     function draw() {
       const left = pool.filter(p => !prog.includes(p)); box.replaceChildren(...[
@@ -56,7 +56,7 @@ window.Practice = function (A) {
     const move = (i, d) => { beep('tap'); const p = prog.splice(i, 1)[0]; prog.splice(i + d, 0, p); sel = i + d; bad = -1; won = null; draw(); };
     function test() {
       sel = -1; if (prog.length < want.length) { const r = prog.findIndex((p, i) => p.t !== want[i]); bad = r; note = r < 0 ? `This matches one solution so far. Blocks left to add: ${want.length - prog.length}.` : r ? `Block ${r+1} differs from the example solution. You can move it or finish your own order and test it.` : 'Check block 1. Tap it to move it down or remove it.'; beep(r < 0 ? 'tool' : 'bad'); return draw(); }
-      const r = check(m, prog.map(p => p.t)); if (r.ok) { won = r.src; bad = -1; note = 'The order works. Tap Use this code to replace the editor text, then tap Run to finish the task.'; beep('good'); } else { bad = r.at; note = r.at > 0 ? `Check block ${r.at+1}. Tap it to move it up or down.` : 'Check block 1. Tap it to move it down or remove it.'; beep('bad'); } draw();
+      const r = check(m, prog.map(p => p.t)); if (r.ok) { won = r.src; bad = -1; note = 'The steps are in the right order. Tap Use this code to replace your draft, then tap Run.'; beep('good'); } else { bad = r.at; note = r.at > 0 ? `Check block ${r.at+1}. Tap it to move it up or down.` : 'Check block 1. Tap it to move it down or remove it.'; beep('bad'); } draw();
     }
     draw();
   }

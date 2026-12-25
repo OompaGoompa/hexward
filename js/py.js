@@ -76,7 +76,7 @@
         if (src[i] === '#') { while (i < n && src[i] !== '\n') i++; continue; }
         if (w > stack[stack.length - 1]) { stack.push(w); push('in'); }
         while (w < stack[stack.length - 1]) { stack.pop(); push('de'); }
-        if (w !== stack[stack.length - 1]) throw new PyErr('IndentationError', 'this line does not line up with any block above it', line, 'Match the spaces of the lines around it. Each level is 4 spaces.');
+        if (w !== stack[stack.length - 1]) throw new PyErr('IndentationError', 'the spaces at the start of this line don’t match the steps above', line, 'Line up steps that belong together. For a step inside a loop or a test, use four more spaces.');
         bol = false;
       }
       const c = src[i];
@@ -95,7 +95,7 @@
       if ((m = /^([fFrRbB]?)("""|'''|"|')/.exec(src.slice(i, i + 5)))) {
         const pre = m[1].toLowerCase(), q = m[2], l0 = line; let j = i + m[0].length, s = '';
         for (;;) {
-          if (j >= n || (q.length === 1 && src[j] === '\n')) throw new PyErr('SyntaxError', 'this text is missing its closing quote', l0, `Text starts and ends with the same quote mark: ${q}like this${q}`);
+          if (j >= n || (q.length === 1 && src[j] === '\n')) throw new PyErr('SyntaxError', 'this text is missing its closing quote', l0, `Add ${q} at the end of the text to match the opening quote.`);
           if (src.startsWith(q, j)) { j += q.length; break; }
           if (src[j] === '\\' && pre !== 'r') {
             const e = src[j + 1]; const map = { n: '\n', t: '\t', '\\': '\\', "'": "'", '"': '"', '0': '\0', r: '\r' };
@@ -121,7 +121,7 @@
       }
       push('op', op); i += op.length;
     }
-    if (br.length) throw new PyErr('SyntaxError', `the ${br[0].op} on this line is never closed`, br[0].line, 'Every opening bracket needs a closing one.');
+    if (br.length) throw new PyErr('SyntaxError', `this line has an opening ${br[0].op} without a matching closing bracket`, br[0].line, `Add ${({'(':')','[':']','{':'}'})[br[0].op]} after the last item that belongs inside the brackets.`);
     push('nl'); while (stack.length > 1) { stack.pop(); push('de'); }
     push('end'); return out;
   }
@@ -134,17 +134,17 @@
     eat(v) { if (this.is(v)) { this.p++; return true; } return false; }
     err(msg, tip, line) { throw new PyErr('SyntaxError', msg, line || this.c.line, tip); }
     need(v, msg, tip) { if (!this.eat(v)) this.err(msg || `expected ${v} here`, tip); }
-    program() { const b = []; while (this.c.t !== 'end') { if (this.c.t === 'nl') { this.p++; continue; } if (this.c.t === 'in') throw new PyErr('IndentationError', 'this line is indented but nothing above it opened a block', this.c.line, 'Remove the spaces at the start of the line.'); this.stmt(b); } return b; }
+    program() { const b = []; while (this.c.t !== 'end') { if (this.c.t === 'nl') { this.p++; continue; } if (this.c.t === 'in') throw new PyErr('IndentationError', 'this line starts too far to the right', this.c.line, 'Remove the spaces at the start of the line.'); this.stmt(b); } return b; }
     block(what) {
       const line = this.k[this.p - 1] ? this.k[this.p - 1].line : this.c.line;
       if (!this.eat(':')) {
-        if (this.is('=')) this.err('a single = stores a value, it does not compare', 'Use == to ask "are these equal?"');
+        if (this.is('=')) this.err('a single = saves a value', 'Use two equals signs (==) to check whether the values match.');
         this.err(`the ${what} line needs a colon at the end`, 'Add : to the end of the line.', line);
       }
       const b = [];
       if (this.c.t !== 'nl') { this.simpleLine(b); return b; }
       this.p++;
-      if (this.c.t !== 'in') throw new PyErr('IndentationError', `the code inside this ${what} needs to be indented`, line, 'Put 4 spaces in front of the lines that belong to it. The TAB key does it for you.');
+      if (this.c.t !== 'in') throw new PyErr('IndentationError', `Python needs a step below this ${what} line`, line, 'Start the next step four spaces farther to the right. That tells Python which steps belong together.');
       this.p++;
       while (this.c.t !== 'de' && this.c.t !== 'end') { if (this.c.t === 'nl') { this.p++; continue; } if (this.c.t === 'in') throw new PyErr('IndentationError', 'this line has too many spaces in front of it', this.c.line); this.stmt(b); }
       if (this.c.t === 'de') this.p++;
@@ -154,8 +154,8 @@
       do { if (this.c.t === 'nl') break; b.push(this.simple()); } while (this.eat(';'));
       if (this.c.t === 'end') return;
       if (this.c.t !== 'nl') {
-        if (this.is(':')) this.err('there is a : here that Python did not expect');
-        this.err(`Python did not expect "${this.c.v}" here`, 'Check for a missing comma, quote or bracket just before it.');
+        if (this.is(':')) this.err('Python didn’t expect a colon here');
+        this.err(`Python did not expect "${this.c.v}" here`, 'Look just before this part of the line. Is a comma, quote or bracket missing?');
       }
       this.p++;
     }
@@ -164,7 +164,7 @@
       if (c.t === 'kw') {
         if (NOPE.has(c.v)) this.err(`"${c.v}" is real Python, but this training console does not support it`);
         if (c.v === 'if') { this.p++; b.push(this.ifRest(line)); return; }
-        if (c.v === 'elif' || c.v === 'else') this.err(`this ${c.v} has no if above it at the same level`, 'Line it up with its if.');
+        if (c.v === 'elif' || c.v === 'else') this.err(`Python can’t find a matching if for this ${c.v}`, 'Start this line directly under the matching if.');
         if (c.v === 'while') { this.p++; const t = this.expr(); b.push({ k: 'While', line, t, b: this.block('while') }); return; }
         if (c.v === 'for') {
           this.p++; const tg = this.target(); this.need('in', 'a for loop needs the word in', 'for item in items:');
@@ -188,7 +188,7 @@
     params(end) {
       const ps = [], ds = [];
       while (!this.is(end)) {
-        if (this.c.t !== 'name') this.err('expected a parameter name here'); ps.push(this.c.v); this.p++;
+        if (this.c.t !== 'name') this.err('give this input a name'); ps.push(this.c.v); this.p++;
         if (end === ')' && this.eat(':')) this.expr();
         ds.push(this.eat('=') ? this.expr() : null); if (!this.eat(',')) break;
       } return [ps, ds];
@@ -278,7 +278,7 @@
             else { let v = this.expr(); if (this.is('for')) v = this.comp('List', v, null, line); a.push(v); }
             if (!this.eat(',')) break;
           }
-          this.need(')', 'expected a comma or ) here', 'Separate the values in a call with commas.');
+          this.need(')', 'expected a comma or ) here', 'Use a comma between values. After the last value, close the brackets with ).');
           e = { k: 'Call', f: e, a, kw, line };
         } else if (this.eat('[')) {
           let a = null, b = null, s = null, slice = false;
@@ -329,7 +329,7 @@
         const a = [f]; while (this.eat(',')) { if (this.is('}')) break; a.push(this.expr()); } this.need('}'); return { k: 'Set', a, line };
       }
       if (c.t === 'nl' || c.t === 'end') this.err('this line stops too early', 'Something is missing at the end.');
-      if (c.v === '=') this.err('a single = stores a value, it does not compare', 'Use == to ask "are these equal?"');
+      if (c.v === '=') this.err('a single = saves a value', 'Use two equals signs (==) to check whether the values match.');
       this.err(`Python did not expect "${c.v}" here`);
     }
   }

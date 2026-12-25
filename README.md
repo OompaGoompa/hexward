@@ -1,6 +1,8 @@
 # Hexward
 
-[**Project roadmap**](ROADMAP.md) · Shipped through 4.2.8.
+[**Project roadmap**](ROADMAP.md) · Shipped through 4.2.9.
+
+**4.2.9 · Clearer instructions** revises Boot Camp, practice questions and help for common mistakes. In **Explain code → Spaces**, compare `door = "office"` with `door="office"`. Both give the door the same name. Put a space just before the closing quote and the name changes. A dot marks the space in the guide so you can see it. You never type the dot. Check your version in **Record → Settings**.
 
 **4.2.8 · Explain code** opens with a walkthrough of the highlighted line. Tap another line or use **Next** to follow the program. Read what the line does, why it’s written that way and what changes as a result. **Whole line** brings that explanation back after you explore a symbol.
 
