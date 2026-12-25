@@ -76,7 +76,7 @@ window.FirstShiftUI = function(A, go, job) {
       num=3;
       body=`<h2>Pip unlocked!</h2>
         <canvas class="first-duo" width="128" height="60" role="img" aria-label="Preview of you and Pip above Port Meridian"></canvas>
-        <p><b>Names</b> is your first coding lesson. Tap <b>Next</b> to read each example, then <b>Start</b> to see your task. Edit the code to open all three doors.</p>
+        <p>In <b>Names</b>, you’ll teach Pip to open three doors. Choose <b>Try it with Pip</b> for a first example. You can guess, see what happens and try again for free.</p>
         <p>Earn the <b>Pulse jacket</b> at one contract and <b>Afterglow</b> at three. Equip them from your portrait at HQ.</p>
         <button class="btn" data-first="equip">Equip Pip &amp; open Names</button>
         <button class="btn alt" data-first="finish">Keep my look · HQ</button>`;

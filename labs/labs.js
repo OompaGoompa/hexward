@@ -12,7 +12,7 @@
 
   lab({
     id: 'R1', name: 'First shell', side: 'Basics', pay: 80, client: 'Your own office', sprite: 'pc',
-    story: 'Find the four-digit code for your office safe. Use the terminal to explore folders and read files. Type each command in the field at the bottom, then tap **Run**.',
+    story: 'Find the four digits that open your office safe. A terminal is a place to type instructions called commands. Start with `pwd` to ask which folder you are in. Type it at the bottom and tap **Run**.',
     scope: 'Use only the simulated office computer in this lab.', cmds: ['pwd', 'ls', 'cd', 'cat', 'man', 'help', 'submit'],
     setup: w => {
       const net = new Net(), code = String(w.int(1000, 9999)), dir = w.pick(['notes', 'desk', 'papers']), h = me(net, 1, {
@@ -21,9 +21,9 @@
       }); return { net, host: h, user: 'hex', v: { code, dir } };
     },
     steps: [
-      { t: 'Type pwd and tap Run to see your current folder.', tip: 'A directory is a folder. `pwd` means “print working directory”.', cmd: () => 'pwd', ok: s => s.ran('pwd'), say: 'The result is the path to your home folder. This is where you start.' },
-      { t: 'List the files here.', tip: 'Type `ls` with a lowercase L, then tap Run.', cmd: () => 'ls', ok: s => s.ran('ls'), say: 'Look for README.txt in the list. You can tap a highlighted name to insert it.' },
-      { t: 'Read README.txt.', tip: 'Type `cat README.txt`. Leave a space after `cat` and match the capital letters.', cmd: () => 'cat README.txt', ok: s => s.ran('cat', a => /README/.test(a)), say: 'Linux cares about capitals: README.txt and readme.txt are two different files.' },
+      { t: 'Type pwd and tap Run to see your current folder.', tip: 'A directory is a folder. `pwd` means “print working directory”.', cmd: () => 'pwd', ok: s => s.ran('pwd'), say: 'This is your starting folder. The line of text gives its location, called a path. Each slash separates one folder name from the next.' },
+      { t: 'Type ls to see what’s in this folder.', tip: 'Type `ls` with a lowercase L, then tap Run.', cmd: () => 'ls', ok: s => s.ran('ls'), say: 'You can see file names now. To read one, type `cat`, a space and its name. Try that with README.txt.' },
+      { t: 'Read README.txt.', tip: 'Type `cat README.txt`. Leave a space after `cat` and match the capital letters.', cmd: () => 'cat README.txt', ok: s => s.ran('cat', a => /README/.test(a)), say: 'The space tells the terminal where the command ends and the file name begins. Find the folder mentioned in the note. Use `cd` to move into it.' },
       { t: 'Open the folder named in README.txt.', tip: 'Type `cd`, a space and the folder name from the note. Then tap Run.', cmd: v => 'cd ' + v.dir, ok: (s, v) => s.s.cwd.endsWith('/' + v.dir) || s.saw(v.code), say: 'Check the text beside the input field. It now shows your new folder.' },
       { t: 'List everything here, including hidden files.', tip: 'Type `ls -a`. The `-a` option includes names that begin with a dot.', cmd: () => 'ls -a', ok: s => s.ran('ls', (a, out) => out.includes('.safe-code')), say: 'Look for .safe-code in the list. The dot hides it from a normal listing, but it does not prevent anyone from reading it.' },
       { t: 'Read the hidden file, then submit the code.', tip: 'Run `cat .safe-code`. Then type `submit`, a space and the four digits you found. Tap Run again.', cmd: v => `cat .safe-code && submit ${v.code}`, ok: (s, v) => said(s, v.code), say: 'The safe clicks open.' }],

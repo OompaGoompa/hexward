@@ -165,6 +165,10 @@ window.PYTHON = [
    and is not connected with, or approved by, any of them. */
 window.SOURCES = [
   ['Python language reference', 'When spaces separate words and how indentation works.', 'https://docs.python.org/3/reference/lexical_analysis.html'],
+  ['Learning to program · PRIMM', 'Why Pip starts with working code and lets you change one part.', 'https://computingeducationresearch.org/projects/primm/'],
+  ['Learning and memory · IES', 'Why the game pairs examples with practice and asks you to explain your reasoning.', 'https://ies.ed.gov/ncee/wwc/PracticeGuide/1'],
+  ['Remembering after a delay', 'Research on spacing out memory practice.', 'https://eric.ed.gov/?id=EJ1310148'],
+  ['Applying a skill in a different setting', 'Research on using earlier learning to solve unfamiliar problems.', 'https://pubmed.ncbi.nlm.nih.gov/29733621/'],
   ['PEP 8', 'Where Python programmers put spaces for readability.', 'https://peps.python.org/pep-0008/'],
   ['CIS Control 1', 'Free Roam asset tracking and reconciliation.', 'https://www.cisecurity.org/controls/inventory-and-control-of-enterprise-assets'],
   ['CIS Control 6', 'Crosscurrent role changes and access checks.', 'https://www.cisecurity.org/controls/access-control-management'],

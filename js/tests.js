@@ -60,6 +60,39 @@
   { const no = MISSIONS.flatMap(m => m.learn.map((c, i) => [m, c, i])).filter(([m, c]) => c.pre && (r => r.error || !r.show)(Eng.example(m, c))); say(!no.length, 'every lesson example with sample data runs and shows a result', no.map(([m, , i]) => m.id + ' card ' + i).join(', ')); }
   const drills = MISSIONS.filter(m => m.ch === 8);
   {
+    const L=Learning, guides=new Set(MISSIONS.map(L.guide));
+    say(guides.size===17&&!guides.has(undefined),'Each drill and each later chapter has a guided example');
+    for(const g of guides){
+      const a=L.run(g), b=L.run(g,g.swap), wrong=L.run(g,g.wrong);
+      const expectedWrong=g===L.guide(drills[0])?'vault':g===L.guide({ch:3})?'save':a.output;
+      say(a.output && a.output!==g.other && b.output!==a.output && wrong.output===expectedWrong && b.output!==wrong.output && b.output,
+        'A runnable change with observable feedback for '+g.title);
+    }
+    const expected=[['Balcony','team','Lake'],['42','20','Bay 3'],['belt','full','full'],['3','1','blue'],['False','2','True'],['silver','False','4']];
+    for(const m of drills){
+      const w=new Eng.World(7);m.setup(w);
+      say(m.learn.filter(c=>c.code).every(c=>c.afterRun) && L.nextStep(m.id,w).length>40,'Drill feedback '+m.id);
+      for(const [i,answer] of expected[+m.id-1].entries()){
+        const q=L.question(m,i);
+        say(q.answer===answer&&q.why&&q.q,'Recall example '+m.id+' / '+(i+1)+' matches the explanation',q.answer);
+      }
+    }
+    say(MISSIONS.every(m=>[0,1,2,3].every(i=>{const q=L.question(m,i);return q.why&&q.q&&(q.answer||q.a[q.c]);})),'Reviews cover every mission');
+    const day=86400000, now=Date.UTC(2026,0,12), done={'1':{a:true,when:'2026-01-10'},'2':{a:true,when:'2026-01-12'},A:{a:false}};
+    const g={done,memory:L.normalize(undefined,done,now)};
+    say(!g.memory.A&&L.queue(g,now).map(m=>m.id).join()==='1','Migrate old saves and schedule completed lessons only');
+    say(!L.schedule(g,'2',true,now)&&g.memory['2'].turn===0,'Practice before a review is due cannot skip it');
+    L.schedule(g,'1',false,now);
+    say(!L.queue(g,now+599999).length&&L.queue(g,now+600000)[0].id==='1'&&g.memory['1'].turn===0,'Missed question returns after ten minutes');
+    g.memory=L.normalize(JSON.parse(JSON.stringify(g.memory)),done,now);
+    let t=now+600000;
+    for(const interval of [1,3,7,14,30,30]){
+      say(L.schedule(g,'1',true,t)&&g.memory['1'].due===t+interval*day,'Review delay '+interval+' days');
+      t+=interval*day;
+    }
+    say(L.normalize({1:{due:-1,turn:NaN,level:400,retry:'yes'}},done,now)['1'].level===0,'Invalid review data cannot advance the schedule');
+  }
+  {
     const C=CodeGuide, notes=(src,i)=>new Map(C.explain(src,i));
     say(notes('print(7 + 1)').has('( ) Call') && notes('print (7+1)').get('Spaces').includes('7+1'), 'Call spacing and optional spaces around addition');
     say(notes('print("7 " + "1")').get('Spaces').includes('inside quotes'), 'Literal spaces are part of a string');

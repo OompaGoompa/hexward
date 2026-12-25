@@ -1,6 +1,16 @@
 # Hexward
 
-[**Project roadmap**](ROADMAP.md) · Shipped through 4.2.4.
+[**Project roadmap**](ROADMAP.md) · Shipped through 4.2.6.
+
+**4.2.6 · Try it with Pip** starts with a working example. Open **Jobs → 1 → Learn → Try it with Pip**. Predict what the code will show, see why, then change one piece. On the next cards, **Run** shows the result and **Edit** lets you experiment. **Do** opens the independent task. Pip’s walkthrough is optional and never spends a hint.
+
+**Memory practice** revisits completed missions. Return to HQ when a review is due or open **Manual → Memory practice** to practise early. In Boot Camp, type the result of a fresh example. In later missions, try answering from memory before revealing the choices. Reviews come in groups of up to three. You can close a group at any time. Wrong answers cost no stars or credits.
+
+The first review is due one day after a mission. Correct reviews extend the gap to 3, 7, 14 and then 30 days. A miss or **Show me how** brings that question back in 10 minutes. The next correct answer restarts the one-day gap. Early practice leaves the schedule alone. These intervals are game design choices. The schedule stays in the local save.
+
+The lesson design draws on [PRIMM](https://computingeducationresearch.org/projects/primm/), [IES guidance on examples, recall and explanation](https://ies.ed.gov/ncee/wwc/PracticeGuide/1), [research on spacing reviews](https://eric.ed.gov/?id=EJ1310148) and [applying learning to new situations](https://pubmed.ncbi.nlm.nih.gov/29733621/).
+
+**4.2.5** hides scrollbars while keeping swipe navigation and scrolling available.
 
 **4.2.4 · Read the code** adds **Explain code** and **Why spaces?** to Python examples. In **Jobs → 2**, try changing `print(7 + 1)` to `print(7+1)`. Run it again. Now put a space after the 7 inside `"7"` in the second line. Can you predict which output changes?
 

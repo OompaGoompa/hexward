@@ -13,9 +13,22 @@ window.Practice = function (A) {
       const r = Eng.example(m, c, ta ? Py.clean(ta.value) : undefined), bits = [];
       if (r.out.length) bits.push(el('pre', { class: 'cmd' }, short(r.out.join('\n'), 700))); r.says.slice(0, 4).forEach(s => bits.push(el('p', { class: 'cap' }, `${s.who ? s.who + ' says: ' : ''}${s.text}`)));
       if (r.vars.length && (!r.out.length || ta)) bits.push(el('div', { class: 'vars' }, r.vars.slice(0, 5).map(v => el('span', {}, el('b', {}, v.n), ' = ' + short(v.v, 60)))));
-      if (r.error) bits.push(el('p', { style: 'color:var(--coral)' }, `${r.error.line ? 'Line ' + r.error.line + ': ' : ''}${r.error.message}.${r.error.tip ? ' ' + r.error.tip : ''}`)); if (!bits.length) bits.push(el('p', { class: 'cap' }, 'The example finished without printing a result.')); out.replaceChildren(...bits); out.scrollIntoView({ block: 'nearest' });
+      if (r.error) {
+        bits.push(el('p', { style: 'color:var(--coral)' }, `${r.error.line ? 'Line ' + r.error.line + ': ' : ''}${r.error.message}.${r.error.tip ? ' ' + r.error.tip : ''}`));
+        if(ta)bits.push(el('button',{type:'button',class:'cg-link',onclick:()=>A.coach.open(ta.value,m,(r.error.line||1)-1)},'Help with this line'));
+      } else if (ta && Py.clean(ta.value).trim()!==c.code.trim() && first.out.length && r.out.length) {
+        const same=first.out.join('\n')===r.out.join('\n');
+        if(!same)bits.unshift(el('p',{class:'cap'},'Original output'),el('pre',{class:'cmd'},short(first.out.join('\n'),700)),el('p',{class:'cap'},'Your output'));
+        bits.push(el('p',{class:'cap'},same?'Same printed result. Which part could you change to get a different answer?':'What did you change? Can you explain why the result changed?'));
+      } else if (c.afterRun && (!ta||Py.clean(ta.value).trim()===c.code.trim())) {
+        const note=el('p',{class:'lp-why'});
+        note.innerHTML=A.mark(c.afterRun);
+        bits.push(note);
+      }
+      if (!bits.length) bits.push(el('p', { class: 'cap' }, 'The example finished without printing a result.'));
+      out.replaceChildren(...bits); out.scrollIntoView({ block: 'nearest' });
     }
-    pre.after(el('p', { class: 'cap' }, 'Tap Run to try this example. Edits here only affect this card.'), el('div', { class: 'row' }, run, edit), out);
+    pre.after(el('p', { class: 'cap' }, 'Run tries these lines. Edit changes this example only.'), el('div', { class: 'row' }, run, edit), out);
   }
 
   /* cut a solution into at most `max` blocks, keeping short neighbours together */

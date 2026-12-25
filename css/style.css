@@ -1004,3 +1004,38 @@ pre.code.given { border-left-color: var(--line); padding-top: 8px; padding-botto
   .cg-choices button { padding:6px 3px; }
   .cg-sheet .cg-top h2 { font-size:18px; }
 }
+
+/* Pip: one decision at a time, even with a phone keyboard open. */
+.lp-start { display:grid; gap:5px; min-height:54px; text-align:left; padding:11px 14px; border-left:4px solid var(--mint); background:#0b2536; color:#96ffe2; }
+.lp-start span { font-weight:bold; font-size:16px; }
+.lp-start small { color:#c5dbec; font-size:13px; }
+.lp-start.lp-review { border-color:var(--yolk); color:var(--yolk); }
+.lp-start:active,.lp-options button:active { background:var(--line); }
+.sheet.lp-sheet { background:#102940; border-color:var(--mint); max-height:96%; gap:14px; }
+.lp-sheet > * { flex:none; min-width:0; }
+.lp-line { display:flex; justify-content:space-between; align-items:center; }
+.lp-line b,.lp-note b { color:#94fadc; }
+.lp-progress { height:5px; background:linear-gradient(to right,var(--mint) calc(100% * var(--step) / 3),#345670 0); }
+.lp-sheet h2 { color:var(--yolk); font-size:20px; line-height:1.25; outline:0; }
+.lp-sheet .code,.lp-sheet pre { white-space:pre-wrap; overflow-wrap:anywhere; margin:0; max-height:unset; line-height:1.5; }
+.lp-sheet mark { background:var(--yolk); color:var(--ink); }
+.lp-options { display:flex; gap:8px; align-items:stretch; }
+.lp-options button { flex:1; min-width:0; min-height:48px; border:1px solid #74acd0; padding:8px 4px; background:#153956; color:#fff; white-space:pre-wrap; overflow-wrap:anywhere; }
+.lp-options button:disabled { opacity:.5; }
+.lp-stack { flex-direction:column; }
+.lp-stack button { text-align:left; padding:10px; }
+.lp-result { padding:10px 14px; background:#0a2132; border-left:4px solid var(--mint); }
+.lp-result small { color:var(--mint); }
+.lp-result pre { color:white; font-weight:bold; }
+.lp-note,.lp-input { display:grid; gap:12px; }
+.lp-note:empty { display:none; }
+.lp-input input { margin-top:5px; width:100%; font-size:16px; }
+.lp-sheet .chip { min-height:44px; }
+.lp-sheet .btn { white-space:normal; }
+.lp-sheet p { overflow-wrap:anywhere; }
+.card:has(.lp-start) canvas { max-height:25vh; object-fit:contain; }
+@media(max-width:380px) {
+  .lp-sheet .code,.lp-sheet .lp-options button { font-size:13px; }
+  .lp-sheet .btn { font-size:15px; padding-inline:6px; }
+  .sheet.lp-sheet { padding:12px; gap:10px; }
+}
