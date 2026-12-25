@@ -268,37 +268,56 @@ window.CodeGuide = (function () {
   }
   function ui(A) {
     const {app,esc,mark,$}=A;
-    function open(src,m={},index=0) {
+    function open(src,m={},index,context={}) {
       src=Py.clean(src);
-      const lines=src.split('\n');
-      let at=Math.max(0,Math.min(index,lines.length-1)), visible=false, followSpaces=false;
+      const lines=src.split('\n'), read=LineReader.create(src,m,context);
+      const first=lines.findIndex(l=>l.trim()&&!l.trim().startsWith('#'));
+      let at=Math.max(0,Math.min(index??first,lines.length-1)), visible=false, followSpaces=false;
       const sheet=A.sheet('cg-sheet',`<div class="cg-top"><h2>Read the code</h2><button class="chip" data-x>Close</button></div>
-        <div class="cg-lines"><button class="chip" aria-label="Previous line">←</button><b></b><button class="chip" aria-label="Next line">→</button></div>
-        <pre class="code" tabindex="0"></pre><button class="cg-space"></button>
-        <div class="cg-parts"></div><div class="cg-answer" aria-live="polite"></div>`);
+        <div class="cg-lines"><button class="chip" aria-label="Previous line">← Back</button><b></b><button class="chip" aria-label="Next line">Next →</button></div>
+        <div class="cg-source" aria-label="Choose a line"></div>
+        <div class="cg-answer" aria-live="polite"></div>
+        <div class="cg-detail"><b>Explore this line</b><button class="cg-space"></button></div>
+        <div class="cg-parts"></div>`);
       const prev=$('.cg-lines button',sheet), next=$('.cg-lines button:last-child',sheet);
-      const spaces=$('.cg-space',sheet), pre=$('pre',sheet), box=$('.cg-parts',sheet);
+      const spaces=$('.cg-space',sheet), source=$('.cg-source',sheet), box=$('.cg-parts',sheet), answer=$('.cg-answer',sheet);
       function drawCode(){
-        pre.textContent=visible?lines[at].replace(/ /g,'·').replace(/\t/g,'→   '):lines[at]||' ';
-        spaces.textContent=visible?'Hide marks · Each dot marks a space':'Show spaces';
+        const start=Math.max(0,Math.min(at-1,lines.length-3));
+        const rows=lines.slice(start,start+3).map((text,i)=>{
+          const n=i+start, display=visible?text.replace(/ /g,'·').replace(/\t/g,'→   '):text;
+          const b=el('button',{type:'button','aria-pressed':n===at?'true':'false',onclick:()=>{at=n;draw();}},
+            el('small',{},String(n+1)),el(n===at?'pre':'span',{},display||' '));
+          return b;
+        });
+        source.replaceChildren(...rows);
+        spaces.textContent=visible?'Hide space marks':'Show spaces';
         spaces.setAttribute('aria-pressed',visible);
       }
       function draw(){
         prev.disabled=at===0;next.disabled=at===lines.length-1;
         $('.cg-lines b',sheet).textContent='Line '+(at+1)+' of '+lines.length;
         drawCode();
-        const notes=explain(src,at,m);
+        const notes=explain(src,at,m), summary=read(at,notes);
         const select=(n,manual=false)=>{
-          if(manual)followSpaces=notes[n][0]==='Spaces';
-          [...box.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===n));
-          $('.cg-answer',sheet).innerHTML=mark(notes[n][1]);
+          if(manual)followSpaces=notes[n]?.[0]==='Spaces';
+          [...box.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===n+1));
+          if(n<0){
+            answer.innerHTML=`<p class="cg-lead">${mark(summary[0])}</p>
+              <h3>Why it’s written this way</h3><p>${mark(summary[1])}</p>
+              ${summary[2]?`<p class="cg-effect">${mark(summary[2])}</p>`:''}`;
+          }else{
+            answer.innerHTML=`<h3>${esc(notes[n][0])}</h3><p>${mark(notes[n][1])}</p>`;
+            if(n===notes.findIndex(t=>t[0]==='Spaces')&&visible)
+              answer.insertAdjacentHTML('beforeend','<p class="cap">Each dot in the code marks one space. An arrow marks a tab.</p>');
+          }
+          sheet.scrollTop=0;
         };
-        box.replaceChildren(...notes.map(([key],i)=>el('button',{type:'button',onclick:()=>select(i,true)},key)));
-        select(followSpaces && notes[notes.length-1][0]==='Spaces'?notes.length-1:0);sheet.scrollTop=0;
+        box.replaceChildren(...['Whole line',...notes.map(t=>t[0])].map((key,i)=>el('button',{type:'button',onclick:()=>select(i-1,true)},key)));
+        select(followSpaces?notes.findIndex(t=>t[0]==='Spaces'):-1);
       }
       prev.onclick=()=>{if(at>0){at--;draw();}};
       next.onclick=()=>{if(at<lines.length-1){at++;draw();}};
-      spaces.onclick=()=>{visible=!visible;drawCode();};
+      spaces.onclick=()=>{visible=!visible;followSpaces=true;draw();};
       draw();
     }
     function trial(i) {
@@ -328,12 +347,9 @@ window.CodeGuide = (function () {
     function lesson(card,m,c) {
       const bar=el('div',{class:'cg-bar'});
       const src=()=>$('.exed',card)?.value??c.code;
-      const read=el('button',{type:'button',onclick:()=>open(src(),m)},'Explain code');
+      const read=el('button',{type:'button',onclick:()=>open(src(),m,undefined,{card:c})},'Explain code');
       const space=el('button',{type:'button',onclick:()=>{
-        const s=src();
-        open(s,m,Math.max(0,s.split('\n').findIndex(l=>l.trim()&&!l.trim().startsWith('#'))));
-        const b=[...app.querySelectorAll('.cg-parts button')].find(x=>x.textContent==='Spaces');
-        if(b)b.click();
+        open(src(),m,undefined,{card:c});
         $('.cg-space').click();
       }},'Why spaces?');
       bar.append(read,space);

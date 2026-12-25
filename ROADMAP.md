@@ -1,6 +1,6 @@
 # Hexward roadmap
 
-**Playable now · [4.2.7 Why spaces?](README.md)** · **Current focus · Playtesting**
+**Playable now · [4.2.8 Explain code](README.md)** · **Current focus · Playtesting**
 
 **The goal for 5.0** is to make Port Meridian feel like one city. A rule you tune below the tram tracks should affect which call wakes your crew. An upgrade you earn should give you a new way to help. When you leave a case, you should be able to explain what happened and reproduce the key finding with a real tool.
 
@@ -9,6 +9,8 @@
 [Getting started](README.md#run-it-on-your-computer) · [Curriculum and sources](CURRICULUM.md) · [Contributing](CONTRIBUTING.md)
 
 ## Playtest 4.2
+
+**Explain code · 4.2.8** starts with the purpose of the highlighted line and connects it to the steps around it. After reading the first drill, can a new player predict what changes when they replace the room name? Can they explain why saving the name leaves the door locked?
 
 **Try it with Pip · 4.2.6** adds short guided experiments and memory practice. Ask a first-time player to explain a decision in their own words. A day later, try the same idea in a different setting without showing the original example. Track which steps still need a hint and whether a missed question makes sense after the explanation.
 

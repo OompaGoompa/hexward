@@ -60,6 +60,39 @@
   { const no = MISSIONS.flatMap(m => m.learn.map((c, i) => [m, c, i])).filter(([m, c]) => c.pre && (r => r.error || !r.show)(Eng.example(m, c))); say(!no.length, 'every lesson example with sample data runs and shows a result', no.map(([m, , i]) => m.id + ' card ' + i).join(', ')); }
   const drills = MISSIONS.filter(m => m.ch === 8);
   {
+    const read=(src,m={},context={})=>{
+      const reader=LineReader.create(src,m,context);
+      return i=>reader(i,CodeGuide.explain(src,i,m)).join(' ');
+    };
+    for(const m of drills){
+      for(const card of m.learn.filter(c=>c.code)){
+        const r=read(card.code,m,{card});
+        say(card.walk?.length===card.code.split('\n').length && card.walk.every((a,i)=>a.length===3 && a.every(Boolean) && r(i)===a.join(' ')), 'Whole-line explanations for '+card.h);
+      }
+    }
+    const number=drills[1].learn[0];
+    const changed=read('print(20 + 5)\nprint("20" + "5")',drills[1],{card:number});
+    say(changed(0).includes('25')&&changed(1).includes('205')&&!changed(0).includes('seven'),'Edited lessons use their own values and operations');
+    const saved=read('door = "lab"\nunlock(door)\ndoor = "vault"\nunlock(door)',drills[0]);
+    say(saved(0).includes('still closed')&&saved(1).includes('lab')&&saved(3).includes('vault')&&!saved(3).includes('lab'),'A later assignment changes which door the explanation refers to');
+    const demo=read('print(str(total + 1))',{}, {card:{pre:'total = 14'}});
+    say(demo(0).includes('15')&&demo(0).includes('text'),'Read supplied values and nested calculations');
+    say(read('print(city, number)',drills[1],{vars:{city:'york',number:23}})(0).includes('york 23'),'Use the current task values');
+    say(read('print(42')(0).includes('matching') && read('print("no')(0).includes('quote'),'Incomplete code starts with a fix');
+    say(read('if enabled:\n    n = 3\nprint(n)')(2).indexOf('You’ll see')<0,'Avoid guessing after a conditional assignment');
+    say(read(drills[5].solution,drills[5])(2).includes('camera rule'),'Explain why the early return skips the camera test');
+    let calls=0;
+    const tool={tools:{unlock:{doc:'Open one door.',fn:()=>calls++}}};
+    const action=read('unlock("studio")',tool);
+    say(action(0).includes('studio')&&calls===0,'Reading a line does not invoke game tools');
+    const bad=[];
+    for(const m of MISSIONS)for(const src of [m.starter,m.solution,...m.learn.flatMap(c=>[c.pre,c.code])].filter(Boolean)){
+      const r=read(src,m,{card:m.learn.find(c=>c.code===src)});
+      src.split('\n').forEach((_,i)=>{if(!r(i)||/undefined|Read this line in context\./.test(r(i)))bad.push(m.id+' '+i);});
+    }
+    say(!bad.length,'Every starter, solution and lesson has a readable explanation',bad.join(', '));
+  }
+  {
     const L=Learning, guides=new Set(MISSIONS.map(L.guide));
     say(guides.size===17&&!guides.has(undefined),'Each drill and each later chapter has a guided example');
     for(const g of guides){

@@ -241,10 +241,10 @@
         <div class="row"><button type="button" class="btn" id="wr">Edit code</button><button type="button" class="btn alt" id="bl">Use blocks</button></div>
         ${Object.keys(m.tools).length || m.defs ? `<h3>${m.defs?.length && !Object.keys(m.tools).length ? 'Function to write' : 'Available tools'}</h3>` : ''}${Object.values(m.tools).map(t => `<div class="tool"><code>${esc(t.sig)}</code><p class="cap">${esc(t.doc)}</p></div>`).join('')}${(m.defs || []).map(d => `<div class="tool d"><code>${esc(d[0])}</code><p class="cap">${esc(d[1])}</p></div>`).join('')}
         ${m.vars ? `<h3>Values already in your code</h3>${m.vars.map(([n, d]) => `<div class="tool v"><code>${esc(n)}</code><p class="cap">${esc(d)}</p><p class="cap" style="overflow-wrap:anywhere">${esc(val(world.vars[n]))}</p></div>`).join('')}` : ''}<h3>Need help?</h3><div id="hints" style="display:grid;gap:10px"></div>`; hints(); pips(world);
-      $('[data-starter]').onclick=()=>coach.open(m.starter,m);
+      $('[data-starter]').onclick=()=>coach.open(m.starter,m,undefined,{vars:world.vars});
       $('#wr').onclick = () => { beep('tap'); pick('code'); ta.focus(); }; $('#bl').onclick = () => { beep('tap'); pick('blocks'); };
     }
-    function hints() { const n = m.hints.length; $('#hints').innerHTML = m.hints.slice(0, shown).map((h, i) => `<div class="hint"><b>${i + 1}.</b> ${mark(h)}</div>`).join('') + (shown > n ? `<pre class="code">${paint(m.solution, m)}</pre>` : '') + (shown <= n ? `<button type="button" class="btn alt" id="hint">${shown < n ? `Show hint ${shown + 1} of ${n}` : 'Show one full solution'}</button>` : '<p class="cap">Compare this solution with your code. Tap Code to edit your version, then tap Run.</p>'); if(shown>n) $('#hints').append(el('button',{type:'button',class:'cg-link',onclick:()=>coach.open(m.solution,m)},'Explain this solution'));
+    function hints() { const n = m.hints.length; $('#hints').innerHTML = m.hints.slice(0, shown).map((h, i) => `<div class="hint"><b>${i + 1}.</b> ${mark(h)}</div>`).join('') + (shown > n ? `<pre class="code">${paint(m.solution, m)}</pre>` : '') + (shown <= n ? `<button type="button" class="btn alt" id="hint">${shown < n ? `Show hint ${shown + 1} of ${n}` : 'Show one full solution'}</button>` : '<p class="cap">Compare this solution with your code. Tap Code to edit your version, then tap Run.</p>'); if(shown>n) $('#hints').append(el('button',{type:'button',class:'cg-link',onclick:()=>coach.open(m.solution,m,undefined,{vars:world.vars})},'Explain this solution'));
       const b = $('#hint'); if (b) b.onclick = () => { shown++; if (!solved(m.id)) { const counted = own('training') ? Math.max(0, shown - 1) : shown; G.hints[m.id] = Math.max(G.hints[m.id] || 0, counted); } save(); hints(); const items = $('#hints'); items.children[shown-1]?.scrollIntoView({block:'nearest'}); }; }
     function pick(t) {
       tab = t;
@@ -258,7 +258,7 @@
     function explainEditor(line) {
       if (running) return;
       const n=line??ta.value.slice(0,ta.selectionStart).split('\n').length-1;
-      ta.blur(); coach.open(ta.value,m,n);
+      ta.blur(); coach.open(ta.value,m,n,{vars:world.vars});
     }
     $('#explain').onclick=()=>explainEditor();
 

@@ -15,7 +15,7 @@ window.Practice = function (A) {
       if (r.vars.length && (!r.out.length || ta)) bits.push(el('div', { class: 'vars' }, r.vars.slice(0, 5).map(v => el('span', {}, el('b', {}, v.n), ' = ' + short(v.v, 60)))));
       if (r.error) {
         bits.push(el('p', { style: 'color:var(--coral)' }, `${r.error.line ? 'Line ' + r.error.line + ': ' : ''}${r.error.message}.${r.error.tip ? ' ' + r.error.tip : ''}`));
-        if(ta)bits.push(el('button',{type:'button',class:'cg-link',onclick:()=>A.coach.open(ta.value,m,(r.error.line||1)-1)},'Help with this line'));
+        if(ta)bits.push(el('button',{type:'button',class:'cg-link',onclick:()=>A.coach.open(ta.value,m,(r.error.line||1)-1,{card:c})},'Help with this line'));
       } else if (ta && Py.clean(ta.value).trim()!==c.code.trim() && first.out.length && r.out.length) {
         const same=first.out.join('\n')===r.out.join('\n');
         if(!same)bits.unshift(el('p',{class:'cap'},'Original output'),el('pre',{class:'cmd'},short(first.out.join('\n'),700)),el('p',{class:'cap'},'Your output'));

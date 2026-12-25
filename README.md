@@ -1,6 +1,10 @@
 # Hexward
 
-[**Project roadmap**](ROADMAP.md) · Shipped through 4.2.7.
+[**Project roadmap**](ROADMAP.md) · Shipped through 4.2.8.
+
+**4.2.8 · Explain code** opens with a walkthrough of the highlighted line. Tap another line or use **Next** to follow the program. Read what the line does, why it’s written that way and what changes as a result. **Whole line** brings that explanation back after you explore a symbol.
+
+Try **Jobs → 1 → Learn**. Find the example that opens two doors. Why does the same `unlock(door)` open a different door the second time? Follow the name stored on the line above each call. All 21 runnable Boot Camp examples have line-by-line explanations. Edits switch to a reader that can follow simple values and calculations. Use **Run** to check the actual result, especially when a loop, a decision or a game action affects the answer.
 
 **4.2.7 · Why spaces?** uses the line you’re reading, including edits. Compare `door = "office"` with `door="office"`, then see why `"office "` is a different name. Select **Spaces** and use the arrows to follow the explanation from one line to the next.
 
