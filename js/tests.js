@@ -58,7 +58,31 @@
   const sorted = TERMS.map(t => t[0].toLowerCase()); say(TERMS.every(t => MISSIONS.some(m => m.id === t[2])) && new Set(sorted).size === sorted.length, 'manual terms point at real contracts, with no doubles');
   /* lesson examples: sample data must make them run */
   { const no = MISSIONS.flatMap(m => m.learn.map((c, i) => [m, c, i])).filter(([m, c]) => c.pre && (r => r.error || !r.show)(Eng.example(m, c))); say(!no.length, 'every lesson example with sample data runs and shows a result', no.map(([m, , i]) => m.id + ' card ' + i).join(', ')); }
-    const drills = MISSIONS.filter(m => m.ch === 8);
+  const drills = MISSIONS.filter(m => m.ch === 8);
+  {
+    const C=CodeGuide, notes=(src,i)=>new Map(C.explain(src,i));
+    say(notes('print(7 + 1)').has('( ) Call') && notes('print (7+1)').get('Spaces').includes('7+1'), 'Call spacing and optional spaces around addition');
+    say(notes('print("7 " + "1")').get('Spaces').includes('inside quotes'), 'Literal spaces are part of a string');
+    say(notes('lock()').has('() Empty') && !notes('return True').has('( ) Call') && !notes('def check(x):').has('( ) Call'), 'Empty call, keyword and definition');
+    say(notes('if (ready):').has('( ) Group') && notes('print(str(7))').has('Nested calls'), 'Grouping and nested calls');
+    say(notes('    if n >= 5:').has('Indent') && notes('if n >= 5:').get('Spaces').includes('>='), 'Indentation and comparison operator');
+    say(notes('a = [1]').has('[ ] List') && notes('a[1:3]').has('Slice') && notes('d["a"]').has('[ ] Lookup') && notes('{"a": 1}').has('Key : value'), 'Different uses of brackets and colons');
+    say(!notes('print("# [)") # + (').has('+') && !notes('print("# [)") # + (').has('Check pair') && !notes('print(\n    7\n)').has('Check pair'), 'Ignore punctuation inside text and comments and allow multiline calls');
+    say(C.explain('print(7')[0][0]==='Check pair' && notes('d["a")').has('Check pair') && notes('x)').has('Check pair'), 'Explain a missing, wrong or extra closing bracket first');
+    say(C.explain('print("Hi)')[0][0]==='Check quotes' && !notes('print("a\\"b")').has('Check quotes'), 'Distinguish an unfinished string from an escaped quote');
+    say(new Map(C.explain('print(city)',0,drills[1])).has('city'), 'Players can inspect supplied variables in the current mission');
+    say(drills.every(m=>m.learn.filter(c=>c.prediction).length===1) && C.trials.length===6, 'One prediction per drill');
+    const g={operator:Operator.fresh(),done:{},credits:0};
+    say(C.count(g)===0 && !C.grade(g,0,0) && !Operator.equip(g,'gear',8), 'Old saves and wrong predictions start with no visor');
+    C.trials.forEach((trial,i)=>{
+      const wins=trial.choices.filter((_,j)=>C.grade(g,i,j));
+      say(wins.length===1 && C.count(g)===i+1,'Prediction '+(i+1)+' has one interpreter-verified answer');
+    });
+    say(C.grade(g,0,1) && C.count(g)===6 && Operator.equip(g,'gear',8) && Operator.normalize(g.operator,g).look.gear===8 && !g.credits, 'Predictions persist and unlock a free Pixel visor only once');
+    const failures=MISSIONS.filter(m=>[m.starter,m.solution,...m.learn.flatMap(c=>[c.pre,c.code])].filter(Boolean).some(src=>
+      src.split('\n').some((_,i)=>!C.explain(src,i,m).every(([k,v])=>k && v && k!=='Check pair'))));
+    say(failures.length===0,'Syntax guide covers starters, solutions and lesson examples',failures.map(m=>m.id).join(', '));
+  }
   say(drills.map(m => m.id).join(',') === '1,2,3,4,5,6', 'Boot Camp presents six drills in sequence');
   for (const m of drills) {
     const examples = m.learn.filter(card => card.code);

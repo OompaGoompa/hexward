@@ -370,6 +370,8 @@ window.HexOS = function (A) {
         <div class="hx-python"><label for="hx-line">${H.signature(client)}<br>    return</label>
           <textarea id="hx-line" maxlength="${H.maxLength}" rows="3" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false">${esc(source)}</textarea>
         </div>
+        <button class="cg-link" data-cg="hx-line">Explain my condition</button>
+        <p class="cap">The game supplies <code>return</code>. Enter only the test that follows it. Group tests with parentheses when you need to control which parts go together.</p>
         <div class="hx-tokens">${tokens.map(t => `<button data-token="${esc(t)}">${esc(t)}</button>`).join('')}</div>
         <p id="hx-state" class="cap"></p>
         <div class="row"><button class="btn" id="hx-test">Run checks</button>

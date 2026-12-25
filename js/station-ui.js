@@ -96,6 +96,7 @@ window.StationUI = function (A,helpers) {
         <div id="bs-progress"></div>
         <p id="bs-cue" aria-live="polite"></p>
       </section>
+      ${CodeGuide.shell(!!host)}
       <details class="air-guide bs-guide"><summary>Host guide and repair commands</summary>
         <p>${h.guide}</p><p class="cap">Select an example to load it. Review the command before choosing Run.</p>
         <div>${examples}</div></details>

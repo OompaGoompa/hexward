@@ -127,6 +127,14 @@ window.OperatorArt = (function () {
       for(let j=0;j<20;j++)r(pale,10+j,16+Math.round(Math.sin(time/340+j*.51)),1,1);
       pair('#ffd476',7,14,3,5);pair(ink,8,15,1,3);r('#b6fffe',12,14,4,1);
     }
+    if(a===8){
+      r(ink,7,12,26,8);r('#8c67e3',8,13,24,6);r('#10204b',10,13,20,5);
+      for(let i=0;i<3;i++) {
+        r('#7cfff3',15-i,14+i,2,1);r('#ffbaff',23+i,14+i,2,1);
+      }
+      if(time%1100<700)r('#ffda83',18,17,4,1);
+      pair(pale,8,14,1,2);
+    }
     // Work poses use the same sleeves and skin tones as the wardrobe.
     if(action==='inspect'){
       const lift=Math.round(Math.sin(time/390));

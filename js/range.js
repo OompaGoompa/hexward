@@ -79,7 +79,7 @@ window.RangeUI = function (A) {
       run = new LabRun(l, dice()); home = run.sh.s.h; tips = 0; shown = false; over = false; hist = -1; term.innerHTML = ''; ci.value = ''; scene.set(Object.assign(layout(run, home), { bot: { x: 14, y: 14 } }), 4); map(); goal(); keys();
       put('dim', 'Type help and tap Run to list commands.' + (tap ? ' Tap Done to hide the keyboard and see the map.' : '')); down();
     }
-    const brief = first => { const s = sheet('', `<h2>${first ? esc(l.name) : 'Scope'}</h2>${first ? `<p>${mark(l.story)}</p>` : ''}<div class="hint"><b>Scope · What you can do</b><br>${esc(run.scope)}</div><button type="button" class="btn" data-x>${first ? 'Start lab' : 'Return to lab'}</button>`); s.querySelector('[data-x]').addEventListener('click', () => { if (!tap) ci.focus(); }); };
+    const brief = first => { const s = sheet('', `<h2>${first ? esc(l.name) : 'Scope'}</h2>${first ? `<p>${mark(l.story)}</p>` : ''}<div class="hint"><b>Scope · What you can do</b><br>${esc(run.scope)}</div>${CodeGuide.shell()}<button type="button" class="btn" data-x>${first ? 'Start lab' : 'Return to lab'}</button>`); s.querySelector('[data-x]').addEventListener('click', () => { if (!tap) ci.focus(); }); };
 
     /* command line */
     const ins = s => { const p = ci.selectionStart === null ? ci.value.length : ci.selectionStart, before = ci.value.slice(0, p), gap = before && !/[\s/=:@"'|>$-]$/.test(before) && !/^[\s|/.,"'*=:-]/.test(s) ? ' ' : ''; ci.setRangeText(gap + s, p, ci.selectionEnd === null ? p : ci.selectionEnd, 'end'); if (!tap) ci.focus(); ci.scrollLeft = ci.scrollWidth; };

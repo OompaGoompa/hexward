@@ -140,6 +140,10 @@ window.TERMS = [
 ];
 
 window.PYTHON = [
+  ['Parentheses · call a function or group a calculation', 'print(7 + 1)    # 8\nprint((2 + 3) * 4)    # 20'],
+  ['Spaces · optional around +, kept inside quotes', 'print(7+1)\nprint(7 + 1)\nprint("7 " + "1")'],
+  ['Brackets · build a list, then read one item', 'doors = ["lab", "vault"]\nprint(doors[0])'],
+  ['Indentation · which lines repeat?', 'for name in ["Ana", "Bo"]:\n    print(name)\nprint("Finished")'],
   ['Store a value', 'name = "mira"\ncount = 3'],
   ['Show something', 'print(name, count)'],
   ['Text and numbers', '"10.0.0." + str(5)\nint("22")\nf"{name} has {count}"'],
@@ -160,6 +164,8 @@ window.PYTHON = [
 /* Where the lessons come from: [name, what it shaped, address]. Hexward explains everything in its own words
    and is not connected with, or approved by, any of them. */
 window.SOURCES = [
+  ['Python language reference', 'When spaces separate words and how indentation works.', 'https://docs.python.org/3/reference/lexical_analysis.html'],
+  ['PEP 8', 'Where Python programmers put spaces for readability.', 'https://peps.python.org/pep-0008/'],
   ['CIS Control 1', 'Free Roam asset tracking and reconciliation.', 'https://www.cisecurity.org/controls/inventory-and-control-of-enterprise-assets'],
   ['CIS Control 6', 'Crosscurrent role changes and access checks.', 'https://www.cisecurity.org/controls/access-control-management'],
   ['CIS Control 8', 'Reviewing logs in Crosscurrent and testing alerts in the Underground.', 'https://www.cisecurity.org/controls/audit-log-management'],

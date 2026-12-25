@@ -1,6 +1,6 @@
 # Hexward roadmap
 
-**Playable now · [4.2.3 Boot Camp](README.md)** · **Current focus · Playtesting**
+**Playable now · [4.2.4 Read the code](README.md)** · **Current focus · Playtesting**
 
 **The goal for 5.0** is to make Port Meridian feel like one city. A rule you tune below the tram tracks should affect which call wakes your crew. An upgrade you earn should give you a new way to help. When you leave a case, you should be able to explain what happened and reproduce the key finding with a real tool.
 
@@ -9,6 +9,8 @@
 [Getting started](README.md#run-it-on-your-computer) · [Curriculum and sources](CURRICULUM.md) · [Contributing](CONTRIBUTING.md)
 
 ## Playtest 4.2
+
+**Read the code · 4.2.4** adds line explanations, visible spaces and six predictions. After trying the second drill, can you explain which spaces affect the output? In the fourth drill, can you make a line run just once by changing its indentation?
 
 **Boot Camp · 4.2.3** gives each drill numbered instructions, examples you can edit and a direct path to the next lesson. Try the first drill on a small phone. Can you tell which lines to keep, where to type the new ones and how to check the doors?
 

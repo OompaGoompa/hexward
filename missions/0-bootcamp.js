@@ -7,10 +7,10 @@
     id: '1', name: 'Names', ch: 8, lvl: 1, pay: 30, client: RANGE, fixed: true,
     story: "The training room has three locked doors. You’ll write a short program to open the office, the lab and the vault.",
     learn: [
-      { h: "Read the code in order", p: "Hexward runs your code one line at a time, starting at the top. A line that starts with `#` is a comment. It gives you a tip and the computer skips it.", code: "# This is a comment\nprint(\"Ready\")" },
-      { h: "Give a value a name", p: "A variable is a name for a value. `door = \"office\"` saves the text `\"office\"` as `door`. The next line uses `print` to show that value. Run the example and look for `office`.", code: "door = \"office\"\nprint(door)" },
-      { h: "Use the value", p: "`unlock(door)` tells the game to open the door named by the variable. The first two lines open the office. The next two change the name and open the lab. Tap **Run**. Look for `CLICK` beside both door names.", code: "door = \"office\"\nunlock(door)\ndoor = \"lab\"\nunlock(door)" },
-      { h: "Try a different door", p: "Tap **Edit** and change `\"lab\"` to `\"vault\"`. Keep the quotes around the name. Tap **Run**. Which door opens? This example is for practice. Tap **Start** to work on all three doors.", code: "door = \"lab\"\nunlock(door)" }
+      { h: "Read a function call", p: "`print` is a function. It shows a value on the screen. The round brackets `( )` are called parentheses. They tell Python to run the function with the value inside. `#` starts a note that Python skips.", code: "# This is a comment\nprint(\"Ready\")" },
+      { h: "Give a value a name", p: "`door` is a variable, a name for a value. `=` saves the text `\"office\"` under that name. `print(door)` reads the saved value. Try `print(\"door\")` instead. The quotes make it print the word itself.", prediction: true, code: "door = \"office\"\nprint(door)" },
+      { h: "Open a door", p: "`unlock` is a function this game provides. `unlock(door)` sends it the value of `door`. The name alone would skip the action. We normally write the opening parenthesis right next to the function name.", code: "door = \"office\"\nunlock(door)\ndoor = \"lab\"\nunlock(door)" },
+      { h: "Try a different door", p: "Tap **Edit**. Change `\"lab\"` to `\"vault\"` and keep the quotes. Tap **Run**. Which door opens? Now remove the spaces around `=`. It still works. Those spaces just make the assignment easier to read.", code: "door = \"lab\"\nunlock(door)" }
     ],
     task: "Open all three doors.\n1. Tap **Code**. Keep the first two lines. They open the office when you tap **Run**.\n2. On a new line, type `door = \"lab\"`. On the next line, type `unlock(door)`.\n3. Repeat those two lines for `\"vault\"`. Tap **Run**.",
     tools: { unlock: { sig: 'unlock(door)', doc: 'Unlocks the door with that name.', fn: (w, d) => { S(d, 'unlock', 'the name of a door'); if (!w.get(d)) { w.say('office', 'NO SUCH DOOR', 'coral'); return null; } w.go(d); w.set(d, { sprite: 'opendoor' }); w.say(d, 'CLICK', 'mint'); w.d.open[d] = 1; return null; } } },
@@ -31,10 +31,10 @@
     id: '2', name: 'Text and numbers', ch: 8, lvl: 1, pay: 30, client: RANGE,
     story: "Two servers need a connection. Their names share a city and end in consecutive numbers. Build both names from the values the game gives you.",
     learn: [
-      { h: "Numbers and text", p: "`7` is a number. `\"7\"` is text, also called a string. The `+` sign adds numbers but joins strings. Run the example to compare `8` with `71`.", code: "print(7 + 1)\nprint(\"7\" + \"1\")" },
-      { h: "Add the dash", p: "The game uses a dash between the city and the number. Include `\"-\"` when you join the parts. This example prints `york-7`.", code: "print(\"york\" + \"-\" + \"7\")" },
-      { h: "Convert a number to text", p: "`str(number)` converts a number to text so you can join it to a city name. Here `number` is 7. Your task may use different values.", code: "number = 7\nprint(\"york-\" + str(number))" },
-      { h: "Find the next number", p: "Add 1 **before** converting to text. If `number` is 7, `str(number + 1)` gives you `\"8\"`. Try changing 7 to 9 and run the example again.", code: "number = 7\nprint(str(number + 1))" }
+      { h: "Numbers and text", p: "`print` displays the result inside the parentheses. Without quotes, `+` adds these numbers. With quotes, it joins two pieces of text. Tap **Run** to compare the results.", code: "print(7 + 1)\nprint(\"7\" + \"1\")" },
+      { h: "Where spaces matter", p: "`print(7+1)` and `print(7 + 1)` both display 8. Spaces around `+` help us read it. Inside quotes, every space becomes part of the text. Tap **Edit** and put a space after the dash inside `\"-\"`.", prediction: true, code: "print(\"york\" + \"-\" + \"7\")" },
+      { h: "Read from the inside out", p: "`str(number)` turns 7 into text. Python joins it to `\"york-\"`, then `print` displays the result. Each call needs its own pair of parentheses. Count the two closing parentheses at the end.", code: "number = 7\nprint(\"york-\" + str(number))" },
+      { h: "Find the next number", p: "`str(number + 1)` adds first, then converts the result to text. That order matters. Adding 1 after conversion would mix text with a number. Change 7 to 9 and predict the result.", code: "number = 7\nprint(str(number + 1))" }
     ],
     task: "Connect to both servers.\n1. In **Code**, use `city`, `\"-\"` and `str(number)` to build the first name. Save it as `host`.\n2. Add `connect(host)` on a new line.\n3. Build the second name with `number + 1` and connect again. Tap **Run**.",
     vars: [['city', 'the first half of the name'], ['number', 'the starting number']],
@@ -56,10 +56,10 @@
     id: '3', name: 'Decisions', ch: 8, lvl: 1, pay: 30, client: RANGE,
     story: "The practice login screen counts failed sign-ins. Write a rule that chooses one response based on that count.",
     learn: [
-      { h: "Test a condition", p: "`if` checks whether a condition is true. End the condition with a colon. Indent the next line by four spaces so it runs only when the condition is true.", pre: "fails = 7", code: "if fails >= 5:\n    print(\"lock\")" },
-      { h: "Include the boundary", p: "`>=` means “greater than or equal to”. Compare the two tests below. When the count is exactly 5, only the second test gives `True`.", code: "print(5 > 5)\nprint(5 >= 5)" },
-      { h: "Choose one action", p: "Python checks `if` first. If that test fails, it checks `elif`. If both tests fail, it runs `else`. With 4 failed sign-ins, which word will you see?", pre: "fails = 4", code: "if fails >= 5:\n    print(\"lock\")\nelif fails >= 3:\n    print(\"warn\")\nelse:\n    print(\"welcome\")" },
-      { h: "Keep the tests in order", p: "A count of 6 is at least 3 and at least 5. Only the first matching branch runs, so check for 5 first. In the task, use the game actions instead of printing their names." }
+      { h: "Test a condition", p: "`if` starts a test. Leave a space between `if` and `fails` or Python will read `iffails` as one name. The colon `:` starts a block of steps. Indent its first step by four spaces.", pre: "fails = 7", code: "if fails >= 5:\n    print(\"lock\")" },
+      { h: "Include the boundary", p: "`>=` is one symbol made of two characters. Keep them together. `5 > 5` is false. `5 >= 5` is true because it includes 5.", prediction: true, code: "print(5 > 5)\nprint(5 >= 5)" },
+      { h: "Choose one action", p: "`elif` means “otherwise, if”. `else` covers anything left. Line them up with `if`. Indent the actions under each branch. Only the first matching action runs.", pre: "fails = 4", code: "if fails >= 5:\n    print(\"lock\")\nelif fails >= 3:\n    print(\"warn\")\nelse:\n    print(\"welcome\")" },
+      { h: "What do empty brackets mean?", p: "`lock()` asks the game to lock the current account. It needs no extra information, so the parentheses are empty. `lock` by itself only names the function. Check for 5 failures before checking for 3." }
     ],
     task: "Use `fails` to choose exactly one action.\n1. For 5 or more failed sign-ins, call `lock()`.\n2. For 3 or 4, call `warn()`.\n3. For 0, 1 or 2, call `welcome()`.",
     vars: [['fails', 'how many wrong passwords']],
@@ -81,10 +81,10 @@
     id: '4', name: 'Again and again', ch: 8, lvl: 1, pay: 30, client: RANGE,
     story: "It’s closing time. Lock every door on today’s list, then switch off the lights. Tomorrow’s list may be longer.",
     learn: [
-      { h: "Read a list", p: "A list stores values in order between square brackets. `len(doors)` counts the entries. What number will this example print?", code: "doors = [\"lab\", \"vault\", \"store\"]\nprint(len(doors))" },
-      { h: "Visit each door", p: "A `for` loop repeats a step for each item in a list. Here `doors` is the whole list. Each time the loop runs, `door` holds one name.", pre: "doors = [\"lab\", \"vault\", \"store\"]", code: "for door in doors:\n    print(door)" },
-      { h: "Run a step just once", p: "The line with four spaces at the start repeats for every door. The last line starts at the left edge, so it runs once after the loop. Look for a single `done` in the output.", pre: "doors = [\"lab\", \"vault\"]", code: "for door in doors:\n    print(\"locking\", door)\nprint(\"done\")" },
-      { h: "Use the same loop tomorrow", p: "The task gives you a list called `doors`. The starter code prints each name. Change the action inside the loop to lock each door instead." }
+      { h: "Build a list", p: "Square brackets `[ ]` collect values into a list. Commas mark where one item ends and another starts. `len(doors)` counts the names. `print` then displays that count.", code: "doors = [\"lab\", \"vault\", \"store\"]\nprint(len(doors))" },
+      { h: "Visit each door", p: "Read `for door in doors:` as “take each name from the list and call it door”. Separate the words with spaces. `doors` holds the whole list. `door` holds just the current name.", pre: "doors = [\"lab\", \"vault\", \"store\"]", code: "for door in doors:\n    print(door)" },
+      { h: "Which steps repeat?", p: "The spaces at the beginning of a line are its indentation. The first `print` runs once per door. The last `print` starts at the left edge, so it runs once after the loop.", prediction: true, pre: "doors = [\"lab\", \"vault\"]", code: "for door in doors:\n    print(\"locking\", door)\nprint(\"done\")" },
+      { h: "One door or all doors?", p: "`lock(door)` takes one input, the door to lock. `lights_off()` needs no input because the room has one light switch. Put it after the loop, lined up with `for`." }
     ],
     task: "1. In **Code**, change `print(door)` to `lock(door)`. Keep the four spaces before it.\n2. Add `lights_off()` on a new line at the left edge.\n3. Tap **Run**. The lights should go out once, after the last door locks.",
     vars: [['doors', 'the names of all the doors']],
@@ -109,10 +109,10 @@
     id: '5', name: 'Who gets in', ch: 8, lvl: 2, pay: 40, client: RANGE,
     story: "At the entrance, each visitor shows a badge. Let in staff, turn everyone else away and record how many people you turned away.",
     learn: [
-      { h: "Check a badge", p: "`staff` is an allowlist, a list of badges that may enter. `badge in staff` is `True` when the badge is on the list. Try both names below.", code: "staff = [\"ana\", \"bo\"]\nprint(\"ana\" in staff)\nprint(\"zed\" in staff)" },
-      { h: "Make a decision for each person", p: "The loop checks one badge at a time. Indent `if` and `else` by four spaces inside the loop. Indent each action by another four spaces, for eight in total.", pre: "queue = [\"ana\", \"zed\"]\nstaff = [\"ana\"]", code: "for badge in queue:\n    if badge in staff:\n        print(\"admit\", badge)\n    else:\n        print(\"refuse\", badge)" },
-      { h: "Count refusals", p: "Start `away` at zero before the loop. `away += 1` adds one to the count. In this example, only Zed is missing from the list, so the answer is 1.", pre: "queue = [\"ana\", \"zed\"]\nstaff = [\"ana\"]", code: "away = 0\nfor badge in queue:\n    if badge not in staff:\n        away += 1\nprint(away)" },
-      { h: "Write one total", p: "In the task, add one to `away` each time you call `turn_away(badge)`. After the loop, call `write_log(away)` once to record the final count." }
+      { h: "Check a badge", p: "`staff` is the list of badges allowed inside. `in` tests whether a value is on that list. It needs a space on each side here to separate the words. `True` means a match and `False` means no match.", prediction: true, code: "staff = [\"ana\", \"bo\"]\nprint(\"ana\" in staff)\nprint(\"zed\" in staff)" },
+      { h: "A check inside a loop", p: "Indent `if` and `else` by four spaces because they belong to the loop. Give each action four more spaces because it belongs to a branch. The comma in `print(\"admit\", badge)` separates two inputs.", pre: "queue = [\"ana\", \"zed\"]\nstaff = [\"ana\"]", code: "for badge in queue:\n    if badge in staff:\n        print(\"admit\", badge)\n    else:\n        print(\"refuse\", badge)" },
+      { h: "Count refusals", p: "`away = 0` sets the starting count. `away += 1` adds one and saves the new count. Keep `+=` together. `not in` checks whether a badge is missing from the list.", pre: "queue = [\"ana\", \"zed\"]\nstaff = [\"ana\"]", code: "away = 0\nfor badge in queue:\n    if badge not in staff:\n        away += 1\nprint(away)" },
+      { h: "Write one total", p: "The underscore in `turn_away` joins two words into one function name. A space would split that name. Count each refusal inside the loop. At the left edge, use `write_log(away)` to record the total once." }
     ],
     task: "Check each badge in `queue`.\n1. If the badge is in `staff`, call `let_in(badge)`.\n2. Otherwise, call `turn_away(badge)` and add 1 to `away`.\n3. After the loop, call `write_log(away)` once.",
     vars: [['queue', 'the badges waiting at the door, in order'], ['staff', 'the badges that may enter']],
@@ -138,10 +138,10 @@
     id: '6', name: 'Your own tools', ch: 8, lvl: 2, pay: 50, client: RANGE,
     story: "The game will test eight doors. Write one function that decides whether a door passes the check. The fire exit has its own rule.",
     learn: [
-      { h: "Read a door record", p: "A dictionary stores values under names called keys. `door[\"name\"]` reads the name. `door[\"locked\"]` is `True` if the door is locked and `False` if it is unlocked.", code: "door = {\"name\": \"lab\", \"locked\": True}\nprint(door[\"name\"])\nprint(door[\"locked\"])" },
-      { h: "Return an answer", p: "`def` defines a function. `return` sends an answer back to the code that called it and ends the function. In this example, `double(3)` returns 6. The last line prints that answer.", code: "def double(n):\n    return n * 2\n\nprint(double(3))" },
-      { h: "Check both conditions", p: "`and` gives `True` only when both values are true. This door is locked, but its camera is off. Run the example, then change `False` to `True` and run it again.", code: "locked = True\ncamera = False\nprint(locked and camera)" },
-      { h: "Check the exception first", p: "For the fire exit, check only whether it is unlocked. `not` reverses a true or false value. If `locked` is `False`, then `not locked` is `True`.", code: "locked = False\nprint(not locked)" }
+      { h: "Read a record", p: "Curly braces `{ }` hold pairs of keys and values here. In `\"name\": \"lab\"`, the colon connects a key to its value. Square brackets after `door` look up a key. `door[\"name\"]` reads `\"lab\"`.", code: "door = {\"name\": \"lab\", \"locked\": True}\nprint(door[\"name\"])\nprint(door[\"locked\"])" },
+      { h: "Define it, then call it", p: "`def double(n):` defines a function with an input named `n`. `double(3)` calls it with 3. `return` sends the answer back. It is a keyword, so you can write `return n * 2` without parentheses.", prediction: true, code: "def double(n):\n    return n * 2\n\nprint(double(3))" },
+      { h: "Check both conditions", p: "`and` joins two tests. Both must be true. `True` and `False` are special values, so leave them unquoted. `\"False\"` in quotes would be text. Change `False` to `True` and run it again.", code: "locked = True\ncamera = False\nprint(locked and camera)" },
+      { h: "Test the exception first", p: "For a fire exit, the rule is reversed. `not locked` is true when `locked` is false. Handle this case with an early `return` so the function skips the ordinary door check.", code: "locked = False\nprint(not locked)" }
     ],
     task: "Keep `def safe(door):` and replace `return True`.\n1. If `door[\"name\"]` equals `\"fire exit\"`, return `True` only when the door is unlocked. Ignore its camera.\n2. For every other door, return `True` only if it is locked **and** its camera works. Otherwise return `False`.\n3. Tap **Run**. The game calls your function for all eight doors.",
     tools: {}, defs: [['safe(door)', 'You write this. Each door has "name", "locked" and "camera".']],

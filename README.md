@@ -1,6 +1,10 @@
 # Hexward
 
-[**Project roadmap**](ROADMAP.md) · Shipped through 4.2.3.
+[**Project roadmap**](ROADMAP.md) · Shipped through 4.2.4.
+
+**4.2.4 · Read the code** adds **Explain code** and **Why spaces?** to Python examples. In **Jobs → 2**, try changing `print(7 + 1)` to `print(7+1)`. Run it again. Now put a space after the 7 inside `"7"` in the second line. Can you predict which output changes?
+
+In **Code**, tap a line, then **Explain**. Choose a symbol to see what it does. **Show spaces** marks spaces with dots without changing your code. In **Manual → Code practice**, solve six optional predictions to unlock the Pixel visor. Each prediction also appears in its Boot Camp drill.
 
 **4.2.3 · Boot Camp** guides you through six coding drills. Open **Jobs → 1**. Use **Next** to read the lesson and **Run** to try an example. Tap **Start** on the last card to see the task. You can also tap **Do** at any time to jump to it.
 

@@ -49,6 +49,7 @@ window.TurnstileUI = function(A,helpers){
       <p class="cap">Previous version</p><code>return ${T.original(r)}</code></section>
       <section class="box ts-editor"><label for="ts-line"><code>${sig()}</code><br>    return</label>
       <textarea id="ts-line" maxlength="180" rows="3" autocapitalize="off" autocomplete="off" spellcheck="false" aria-label="Python return condition">${esc(r.code)}</textarea>
+      <button class="cg-link" data-cg="ts-line">Explain my condition</button>
       <div class="ts-keys">${keys.map(k=>`<button data-ts-token="${k}">${k}</button>`).join('')}<button data-ts="clear">Clear</button></div>
       <p class="cap" id="ts-note" role="status">Type a Python condition or build one with the buttons. True allows the request.</p>
       ${nav('run','Run '+T.size(r)+' checks')}${nav('bench','Write tests · '+r.tests.length+'/8',true)}</section>

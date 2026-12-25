@@ -16,10 +16,12 @@ window.Operator = (function () {
   slots.buddy.push({name:'Pip',goal:'intro'});
   slots.jacket.push({name:'Pulse jacket',goal:'debut'});
   slots.dye.push({name:'Afterglow',goal:'trio'});
+  slots.gear.push({name:'Pixel visor',goal:'syntax'});
   const names={skin:'Skin',cut:'Style',hair:'Hair dye',jacket:'Outfit',dye:'Colour',gear:'Gear',buddy:'Buddy'};
   const wins=g=>Object.values(g.done||{}).filter(d=>d.a).length;
   const goals={
     intro:{label:'First shift tutorial',max:1,read:g=>g.induction?.earned?1:0},
+    syntax:{label:'Code predictions',max:6,read:CodeGuide.count},
     debut:{label:'Contracts solved',max:1,read:g=>Math.min(1,wins(g))},
     trio:{label:'Contracts solved',max:3,read:g=>Math.min(3,wins(g))},
     identity:{label:'Access Desk reviews',max:4,read:g=>g.identity.best.filter(Boolean).length},

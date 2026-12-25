@@ -52,7 +52,7 @@ window.OperatorUI = function(A) {
   }
   function rewards() {
     const destinations={identity:'data-iam="case"',under:'data-ug="base"',roam:'data-roam="play"',cross:'data-cc="home"',highrise:'data-hr="home"',director:'data-hr="home"',night:'data-nf="home"',cold:'data-ct="home"',turnstile:'data-ts="home"',intel:'data-uc="home"',cloud:'data-cl="home"',station:'data-bs="home"',yard:'data-yd="home"',works:'data-works="desk"',
-      intro:'data-first="start"',debut:'data-go="jobs"',trio:'data-go="jobs"',
+      intro:'data-first="start"',syntax:'data-cg="practice"',debut:'data-go="jobs"',trio:'data-go="jobs"',
       soc:'data-soc="watch" data-wave="0"',air:'data-air="board"',academy:'data-academy',master:'data-iam="case"'};
     return Object.keys(O.goals).map(key=>{
       const k=Object.keys(O.slots).find(k=>O.slots[k].some(item=>item.goal===key));
