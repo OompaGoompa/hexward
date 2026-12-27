@@ -118,6 +118,46 @@ b { color: #fff; }
 
 /* lessons */
 .pager { flex: 1; min-height: 0; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; }
+/* Boot Camp first steps */
+.bc-main { gap:13px; padding-top:6px; background:linear-gradient(160deg,#163c57,var(--sea) 45%,#10263e); }
+.bc-main > * { flex-shrink:0; }
+.bc-top,.bc-links,.bc-choices { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+.bc-top { font-size:13px; }
+.bc-top b,.bc-response.bc-ok b { color:var(--mint); }
+.bc-meter { display:flex; gap:4px; margin-top:-10px; }
+.bc-meter i { height:5px; flex:1; background:#31536d; }
+.bc-meter .on { background:var(--mint); }
+.bc-main h2 { font-size:22px; line-height:1.25; color:var(--yolk); margin-top:3px; outline:none; }
+.bc-window { border:2px solid var(--line); background:var(--ink); }
+.bc-window > div { padding:5px 10px; color:#c4e6f6; background:#1b425e; font-size:13px; }
+.bc-window .bc-keys { display:flex; gap:7px; background:var(--ink); padding:0 10px 10px; }
+.bc-keys button { flex:1; min-height:44px; font-size:17px; color:var(--paper); background:var(--deck); border-bottom:3px solid var(--line); }
+.bc-keys button:active { color:var(--ink); background:var(--yolk); }
+.bc-window pre,.bc-note pre { font:15px/1.7 var(--mono); padding:12px 10px; overflow:auto; scrollbar-width:none; tab-size:4; }
+.bc-gap,.bc-entry { background:var(--yolk); color:var(--ink); padding:3px 5px; font-weight:bold; white-space:pre; }
+.bc-gap.bc-indent { padding:0; }
+.bc-entry { font:16px/1.5 var(--mono); border:2px solid var(--yolk); border-radius:0; background:#352f23; color:#fff2ba; min-width:6ch; max-width:100%; min-height:44px; vertical-align:middle; }
+.bc-entry:focus { outline:2px solid var(--paper); outline-offset:1px; }
+.bc-choices button { flex:1; min-height:46px; background:var(--ink); color:var(--paper); border:2px solid var(--line); white-space:pre; }
+.bc-choices button[aria-pressed=true] { border-color:var(--yolk); color:var(--yolk); background:#342f25; }
+.bc-choices button:active { transform:translateY(1px); }
+.bc-note:empty { display:none; }
+.bc-note { scroll-margin-block:12px; }
+.bc-response { padding:10px 12px; border-left:4px solid var(--yolk); background:var(--ink); }
+.bc-response b { color:var(--yolk); }
+.bc-response.bc-ok { border-color:var(--mint); }
+.bc-response p { margin-top:6px; }
+.bc-note pre { color:#fff; background:#192f43; font-size:16px; margin:6px 0; padding:5px 8px; overflow-wrap:anywhere; white-space:pre-wrap; }
+.bc-note .chip { margin-top:10px; }
+.bc-link { color:#a4ddff; min-height:44px; text-align:left; font-size:13px; text-decoration:underline; text-underline-offset:4px; }
+.bc-foot .btn { flex:1; }
+.bc-foot [data-bc-run] { flex:2; }
+.bc-foot button:disabled { opacity:.45; }
+@media(max-width:365px) {
+  .bc-main { padding-inline:12px; gap:10px; font-size:14px; }
+  .bc-window pre { font-size:13px; padding-inline:6px; }
+  .bc-top,.bc-link { font-size:12px; }
+}
 .card { flex: 0 0 100%; min-width: 0; scroll-snap-align: center; scroll-snap-stop: always; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
 .card > * { flex-shrink: 0; }
 .card h2 { font-size: 24px; line-height: 28px; color: var(--yolk); }

@@ -1,6 +1,10 @@
 # Hexward
 
-[**Project roadmap**](ROADMAP.md) · Shipped through 4.2.9.
+[**Project roadmap**](ROADMAP.md) · Shipped through 4.2.10.
+
+**4.2.10 · First steps** adds 39 short activities across the six Boot Camp drills. Open **Jobs → 1 · Names → Learn**. Tap **Run** to see what `print("Hi")` does. Then change the greeting, fix a missing bracket and write your own line. By the end of the first drill’s practice you’ll save a room name and open the vault.
+
+Tap a symbol below the yellow box to insert it. **Show me** helps with typing. Practice remembers the next step and leaves mission code, stars and credits alone. **Skip to examples** takes you to the lesson cards. You can replay **First steps** from the first card, even after completing a mission.
 
 **4.2.9 · Clearer instructions** revises Boot Camp, practice questions and help for common mistakes. In **Explain code → Spaces**, compare `door = "office"` with `door="office"`. Both give the door the same name. Put a space just before the closing quote and the name changes. A dot marks the space in the guide so you can see it. You never type the dot. Check your version in **Record → Settings**.
 

@@ -60,6 +60,41 @@
   { const no = MISSIONS.flatMap(m => m.learn.map((c, i) => [m, c, i])).filter(([m, c]) => c.pre && (r => r.error || !r.show)(Eng.example(m, c))); say(!no.length, 'every lesson example with sample data runs and shows a result', no.map(([m, , i]) => m.id + ' card ' + i).join(', ')); }
   const drills = MISSIONS.filter(m => m.ch === 8);
   {
+    for (const m of drills) {
+      const steps=Basics.steps[m.id];
+      say(steps.length>=5 && steps[0].answer==null, 'Start with a worked example in drill '+m.id);
+      for (const step of steps) {
+        const name=m.id+' · '+step.title, result=Basics.run(m,step,step.answer);
+        say(result.ok && !!result.output && result.note===step.after, 'First steps · '+name, JSON.stringify(result));
+        if (step.answer!=null) {
+          const empty=Basics.run(m,step);
+          const wrong=Basics.run(m,step,step.other??'oops');
+          say(!empty.ok && !!empty.note && !wrong.ok && !!wrong.note && (!step.other || wrong.note===step.hint), 'Help before and after an attempt · '+name);
+        }
+      }
+    }
+    const first=Basics.steps[1], type=value=>Basics.run(drills[0],first[3],value);
+    const results=[
+      ['Hi','Hello','Hello','Go','lab','office','lab','lab → CLICK','vault','vault → CLICK'],
+      ['5','41','york-4','york-4','york-5',/ → HELLO$/],
+      ['False','True','lock','lock','warn','LOGIN → LOCKED'],
+      ["['lab', 'vault']",'2','lab\nvault','lab\nvault\ndone','done'],
+      ['True\nFalse','True\nFalse','ana','2','2'],
+      ['lab','True','True','Hi','True','False','True']
+    ];
+    for (const m of drills) {
+      const lesson=Basics.steps[m.id], expected=results[Number(m.id)-1];
+      say(lesson.length===expected.length && lesson.every((step,i)=>{
+        const value=Basics.run(m,step,step.answer).output, want=expected[i];
+        return typeof want==='string'?value===want:want.test(value);
+      }), 'Each example produces the result taught in drill '+m.id);
+    }
+    say(type('print(“Go”)').output==='Go' && type("print ( 'Go' )").ok && !type('print(Go)').ok && !type('Print("Go")').ok, 'Support phone punctuation and explain missing quotes or capital letters');
+    say(Basics.resume({1:2},1)===2 && [null,-1,99,'2',1.5].every(v=>!Basics.resume({1:v},1)), 'Resume practice at a valid step only');
+    say(Basics.run(drills[0],first[8],"door='vault'").output==='vault' && !Basics.run(drills[0],first[1],'Hello ').ok, 'Allow optional code spaces while keeping every space in the message');
+    say(Basics.run(drills[0],first[9],'unlock(door)').output.includes('CLICK'), 'The final practice instruction opens the vault');
+  }
+  {
     const read=(src,m={},context={})=>{
       const reader=LineReader.create(src,m,context);
       return i=>reader(i,CodeGuide.explain(src,i,m)).join(' ');

@@ -35,6 +35,7 @@
     g.induction = Operator.induction(d.induction);
     g.syntax = CodeGuide.normalize(d.syntax);
     g.memory = Learning.normalize(d.memory,g.done);
+    g.basics = Object.fromEntries(Object.keys(Basics.steps).map(id => [id, Basics.resume(d.basics, id)]));
     g.operator = Operator.normalize(d.operator,g);
     SHOP.forEach(s => { const n = num((d.shop || {})[s.id]); if (n) g.shop[s.id] = Math.min(n, s.price.length); }); return g;
   }
@@ -168,7 +169,7 @@
       ${city.length ? `<section class="box"><h2>Port Meridian</h2><ul class="incident-summary">${city.map(line => `<li>${esc(line)}</li>`).join('')}</ul></section>` : ''}
       <button class="btn alt" data-works="career">Assessments and skills portfolio</button>
       <section class="box"><h2>Move to another device</h2><p class="cap">Your progress stays on this device. To move it, copy your backup code here. On the other device, open Record and paste the code.</p><button type="button" class="btn alt" id="copyback">Copy backup code</button><label class="cap" for="paste">Paste a backup code</label><input class="field" id="paste" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="button" class="btn alt" id="restore">Load backup</button></section>
-      <section class="box"><h2>Settings</h2><p class="cap">Hexward 4.2.9</p><button type="button" class="btn alt" id="snd" aria-pressed="${G.sound}">Sound: ${G.sound ? 'on' : 'off'}</button><button type="button" class="btn alt" id="all" aria-pressed="${G.all}">Trainer mode: ${G.all ? 'on' : 'off'}</button><p class="cap">Trainer mode unlocks every contract, lab, case and HexOS dispatch in any order.</p><button type="button" class="btn alt" id="wipe">Start over</button></section>
+      <section class="box"><h2>Settings</h2><p class="cap">Hexward 4.2.10</p><button type="button" class="btn alt" id="snd" aria-pressed="${G.sound}">Sound: ${G.sound ? 'on' : 'off'}</button><button type="button" class="btn alt" id="all" aria-pressed="${G.all}">Trainer mode: ${G.all ? 'on' : 'off'}</button><p class="cap">Trainer mode unlocks every contract, lab, case and HexOS dispatch in any order.</p><button type="button" class="btn alt" id="wipe">Start over</button></section>
       <p class="cap" id="say" role="status"></p><textarea id="dump" class="field" readonly hidden style="min-height:140px" aria-label="Text to copy by hand"></textarea>`, 'Training record');
     const say = t => { $('#say').textContent = t; $('#say').scrollIntoView({ block: 'nearest' }); };
     const copy = async (t, ok) => { try { await navigator.clipboard.writeText(t); say(ok); } catch (e) { const d2 = $('#dump'); d2.hidden = false; d2.value = t; d2.focus(); d2.select(); say('This browser blocked copying. The text is selected below, so copy it from there.'); } };
@@ -190,12 +191,24 @@
   function head(m, stage) { return `<header class="bar"><button type="button" class="back" data-go="jobs" aria-label="Back to contracts">\u2190</button><div class="grow"><h1 style="font-size:16px;line-height:20px">${m.id}: ${esc(m.name)}</h1><div class="sub">${esc(m.client)}</div></div></header><div class="seg fseg">${['Learn', 'Do', 'Debrief'].map((s, i) => `<button type="button" data-stage="${i}" data-m="${m.id}" aria-pressed="${i === stage}" ${i === 2 && !solved(m.id) ? 'disabled style="opacity:.5"' : ''}>${s}</button>`).join('')}</div>`; }
   function job(id) { const m = byId(id); if (!m || !open(m)) return jobs(); if (solved(id) || G.code[id]) return field(m); learn(m); }
 
-  function learn(m) {
+  function learn(m, restart=false) {
+    if (m.ch!==8) return examples(m);
+    shared.begin();
+    app.innerHTML = head(m, 0) + `<main class="scroll bc-main"></main>
+      <div class="foot bc-foot"><button type="button" class="btn alt" data-bc-back>Back</button><button type="button" class="btn" data-bc-run>Run</button></div>`;
+    Basics.show(shared,m,()=>examples(m),restart);
+  }
+
+  function examples(m) {
     if (leave) { leave(); leave = null; } app.className = '';
     const cards = [{ h: m.ch===8 ? 'Drill '+m.id+' of 6' : 'Your assignment', p: m.story, client: 1 }].concat(m.learn);
     app.innerHTML = head(m, 0) + `<div class="pager" id="pager" tabindex="0" aria-label="Lesson cards">${cards.map((c, i) => `<section class="card" aria-label="Card ${i + 1} of ${cards.length}">${c.client ? `<canvas class="pix" data-pre width="200" height="132" role="img" aria-label="The client's network"></canvas>` : ''}<h2>${esc(c.h)}</h2>${c.art ? `<canvas class="pix" data-art="${i}" width="200" height="72" role="img" aria-label="${esc(c.art.map(a => a[1]).filter(Boolean).join(', '))}"></canvas>` : ''}<p>${mark(c.p)}</p>${c.client?tutor.intro(m)+'<p class="cap">Tap <b>Next</b> to try an example. When you’re ready to solve the task, tap <b>Do</b>.</p>':''}${c.w ? `<div class="toy" data-w="${c.w}"></div>` : ''}${c.code ? `${c.pre ? `<p class="cap">The game gives you these starting values</p><pre class="code given">${paint(c.pre, m)}</pre>` : ''}<pre class="code">${paint(c.code, m)}</pre>` : ''}</section>`).join('')}</div>
       <div class="foot"><button type="button" class="btn alt" id="prev">Back</button><span class="pips" aria-live="polite"></span><button type="button" class="btn" id="next">Next</button></div>`;
     app.querySelectorAll('.card').forEach((s, i) => { const card=cards[i];
+      if(!i && m.ch===8){
+        const replay=el('button',{type:'button',class:'bc-link',onclick:()=>learn(m,true)},'First steps · Practise from the beginning');
+        s.querySelector('p').after(replay);
+      }
       if(card.code){ P.example(s,m,card); coach.lesson(s,m,card); }
       if(card.prediction) s.append(coach.trial(Number(m.id)-1)); }); app.querySelectorAll('[data-w]').forEach(b => Widgets[b.dataset.w](b)); app.querySelectorAll('[data-art]').forEach(cv => { const a = cards[+cv.dataset.art].art; loops.push({ cv, fn: (dt, t) => Px.strip(cv, a, t) }); });
     const pre = $('[data-pre]'), sc = new Px.Scene(pre), w = new Eng.World(1); m.setup(w); sc.set(w.fork(), m.ch); loops.push({ cv: pre, fn: dt => sc.draw(dt, still()) });

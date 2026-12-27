@@ -1,6 +1,8 @@
 # Hexward roadmap
 
-**Playable now · [4.2.9 Clearer instructions](README.md)** · **Current focus · Playtesting**
+**Playable now · [4.2.10 First steps](README.md)** · **Current focus · Playtesting**
+
+**First playtest.** Ask someone who has never typed code to open **Jobs → Names → Learn**. Can they change the greeting, write a message and open a different room without help? Ask them to explain why `door` and `"door"` give different results. Note the first place they get stuck and what they expected to happen.
 
 **The goal for 5.0** is to make Port Meridian feel like one city. A rule you tune below the tram tracks should affect which call wakes your crew. An upgrade you earn should give you a new way to help. When you leave a case, you should be able to explain what happened and reproduce the key finding with a real tool.
 
